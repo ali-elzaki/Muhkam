@@ -1,0 +1,1433 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>مُحكَم | ميزان الأداء والأنظمة الغذائية</title>
+<style>
+:root{--bg:#0c171a;--c:#152529;--c2:#1d3237;--t:#eaf3f2;--m:#8ca7a6;--a:#3dd6a3;--b:#f5b942;--r:#ff6b6b;--p:#7c8cff}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--t);font:15px/1.6 Cairo,Tahoma,'Segoe UI',sans-serif;padding:12px 12px 102px;max-width:880px;margin:auto}
+h2{padding:8px 2px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h3{margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px}
+label{display:block;font-size:12px;color:var(--m)}
+input,select,textarea{width:100%;padding:9px;margin-top:3px;background:var(--c2);border:1px solid #2b454b;border-radius:10px;color:var(--t);font:inherit}
+button{background:var(--a);color:#06231a;border:0;border-radius:12px;padding:9px 13px;font:inherit;font-weight:700;cursor:pointer;transition:.2s}
+button:active{transform:scale(.96)}button.s2{background:var(--c2);color:var(--t)}button.warn-btn{background:var(--b);color:#1f1602}button.del-btn{background:#3b1e22;color:#ff9b9b;padding:6px 10px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--c);border-radius:16px;padding:14px;margin:10px 0;animation:up .35s both;border:1px solid rgba(255,255,255,.04)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.g2,.g4{display:grid;gap:8px;grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(auto-fit,minmax(105px,1fr))}
+.st{text-align:center;background:var(--c2);border-radius:12px;padding:10px;color:var(--m);font-size:12px}.st b{display:block;font-size:22px;color:var(--a)}
+.bar{height:9px;background:var(--c2);border-radius:9px;overflow:hidden;margin:3px 0 8px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));transition:width .6s}
+.bl{display:flex;justify-content:space-between;font-size:13px}
+.ml{display:flex;gap:10px;align-items:center;margin:8px 0;background:rgba(255,255,255,.025);padding:9px;border-radius:12px;border:1px solid rgba(255,255,255,.05)}.ml img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--c2);flex-shrink:0}.ml>div{flex:1}
+nav{position:fixed;bottom:0;right:0;left:0;display:flex;background:#091113;padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #1d3237;z-index:5}
+nav button{flex:1;background:none;color:var(--m);font-size:11px;padding:6px 0}nav button.on{color:var(--a)}
+table{width:100%;border-collapse:collapse}td,th{padding:7px 4px;text-align:center;border-bottom:1px solid #223a3f;font-size:13px}.w{color:var(--a);font-weight:700}
+.m{color:var(--m);font-size:12px}.big{display:block;font-size:34px;color:var(--a);direction:ltr}.bad{color:var(--r)}
+.ch{width:100%;height:80px;transform:scaleX(-1)}.warn{background:#3a2f12;color:#ffd98a;border-radius:12px;padding:10px;font-size:12px;margin:10px 0}
+.ai-box{background:linear-gradient(135deg,#183035,#1b2738);border:1px solid #2e555c;border-radius:14px;padding:12px;margin-top:10px}
+.coach-box{background:linear-gradient(135deg,#15312b,#182436);border:1.5px solid #3dd6a3;border-radius:16px;padding:14px;margin:10px 0}
+.sport-banner{background:linear-gradient(135deg,#221e36,#183238);border:1px solid #4c569c;border-radius:14px;padding:12px;margin:8px 0}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11px;background:var(--c2);color:var(--a)}
+.pill-row{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.pill{padding:6px 11px;border-radius:999px;font-size:12px;background:var(--c2);color:var(--m);cursor:pointer;border:1px solid transparent;transition:.15s}
+.pill.on{background:#18473c;color:var(--a);border-color:var(--a);font-weight:700}
+.cam-box{border:1.5px dashed #3dd6a3;border-radius:14px;padding:12px;background:#101f23;text-align:center;margin-top:8px}
+.preview-img{max-width:100%;max-height:220px;border-radius:12px;margin:8px auto;display:block;object-fit:cover;border:1px solid #2c474d}
+.item-chip{display:flex;justify-content:space-between;align-items:center;background:var(--c2);padding:6px 10px;border-radius:10px;margin:4px 0;font-size:13px}
+.phase-track{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.ph{background:var(--c2);padding:8px 6px;border-radius:10px;text-align:center;font-size:11px;border:1px solid transparent}
+.ph.on{border-color:var(--a);background:#173d34;color:var(--t);font-weight:700}
+.radar-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.radar-ring{width:96px;height:96px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;border:4px solid var(--a);background:#112327}
+.budget-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.b-box{background:var(--c2);border-radius:12px;padding:10px;text-align:center;border:1px solid rgba(255,255,255,.04)}
+.b-box b{display:block;font-size:18px;margin:2px 0}
+.swap-card{background:var(--c2);border-radius:12px;padding:10px;margin:6px 0;border-right:3px solid var(--b)}
+#t{position:fixed;top:12px;left:50%;transform:translate(-50%,-90px);background:var(--a);color:#06231a;padding:10px 16px;border-radius:12px;z-index:9;transition:.3s;font-weight:700}#t.s{transform:translate(-50%,0)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+</style></head><body>
+<h2><span>🎯 مُحكَم · الأنظمة والالتزام</span><span class="badge" id="syncBadge">محلي</span></h2>
+<main id="v"></main>
+<nav id="nav"></nav>
+<div id="t"></div>
+
+<script>
+const $=s=>document.querySelector(s),K='muhkam_v6',z2=x=>String(x).padStart(2,'0');
+function parseLocalDate(s){if(!s)return new Date();const p=String(s).split('-').map(Number);return p.length===3?new Date(p[0],p[1]-1,p[2]):new Date(s);}
+function daysDiff(a,b){const da=parseLocalDate(a),db=parseLocalDate(b);da.setHours(0,0,0,0);db.setHours(0,0,0,0);return Math.round((da-db)/864e5);}
+const dk=(d=new Date())=>d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate());
+const back=n=>{const d=new Date();d.setDate(d.getDate()-n);return dk(d)};
+
+function genDeviceId(){
+  const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let r='DEV-';
+  for(let i=0;i<6;i++)r+=chars[Math.floor(Math.random()*chars.length)];
+  return r;
+}
+const D=()=>({
+  p:{name:'',w:110,h:183,a:20,s:'m',act:1.725,g:'bal',diet:'hybrid',sport:'hybrid',ex:'',startDate:dk(),startW:110,targetW:88},
+  days:{},wt:[],ib:[],pts:0,earn:0,pl:[],cl:{},cheat:null,pr:null,rivals:[],tab:'home',
+  customPlan:null,planNote:'',aiIbReport:'',supps:[],suppLog:{},libFilter:'all',
+  calc:{foodIdx:0,grams:100,swapIdx:0},
+  coach:{auto:1,stepIdx:0,adjKcal:0,refeedUntil:null,lastReview:null,note:'',history:[]},
+  set:{min:7,api:'',model:'gemini-2.5-flash',fast:'16:8',eat:'12:00',fb:{url:'',key:'',room:'',name:'أنا',deviceId:genDeviceId(),on:0}}
+});
+
+let S,SG=null,BUSY=false,SCAN={img:'',b64:'',mime:'image/jpeg',res:null},SMART_SCAN={img:'',b64:'',mime:'image/jpeg',res:null};
+try{
+  const o=JSON.parse(localStorage.getItem(K)||localStorage.getItem('sam_v6')||localStorage.getItem('lf5')||'{}'),d=D();
+  S={
+    ...d,...o,
+    p:{...d.p,...o.p},
+    calc:{...d.calc,...(o.calc||{})},
+    coach:{...d.coach,...(o.coach||{})},
+    set:{...d.set,...o.set,fb:{...d.set.fb,...(o.set||{}).fb}}
+  };
+  if(!Array.isArray(S.supps))S.supps=[];
+  if(!S.suppLog)S.suppLog={};
+  if(!Array.isArray(S.coach.history))S.coach.history=[];
+  if(!Array.isArray(S.rivals))S.rivals=[];
+  if(!S.set.fb.deviceId)S.set.fb.deviceId=genDeviceId();
+  if(!S.p.name && S.set.fb.name && S.set.fb.name!=='أنا')S.p.name=S.set.fb.name;
+}catch(e){S=D()}
+
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}push()};
+const toast=m=>{const t=$('#t');t.textContent=m;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),2600)};
+const day=k=>{k=k||dk();return S.days[k]||(S.days[k]={m:[],aw:{},fast:0,wo:0,cheat:0,dayType:'auto',water:0,electro:0})};
+const tot=k=>{const d=S.days[k||dk()];return(d?d.m:[]).reduce((a,m)=>({k:a.k+m.k,p:a.p+m.p,c:a.c+m.c,f:a.f+m.f}),{k:0,p:0,c:0,f:0})};
+
+/* ================= قاعدة بيانات الأغذية والمكافئات بالجرام (للحاسبة الفورية وتبديل الكربوهيدرات) ================= */
+const FOODS = [
+  {id:'ch_br', cat:'protein', n:'صدور دجاج مخلية (نيئة قبل الطهي)', k:110, p:23, c:0, f:1.5, note:'بعد الشوي/الإيرفراير تفقد ~25% ماء (100 جم مطهي ≈ 150 سعرة / 31 جم بروتين)'},
+  {id:'ch_ck', cat:'protein', n:'صدور دجاج مشوية / إيرفراير (مطهي)', k:155, p:31, c:0, f:3.2, note:'مصدر البروتين الأساسي قليل الدهون'},
+  {id:'qurish', cat:'protein', n:'جبنة قريش مصرية قليلة الدسم', k:98, p:14, c:3.5, f:3, note:'بروتين كازين بطيء الامتصاص ممتاز للعشاء أو السحور'},
+  {id:'egg_w', cat:'protein', n:'بيضة كاملة متوسطة (≈ 55 جم)', k:78, p:6.5, c:0.6, f:5.3, note:'القيم لكل 100 جم بيض كامل = 143 سعرة، 12.6 جم بروتين'},
+  {id:'egg_100', cat:'protein', n:'بيض كامل (بالجرام)', k:143, p:12.6, c:0.7, f:9.5, note:'البيضة الواحدة ≈ 55–60 جم'},
+  {id:'tuna', cat:'protein', n:'تونة مصفاة من الزيت / بالماء', k:116, p:26, c:0, f:1, note:'سريعة التحضير وغنية بالبروتين الصافي'},
+  {id:'beef', cat:'protein', n:'لحم بقري أحمر صافي (مطهي)', k:210, p:28, c:0, f:10, note:'غني بالحديد والكرياتين الطبيعي'},
+  {id:'whey', cat:'protein', n:'واي بروتين (Whey Protein)', k:380, p:78, c:6, f:4, note:'السكوب القياسي 30 جم = 114 سعرة و 23.5 جم بروتين'},
+
+  {id:'oats', cat:'carb', n:'شوفان حبة كاملة (جاف)', k:379, p:13.2, c:67.7, f:6.5, note:'كارب معقد بطيء الامتصاص ممتاز للفطار أو قبل التمرين بـ 90 دقيقة'},
+  {id:'rice_raw', cat:'carb', n:'أرز أبيض / بسمتي (جاف قبل الطهي)', k:360, p:7, c:79, f:0.6, note:'كل 100 جم أرز جاف تعطي ≈ 260–280 جم أرز مطهي'},
+  {id:'rice_ck', cat:'carb', n:'أرز أبيض / بسمتي (مطهي)', k:130, p:2.7, c:28, f:0.3, note:'سهل الهضم وسريع لتعويض الجليكوجين بعد الجيم'},
+  {id:'potato', cat:'carb', n:'بطاطس مشوية / مسلوقة', k:87, p:1.9, c:20.1, f:0.1, note:'أعلى مؤشر شبع بين مصادر الكارب وأقل سعرات لكل 100 جم'},
+  {id:'sweet_pot', cat:'carb', n:'بطاطا حلوة مشوية', k:90, p:2, c:20.7, f:0.2, note:'ممتازة قبل حصة الكيكبوكسينج بساعة'},
+  {id:'corn', cat:'carb', n:'ذرة حلوة مسلوقة / مشوية', k:96, p:3.4, c:21, f:1.5, note:'بديل خفيف للبطاطس أو الأرز'},
+  {id:'tortilla', cat:'carb', n:'خبز تورتيلا أبيض / قمح', k:295, p:8, c:49, f:7, note:'الرغيف المتوسط (45 جم) ≈ 133 سعرة و 22 جم كارب'},
+  {id:'baladi', cat:'carb', n:'خبز بلدي مصري', k:255, p:8.5, c:51, f:1.5, note:'الرغيف المتوسط (90–100 جم) ≈ 240 سعرة'},
+  {id:'foul', cat:'carb', n:'فول مدمس سادة (بدون زيت)', k:110, p:7.6, c:19.6, f:0.4, note:'يجمع بين الكارب المعقد والألياف والبروتين النباتي'},
+  {id:'dates', cat:'carb', n:'تمر رطب / جاف (منزوع النوى)', k:282, p:2.5, c:75, f:0.4, note:'3 تمرات (≈ 25 جم) = 70 سعرة و 19 جم كارب سريع قبل الكيكبوكسينج'},
+  {id:'banana', cat:'carb', n:'موز طازج (مقشر)', k:89, p:1.1, c:22.8, f:0.3, note:'موزة متوسطة (115 جم) ≈ 102 سعرة و 26 جم كارب'},
+
+  {id:'olive', cat:'fat', n:'زيت زيتون بكر / سمن بلدي', k:884, p:0, c:0, f:100, note:'الملعقة الكبيرة (14 مل) = 120 سعرة'},
+  {id:'pb', cat:'fat', n:'زبدة فول سوداني طبيعية', k:588, p:25, c:20, f:50, note:'عالية السعرات جدًا — تُوزن بالجرام بدقة'},
+  {id:'nuts', cat:'fat', n:'مكسرات مشكلة (لوز / عين جمل / كاجو)', k:607, p:20, c:21, f:54, note:'حفنة 20 جم = 121 سعرة'},
+  {id:'cocoa', cat:'fat', n:'كاكاو خام غير محلى', k:228, p:19.6, c:57.9, f:13.7, note:'ملعقة 10 جم = 23 سعرة فقط وتُعطي نكهة غنية للشوفان'}
+];
+
+/* ================= تعريف الأنظمة الرياضية وتوزيع الماكروز وأنواع أيام التمرين ================= */
+const DIETS = {
+  hybrid: {
+    name: '🥊 هجين (جيم + كيكبوكسينج)',
+    short: 'هجين رياضي',
+    prot: 2.1, fatPct: 0.24,
+    desc: 'بروتين عالٍ (2.1 جم/كجم) للاستشفاء العضلي من الحديد، وكارب ذكي لدعم مجهود الكيكبوكسينج اللاهوائي دون إرهاق.',
+    timing: '⚡ قبل الكيكبوكسينج بـ 60-90 دقيقة: كارب متوسط الامتصاص (موز/شوفان/بطاطس). بعد الجيم: بروتين سريع + كارب لتعويض الجليكوجين.'
+  },
+  combat: {
+    name: '🥋 فنون قتالية وكيكبوكسينج',
+    short: 'كيكبوكسينج',
+    prot: 1.9, fatPct: 0.22,
+    desc: 'كارب أعلى نسبيًا لتغذية الجولات عالية الكثافة والسرعة، مع إلكترولايت وسوائل لتعويض التعرق الشديد.',
+    timing: '⚡ قبل الحصة بـ 45-60 دقيقة: كارب سريع/متوسط (تمر + قهوة أو توست بعسل) + ماء وإلكترولايت أثناء التدريب.'
+  },
+  gym: {
+    name: '🏋️ حديد وتضخيم صافي / Recomp',
+    short: 'جيم وبناء عضل',
+    prot: 2.2, fatPct: 0.25,
+    desc: 'أعلى نسبة بروتين (2.2 جم/كجم) لتحفيز التخليق البروتيني وحماية الكتلة العضلية مع توزيع الكارب حول التمرين.',
+    timing: '⚡ حول تمرين الحديد: 35% من كارب اليوم قبل التمرين بـ 90 دقيقة و35% بعده مباشرة مع 35-45 جم بروتين.'
+  },
+  carbcycle: {
+    name: '🔄 تدوير الكارب (Carb Cycling)',
+    short: 'تدوير الكارب',
+    prot: 2.1, fatPct: 0.25,
+    desc: 'يرفع الكارب والسعرات تلقائيًا في أيام الكيكبوكسينج والجيم، ويخفض الكارب ويرفع الدهون الصحية في أيام الراحة.',
+    timing: '⚡ في أيام التمرين: كارب مرتفع حول الحصة. في أيام الراحة: التركيز على البروتين والدهون الصحية والشبع.'
+  },
+  hp: {
+    name: '🥩 عالي البروتين (High Protein)',
+    short: 'عالي البروتين',
+    prot: 2.2, fatPct: 0.25,
+    desc: 'مناسب للتنشيف السريع مع الحفاظ على الكتلة العضلية ورفع الشبع.',
+    timing: '⚡ توزيع البروتين على 4 وجبات متساوية (35-45 جم بروتين في كل وجبة).'
+  },
+  bal: {
+    name: '⚖️ متوازن (Balanced)',
+    short: 'متوازن',
+    prot: 2.0, fatPct: 0.28,
+    desc: 'توزيع معتدل يناسب النشاط العام والتنشيف التدريجي.',
+    timing: '⚡ 3 وجبات رئيسية متوازنة + سناك غني بالبروتين.'
+  },
+  fast: {
+    name: '⏳ صيام متقطع (16:8)',
+    short: 'صيام متقطع',
+    prot: 2.0, fatPct: 0.27,
+    desc: 'حصر السعرات في نافذة 8 ساعات لتحسين حساسية الإنسولين مع الحفاظ على البروتين.',
+    timing: '⚡ يُفضّل أن يكون التمرين في نهاية فترة الصيام أو داخل نافذة الأكل مباشرة.'
+  },
+  keto: {
+    name: '🥑 كيتو (Keto)',
+    short: 'كيتو',
+    prot: 1.8, fatPct: 0.70,
+    desc: 'منخفض الكارب جدًا (25 جم صافي) للاعتماد على الدهون كمصدر طاقة.',
+    timing: '⚡ الاهتمام بالصوديوم والبوتاسيوم والمغنيسيوم قبل أي مجهود بدني.'
+  }
+};
+
+const DAY_TYPES = {
+  auto:   {lb:'تلقائي (حسب الجدول)', kBonus:0,    cMult:1.0,  badge:'عادي'},
+  kick:   {lb:'🥊 يوم كيكبوكسينج',   kBonus:+180, cMult:1.25, badge:'+طاقة جولات'},
+  gym:    {lb:'🏋️ يوم تمرين جيم',     kBonus:+120, cMult:1.15, badge:'+استشفاء عضلي'},
+  double: {lb:'🔥 يوم مزدوج (جيم + قتال)', kBonus:+280, cMult:1.35, badge:'+حمل عالي'},
+  rest:   {lb:'🧘 يوم راحة واستشفاء', kBonus:-120, cMult:0.75, badge:'-كارب / راحة'}
+};
+
+/* صور الوجبات: مكتبة + مطابقة تلقائية + بديل SVG لا ينكسر */
+const fb=e=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='400' height='240'><rect width='100%' height='100%' fill='#1d3237'/><text x='50%' y='62%' font-size='90' text-anchor='middle'>${e}</text></svg>`);
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName=='IMG'&&!i.dataset.f){i.dataset.f=1;i.src=fb(i.alt)}},true);
+const KW=[
+  [/دجاج|فراخ|صدور|شيش/,'1546069901-ba9599a7e63c','🍗'],
+  [/سمك|سلمون|تونة|جمبري/,'1467003909585-2f8a72700288','🐟'],
+  [/بيض|أومليت|شكشوكة/,'1482049016688-2d3e1b311543','🍳'],
+  [/سلطة|خضار|بروكلي/,'1512621776951-a57141f2eefd','🥗'],
+  [/لحم|ستيك|كفتة|برجر/,'1555939594-58d7cb561ad1','🥩'],
+  [/شوفان|موز|فطار|جرانولا/,'1493770348161-369560ae357d','🥣'],
+  [/زبادي|قريش|جبن/,'1488477181946-6428a0291777','🥛'],
+  [/بطاطس|أرز|مكرونة|تورتيلا|فول|تمر/,'1518779578993-ec3579fee39f','🍠']
+];
+function matchImg(name, existingId, existingEmoji){
+  if(existingId) return {i:existingId, e:existingEmoji||'🍽️'};
+  const w = KW.find(x=>x[0].test(name||''));
+  return w ? {i:w[1], e:w[2]} : {i:'', e:existingEmoji||'🍽️'};
+}
+const im=m=>{
+  if(m.thumb) return `<img src="${m.thumb}" alt="${m.e||'📸'}" loading="lazy">`;
+  const info=matchImg(m.n,m.i,m.e);
+  return `<img src="${info.i?'https://images.unsplash.com/photo-'+info.i+'?w=400&q=70&auto=format':fb(info.e)}" alt="${info.e}" loading="lazy">`;
+};
+
+/* مكتبة وجبات شاملة بما فيها وجبات الرياضيين (قبل وبعد التمرين) */
+const ML=[
+  {id:'m1',n:'شوفان بالبروتين والموز والكاكاو الخام',t:'f',d:'hybrid combat gym carbcycle bal hp fast',k:440,p:36,c:56,f:8,i:'1493770348161-369560ae357d',e:'🥣'},
+  {id:'m2',n:'أومليت 3 بيضات بالجبن',t:'f',d:'keto bal fast hp carbcycle',k:380,p:27,c:5,f:28,i:'1482049016688-2d3e1b311543',e:'🍳'},
+  {id:'m3',n:'200 جم جبنة قريش + 2 بيضة مسلوقة + تورتيلا',t:'f',d:'hybrid combat gym carbcycle bal hp fast',k:430,p:38,c:28,f:16,i:'1488477181946-6428a0291777',e:'🧀'},
+  {id:'m4',n:'فول بزيت الزيتون + 3 بيضات مسلوقة',t:'f',d:'hybrid combat gym bal hp fast',k:460,p:32,c:42,f:17,i:'1518779578993-ec3579fee39f',e:'🫘'},
+  {id:'m5',n:'220 جم صدور دجاج إيرفراير + 180 جم أرز بسمتي',t:'l',d:'hybrid combat gym carbcycle bal hp fast',k:570,p:56,c:58,f:10,i:'1546069901-ba9599a7e63c',e:'🍗'},
+  {id:'m6',n:'220 جم صدور دجاج إيرفراير + 220 جم بطاطس مشوية',t:'l',d:'hybrid combat gym carbcycle bal hp fast',k:530,p:54,c:50,f:9,i:'1546069901-ba9599a7e63c',e:'🍠'},
+  {id:'m7',n:'200 جم ستيك لحم مع بروكلي بالزبدة',t:'l',d:'keto hp carbcycle gym',k:610,p:48,c:8,f:43,i:'1555939594-58d7cb561ad1',e:'🥩'},
+  {id:'m8',n:'شيش طاووق دجاج مشوي مع أفوكادو',t:'l',d:'keto bal hp fast carbcycle',k:510,p:46,c:9,f:31,i:'1546069901-ba9599a7e63c',e:'🍢'},
+  {id:'m9',n:'200 جم سلمون مشوي مع أفوكادو',t:'d',d:'keto bal hp fast gym hybrid',k:580,p:42,c:9,f:41,i:'1467003909585-2f8a72700288',e:'🐟'},
+  {id:'m10',n:'علبتين تونة مصفاة + زيت زيتون + تورتيلا',t:'d',d:'hybrid combat gym carbcycle bal hp fast',k:450,p:46,c:24,f:18,i:'1512621776951-a57141f2eefd',e:'🐟'},
+  {id:'m11',n:'200 جم كفتة مشوية مع بطاطس مشوية',t:'d',d:'hybrid gym bal hp carbcycle',k:540,p:43,c:32,f:26,i:'1555939594-58d7cb561ad1',e:'🥩'},
+  {id:'m12',n:'250 جم جبنة قريش بزيت الزيتون والزعتر',t:'d',d:'keto bal hp fast carbcycle gym hybrid',k:340,p:33,c:7,f:19,i:'1488477181946-6428a0291777',e:'🥛'},
+  {id:'m13',n:'⚡ قبل الكيكبوكسينج: موزة + 3 تمرات + قهوة سادة',t:'pre',d:'hybrid combat gym carbcycle bal fast',k:195,p:3,c:46,f:1,i:'1493770348161-369560ae357d',e:'🥊'},
+  {id:'m14',n:'⚡ قبل الجيم بـ 60د: 60 جم شوفان + سكوب واي بروتين',t:'pre',d:'hybrid combat gym carbcycle bal hp',k:330,p:31,c:41,f:5,i:'1493770348161-369560ae357d',e:'🏋️'},
+  {id:'m15',n:'🔋 استشفاء بعد التمرين: سكوب واي + 200 جم بطاطس/ذرة حلوة',t:'post',d:'hybrid combat gym carbcycle bal hp',k:310,p:29,c:44,f:2,i:'1518779578993-ec3579fee39f',e:'🔋'},
+  {id:'m16',n:'زبادي يوناني مع حفنة مكسرات',t:'s',d:'bal keto hp fast carbcycle gym hybrid',k:230,p:20,c:9,f:12,i:'1488477181946-6428a0291777',e:'🥛'}
+];
+
+/* قاعدة مكملات رياضية متكاملة */
+const SUPP_DB=[
+  {n:'كرياتين مونوهيدرات (Creatine Monohydrate)',dose:'5 جم يوميًا مع الماء في أي وقت',tags:'hybrid combat gym carbcycle bal fast hp',why:'يرفع مخزون ATP للقوة الانفجارية في اللكمات والركلات وأوزان الجيم ويحافظ على الامتلاء العضلي.'},
+  {n:'واي بروتين (Whey Protein)',dose:'1 سكوب (25-30 جم) بعد التمرين أو لسد عجز البروتين',tags:'hybrid combat gym carbcycle bal fast hp keto',why:'امتصاص سريع للاستشفاء العضلي بعد الجيم أو حصة الكيكبوكسينج.'},
+  {n:'إلكترولايت / أملاح معدنية (صوديوم، بوتاسيوم، مغنيسيوم)',dose:'جرعة مذابة في الماء أثناء حصة الكيكبوكسينج',tags:'hybrid combat carbcycle keto fast',why:'يعوض الأملاح المفقودة في التعرق الشديد ويمنع الشد العضلي وهبوط الأداء في الجولات الأخيرة.'},
+  {n:'مغنيسيوم كيليت / جليسينات + زنك',dose:'300 مجم مغنيسيوم + 15-30 مجم زنك مساءً',tags:'hybrid combat gym carbcycle bal fast hp keto',why:'يسرّع استشفاء الجهاز العصبي والعضلي بعد مجهود الحديد والقتال ويعمّق النوم.'},
+  {n:'أوميجا 3 (Omega-3 EPA/DHA)',dose:'1000-2000 مجم يوميًا مع وجبة رئيسية',tags:'hybrid combat gym carbcycle bal fast hp keto',why:'يقلل التهابات المفاصل والأوتار الناتجة عن الكيس واللكمات والأوزان الثقيلة.'},
+  {n:'كولاجين + فيتامين C',dose:'10 جم كولاجين قبل التمرين بـ 45 دقيقة',tags:'hybrid combat gym',why:'يدعم صحة الأربطة والمفاصل (الرسغ، الكتف، الركبة) في رياضات الالتحام والحديد.'},
+  {n:'كافيين / مستخلص القهوة الخضراء',dose:'100-200 مجم قبل التمرين بـ 30 دقيقة',tags:'hybrid combat gym carbcycle bal fast hp keto',why:'يرفع سرعة رد الفعل والتركيز والقوة في التمرين أثناء فترات عجز السعرات.'},
+  {n:'فيتامين D3 + B-Complex',dose:'جرعة يومية صباحًا مع الفطار',tags:'hybrid combat gym carbcycle bal fast hp keto',why:'أساسي لإنتاج الطاقة، صحة العظام، وكفاءة الأداء الرياضي اليومي.'}
+];
+
+/* ================= محرك المدرب الذكي والتدرج في عجز السعرات ================= */
+const PHASES = [
+  {id:0, name:'المرحلة 1: التمهيد', pct:10, desc:'عجز لطيف 10% لتعويد الجسم والحفاظ على طاقة التمرين دون صدمة'},
+  {id:1, name:'المرحلة 2: الحرق المتوازن', pct:15, desc:'عجز 15% لحرق الدهون بثبات مع دعم الاستشفاء العضلي'},
+  {id:2, name:'المرحلة 3: التنشيف المركز', pct:20, desc:'عجز 20% لكسر الثبات مع توجيه الكارب حول التمرين لحماية الأداء'},
+  {id:3, name:'مرحلة إنعاش الأيض (Refeed)', pct:0, desc:'رفع السعرات لمستوى الثبات 48 ساعة لإعادة شحن الجليكوجين وتنشيط الحرق'}
+];
+
+function ibA(){
+  const a=S.ib;if(a.length<2)return null;
+  const x=a[a.length-1],y=a[a.length-2],df=x.fat-y.fat,ds=x.smm-y.smm;
+  let m,cl='',loss=0;
+  if(df<0&&ds>=0)m='تنشيف ممتاز ✅ نزلت الدهون مع ثبات/زيادة العضلات';
+  else if(ds<-0.5){m='⚠️ فقدان عضلات سريع ('+ds.toFixed(1)+' كجم): تم تخفيف العجز ورفع البروتين لحماية عضلاتك';cl='bad';loss=1}
+  else if(df<0)m='نزول دهون مع فقد عضلي بسيط، راقب البروتين والكارب حول التمرين';
+  else m='الدهون ثابتة أو زادت: المدرب يراجع السعرات ومعدل النزول';
+  return{m,cl,loss,df,ds};
+}
+
+function getCoachState(k){
+  k = k || dk();
+  const p = S.p, ib = S.ib[S.ib.length-1], an = ibA();
+  const bmr = ib && ib.bmr ? +ib.bmr : 10*p.w + 6.25*p.h - 5*p.a + (p.s=='m'?5:-161);
+  const tdee = Math.round(bmr * p.act);
+
+  const daysElapsed = Math.max(0, daysDiff(k, p.startDate||k));
+  const weeksElapsed = Math.floor(daysElapsed / 7);
+
+  const inRefeed = S.coach.refeedUntil && k <= S.coach.refeedUntil;
+  let phaseIdx = S.coach.auto ? Math.min(2, Math.floor(weeksElapsed / 2)) : (S.coach.stepIdx || 0);
+  if(inRefeed) phaseIdx = 3;
+
+  let deficitPct = 0;
+  if(p.g == 'keep') deficitPct = 0;
+  else if(p.g == 'gain') deficitPct = -0.10;
+  else if(inRefeed) deficitPct = 0;
+  else {
+    const baseLadder = p.g == 'fast' ? [0.15, 0.20, 0.25] : [0.10, 0.15, 0.20];
+    deficitPct = baseLadder[Math.min(2, phaseIdx)] || 0.15;
+  }
+
+  let protBonus = 0;
+  if(an && an.loss && deficitPct > 0){
+    deficitPct = Math.max(0.08, deficitPct - 0.05);
+    protBonus = 0.2;
+  }
+
+  const dObj = S.days[k] || {dayType:'auto'};
+  const dtKey = dObj.dayType || 'auto';
+  const dtInfo = DAY_TYPES[dtKey] || DAY_TYPES.auto;
+
+  let kc = tdee * (1 - deficitPct) + (S.coach.adjKcal || 0) + dtInfo.kBonus;
+  if(S.cheat && k && !inRefeed){
+    const n = daysDiff(k, S.cheat);
+    if(n >= 1 && n <= 3) kc -= 125;
+  }
+  const minSafe = p.s == 'm' ? 1550 : 1250;
+  kc = Math.max(minSafe, Math.round(kc));
+
+  let weeklyRate = 0, status = 'بداية المتابعة';
+  if(S.wt.length >= 2){
+    const recent = S.wt.slice(-4);
+    const first = recent[0], last = recent[recent.length-1];
+    const diffDays = Math.max(1, daysDiff(last.d, first.d));
+    weeklyRate = +(((last.w - first.w) / diffDays) * 7).toFixed(2);
+    if(p.g == 'fast' || p.g == 'bal'){
+      if(weeklyRate < -1.1) status = '⚠️ نزول سريع جدًا (قد يؤثر على الأداء والعضلات)';
+      else if(weeklyRate <= -0.35) status = '✅ معدل نزول مثالي وصحي';
+      else if(weeklyRate < 0) status = '🐢 نزول بطيء (يحتاج تدرج إضافي)';
+      else status = '⏸️ ثبات وزن (يحتاج مراجعة المدرب)';
+    }
+  }
+
+  return {
+    bmr: Math.round(bmr), tdee, kc,
+    deficitKcal: Math.max(0, tdee - kc),
+    deficitPct: Math.max(0, Math.round((1 - kc / tdee) * 100)),
+    phaseIdx, phase: PHASES[phaseIdx] || PHASES[1],
+    weeksElapsed, inRefeed, weeklyRate, status, protBonus, dtKey, dtInfo
+  };
+}
+
+function tg(k, dt){
+  const p = S.p, d = dt || p.diet, cs = getCoachState(k);
+  const cfg = DIETS[d] || DIETS.hybrid;
+  const kc = cs.kc;
+  const pr = p.w * (cfg.prot + cs.protBonus);
+
+  let c, fa;
+  if(d == 'keto'){
+    c = 25;
+    fa = (kc - pr*4 - c*4) / 9;
+  } else if(d == 'carbcycle'){
+    const baseCarbKcal = kc * (0.42 * cs.dtInfo.cMult);
+    c = Math.max(60, baseCarbKcal / 4);
+    fa = Math.max(35, (kc - pr*4 - c*4) / 9);
+    c = (kc - pr*4 - fa*9) / 4;
+  } else {
+    const fPct = cfg.fatPct;
+    fa = (kc * fPct) / 9;
+    c = (kc - pr*4 - fa*9) / 4;
+  }
+  return {kc: Math.round(kc), p: Math.round(pr), c: Math.max(0, Math.round(c)), f: Math.max(0, Math.round(fa)), bmr: cs.bmr, tdee: cs.tdee};
+}
+
+function setDayType(type){
+  day().dayType = type;
+  save(); render();
+  toast('تم ضبط اليوم: ' + DAY_TYPES[type].lb);
+}
+
+/* رادار كوتش سام: تحليل توازن السعرات والماكروز وبقية الميزانية */
+function getCoachRadar(){
+  const t = tot(), g = tg(dk()), cs = getCoachState(dk());
+  const remK = g.kc - t.k, remP = g.p - t.p, remC = g.c - t.c, remF = g.f - t.f;
+  const pctK = g.kc ? Math.round((t.k / g.kc) * 100) : 0;
+  const pctP = g.p ? Math.round((t.p / g.p) * 100) : 0;
+
+  let score = 100;
+  if(t.k === 0) score = 50;
+  else {
+    if(t.k > g.kc * 1.1) score -= Math.min(35, Math.round((t.k - g.kc)/15));
+    if(pctP < pctK - 15) score -= 15;
+    if(t.p >= g.p * 0.9 && t.k <= g.kc * 1.05) score = Math.min(100, score + 10);
+  }
+  score = Math.max(15, Math.min(100, score));
+
+  let verdict = '', color = 'var(--a)';
+  if(t.k === 0){
+    verdict = `ابدأ يومك بوجبة غنية بالبروتين (${Math.round(g.p*0.3)} جم بروتين) لضبط الشهية والحفاظ على عضلاتك.`;
+    color = 'var(--b)';
+  } else if(remK < -120){
+    verdict = `⚠️ تجاوزت هدف اليوم بـ ${Math.abs(remK)} سعرة. اجعل الوجبة القادمة بروتين صافي فقط (مثل جبنة قريش أو صدور دجاج) أو زِد 20 دقيقة كارديو.`;
+    color = 'var(--r)';
+  } else if(remP > 35 && remK < remP * 4.5){
+    verdict = `🎯 ميزانية السعرات ضيقة ومتبقي لك ${remP} جم بروتين: ركّز حصريًا على صدور الدجاج، التونة بالماء، بياض البيض، أو سكوب واي بروتين.`;
+    color = 'var(--b)';
+  } else if(remK <= 150 && remP <= 15){
+    verdict = `🏆 أداء مثالي! أغلقت ميزانية اليوم بدقة عالية مع حماية الكتلة العضلية.`;
+    color = 'var(--a)';
+  } else {
+    const mealsLeft = remK > 900 ? 2 : 1;
+    verdict = `📊 متبقي لك ${remK} سعرة و ${Math.max(0,remP)} جم بروتين — مثالية لـ ${mealsLeft === 2 ? 'وجبتين متوازنتين' : 'وجبة ختامية مشبعة'} (${Math.round(remK/mealsLeft)} سعرة / ${Math.max(0,Math.round(remP/mealsLeft))} جم بروتين للوجبة).`;
+    color = 'var(--a)';
+  }
+
+  return {score, verdict, color, remK, remP, remC, remF, pctK, pctP};
+}
+
+/* الفحص الأسبوعي الذكي للمدرب */
+function runSmartCoachLocal(){
+  const cs = getCoachState(dk());
+  let msg = '', delta = 0;
+
+  if(S.wt.length < 2 && S.ib.length < 2){
+    msg = `أنت حاليًا في "${cs.phase.name}" على نظام "${(DIETS[S.p.diet]||DIETS.hybrid).short}" بهدف ${cs.kc} سعرة. سجّل وزنك مرتين على الأقل خلال الأسبوع ليقوم كوتش سام بضبط العجز تلقائيًا حسب استجابة جسمك وأدائك في التمرين.`;
+    S.coach.note = msg;
+    S.coach.lastReview = dk();
+    save(); render();
+    return toast('تم تحديث توجيه كوتش سام 🦈');
+  }
+
+  const an = ibA();
+  if(an && an.loss){
+    delta = +120;
+    S.coach.adjKcal = Math.min(300, (S.coach.adjKcal || 0) + delta);
+    msg = `رصدت فقدان كتلة عضلية في InBody (${an.ds.toFixed(1)} كجم)؛ تم رفع السعرات +${delta} سعرة وتثبيت البروتين العالي لحماية العضلات أثناء التمرين.`;
+  } else if(cs.weeklyRate < -1.1){
+    delta = +150;
+    S.coach.adjKcal = Math.min(300, (S.coach.adjKcal || 0) + delta);
+    msg = `وزنك ينزل بسرعة عالية (${Math.abs(cs.weeklyRate)} كجم/أسبوع). تم تخفيف العجز بإضافة +${delta} سعرة للحفاظ على قوتك في الجيم والسرعة في الكيكبوكسينج.`;
+  } else if(cs.weeklyRate >= -0.2 && (S.p.g == 'bal' || S.p.g == 'fast')){
+    const wk = [...Array(7)].map((_,i)=>back(i));
+    const loggedDays = wk.filter(d=>S.days[d] && tot(d).k > 0).length;
+    if(loggedDays < 4){
+      msg = `الوزن ثابت (${cs.weeklyRate > 0 ? '+' : ''}${cs.weeklyRate} كجم)، لكنك سجلت ${loggedDays} أيام فقط هذا الأسبوع. التزم بتسجيل وجباتك 5 أيام على الأقل قبل خفض السعرات.`;
+    } else if(cs.weeksElapsed >= 4 && cs.deficitPct >= 20 && !cs.inRefeed){
+      const d2 = new Date(); d2.setDate(d2.getDate() + 2);
+      S.coach.refeedUntil = dk(d2);
+      msg = `بعد 4 أسابيع من العجز وثبات الوزن، فعّلت لك "مرحلة إنعاش الأيض (Refeed)" لمدة يومين عند سعرات الثبات (${cs.tdee} سعرة) لإعادة شحن الجليكوجين وكسر الثبات.`;
+    } else {
+      delta = -100;
+      S.coach.adjKcal = Math.max(-450, (S.coach.adjKcal || 0) + delta);
+      msg = `الالتزام ممتاز لكن الوزن ثابت؛ تم تطبيق تدرج ذكي بخفض ${Math.abs(delta)} سعرة إضافية ليصبح هدفك الجديد ${getCoachState(dk()).kc} سعرة.`;
+    }
+  } else {
+    msg = `معدل نزولك ممتاز (${Math.abs(cs.weeklyRate)} كجم/أسبوع) ضمن "${cs.phase.name}". حافظ على توزيع الكارب قبل وبعد التمرين.`;
+  }
+
+  S.coach.note = msg;
+  S.coach.lastReview = dk();
+  S.coach.history.unshift({d: dk(), kc: getCoachState(dk()).kc, note: msg});
+  S.coach.history = S.coach.history.slice(0, 15);
+  save(); render();
+  toast('تمت مراجعة خطتك بنجاح ✅');
+}
+
+async function runSmartCoachAI(){
+  if(!S.set.api) return runSmartCoachLocal();
+  BUSY = true; render();
+  const cs = getCoachState(dk()), g = tg(dk()), ib = S.ib[S.ib.length-1];
+  const recentWt = S.wt.slice(-6).map(x=>`${x.d}: ${x.w} كجم`).join(' | ');
+  const wk = [...Array(7)].map((_,i)=>back(i));
+  const avgK = Math.round(wk.reduce((s,d)=>s+tot(d).k,0) / Math.max(1, wk.filter(d=>tot(d).k>0).length));
+
+  const prompt = `أنت كوتش سام (مدرب تغذية رياضية خبير بأسلوب علمي عملي ومباشر) تدير خطة تدرج ذكي في عجز السعرات للاعب يمارس الرياضة (${S.p.sport || 'جيم وكيكبوكسينج'}).
+بيانات المتدرب:
+- الوزن الحالي: ${S.p.w} كجم (البداية: ${S.p.startW} كجم، المستهدف: ${S.p.targetW} كجم)، الطول: ${S.p.h} سم، العمر: ${S.p.a}.
+- الهدف: ${S.p.g}، النظام الغذائي: ${(DIETS[S.p.diet]||DIETS.hybrid).name}، نوع اليوم الحالي: ${cs.dtInfo.lb}.
+- الأسبوع رقم: ${cs.weeksElapsed + 1}، TDEE الثبات: ${cs.tdee} سعرة، السعرات الحالية: ${g.kc} سعرة.
+- سجل الوزن الأخير: ${recentWt || 'قراءة واحدة فقط'}.
+- متوسط السعرات المسجلة آخر أسبوع: ${avgK || 'غير كافٍ'} سعرة.
+${ib ? `- آخر InBody (${ib.d}): عضلات ${ib.smm} كجم، دهون ${ib.pbf}%.` : ''}
+
+المطلوب: قيّم استجابة الجسم مع مراعاة متطلبات الجيم والكيكبوكسينج (الاستشفاء والجليكوجين)، وقرر تعديل السعرات أو تفعيل Refeed.
+أعد JSON فقط بهذا الشكل الدقيق:
+{
+  "adjDelta": رقم_التعديل_على_السعرات_مثل_0_أو_سالب100_أو_120,
+  "refeedDays": 0_أو_2,
+  "headline": "عنوان قصير لقرار التحليل",
+  "advice": "شرح عملي في 3 جمل يوضح القرار وتوقيت الكارب حول الجيم والكيكبوكسينج"
+}`;
+
+  const res = await callGemini([{text: prompt}], true);
+  BUSY = false;
+  if(res && res.advice){
+    const dlt = Math.max(-200, Math.min(250, +res.adjDelta || 0));
+    S.coach.adjKcal = Math.max(-500, Math.min(400, (S.coach.adjKcal || 0) + dlt));
+    if(+res.refeedDays > 0){
+      const d2 = new Date(); d2.setDate(d2.getDate() + (+res.refeedDays));
+      S.coach.refeedUntil = dk(d2);
+    }
+    const newKc = getCoachState(dk()).kc;
+    S.coach.note = `**${res.headline || 'تحديث الخطط'}:** ${res.advice} (هدفك المحدّث: ${newKc} سعرة).`;
+    S.coach.lastReview = dk();
+    S.coach.history.unshift({d: dk(), kc: newKc, note: res.advice});
+    S.coach.history = S.coach.history.slice(0, 15);
+    toast('تم تحديث خطة التدرج بواسطة الذكاء الاصطناعي ✨');
+  } else {
+    runSmartCoachLocal();
+    return;
+  }
+  save(); render();
+}
+
+function setCoachPhase(idx){
+  S.coach.auto = 0;
+  if(idx === 3){
+    const d2 = new Date(); d2.setDate(d2.getDate() + 2);
+    S.coach.refeedUntil = dk(d2);
+    S.coach.stepIdx = 3;
+    toast('تم تفعيل مرحلة إنعاش الأيض لمدة 48 ساعة 🔋');
+  } else {
+    S.coach.refeedUntil = null;
+    S.coach.stepIdx = idx;
+    toast('تم الانتقال إلى ' + PHASES[idx].name);
+  }
+  save(); render();
+}
+
+/* النقاط والسلسلة */
+function aw(key,n,why){
+  const d=day();if(d.aw[key])return;d.aw[key]=1;
+  S.pts+=n;S.earn+=n;S.pl.unshift({d:dk(),n,why});S.pl=S.pl.slice(0,80);
+  toast('+'+n+' نقطة: '+why);
+}
+const kOk=(t,g)=>t.k>=g.kc*.8&&t.k<=g.kc*1.08;
+function ev(){const t=tot(),g=tg(dk());if(kOk(t,g))aw('kc',20,'الالتزام بالسعرات');if(t.p>=g.p*.9)aw('pr',25,'هدف البروتين')}
+function okDay(k){const d=S.days[k];if(!d)return 0;if(d.cheat)return 1;const t=tot(k),g=tg(k);return t.k>0&&kOk(t,g)&&t.p>=g.p*.9?1:0}
+function streak(){let n=0,i=okDay(dk())?0:1;for(;i<400;i++){if(okDay(back(i)))n++;else break}return n}
+const act=x=>{const d=day();if(d[x])return;d[x]=1;aw(x,15,x=='wo'?'إتمام التمرين':'إتمام نافذة الصيام');ev();save();render()};
+
+/* ملخص الشريك */
+function sum(){
+  const wk=[...Array(7)].map((_,i)=>back(i));let wp=0,pd=0,kd=0,ps=0;
+  S.pl.forEach(x=>{if(wk.includes(x.d)&&x.n>0)wp+=x.n});
+  wk.forEach(k=>{if(!S.days[k])return;const t=tot(k),g=tg(k);if(t.p>=g.p*.9)pd++;if(kOk(t,g))kd++});
+  for(let i=0;i<60;i++){const k=back(i);if(S.days[k]&&tot(k).p>=tg(k).p*.9)ps++;else if(i)break}
+  const a=ibA();
+  const f=S.set.fb;
+  const userName=(S.p.name||f.name||'متسابق').trim();
+  const devId=(f.deviceId||'DEV-LOCAL').trim();
+  return{n:userName,did:devId,t:Date.now(),tp:S.earn,wp,td:S.pl.filter(x=>x.d==dk()&&x.n>0).reduce((s,x)=>s+x.n,0),st:streak(),pa:Math.round(pd/7*100),ka:Math.round(kd/7*100),ps,df:a?+a.df.toFixed(1):0,ds:a?+a.ds.toFixed(1):0};
+}
+
+/* السحابة: Firebase Realtime Database عبر REST (يدعم الغرف وملفات تعريف المتنافسين) */
+const F=()=>S.set.fb;
+const normDbUrl=u=>String(u||'').trim().replace(/\/+$/,'').replace(/\.json$/i,'');
+const nm=()=>((F().deviceId||'dev')+'_'+(F().name||'me')).replace(/[.$#\[\]\/]/g,'_');
+const au=()=>{
+  const k=String(F().key||'').trim();
+  if(!k)return '';
+  return (k.startsWith('AIza')?'?key=':'?auth=')+encodeURIComponent(k);
+};
+const bs=()=>{
+  const base=normDbUrl(F().url);
+  const room=String(F().room||'default-room').trim()||'default-room';
+  return base+'/rooms/'+encodeURIComponent(room);
+};
+let pt;const push=()=>{clearTimeout(pt);pt=setTimeout(push2,1200)};
+function updBadge(){
+  const b=$('#syncBadge');
+  if(!b)return;
+  const ok=F().on&&normDbUrl(F().url)&&String(F().room||'').trim();
+  b.textContent=ok?'☁️ متصل ('+String(F().room).trim()+')':'محلي';
+}
+function setSyncStatus(msg, isErr=false){
+  const el=$('#cs');
+  if(el){
+    el.textContent=msg;
+    el.style.color=isErr?'var(--r)':'var(--a)';
+  }
+}
+async function push2(){
+  const f=F();
+  updBadge();
+  const base=normDbUrl(f.url);
+  const room=String(f.room||'').trim();
+  if(!f.on||!base||!room)return;
+  const payload=sum();
+  try{
+    const res=await fetch(bs()+'/'+encodeURIComponent(nm())+'.json'+au(),{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(payload)
+    });
+    if(!res.ok){
+      const errTxt=await res.text().catch(()=>'');
+      setSyncStatus('⚠️ تعذر الرفع ('+res.status+') — راجع قواعد Firebase أو الرابط: '+errTxt.slice(0,80), true);
+      return;
+    }
+    setSyncStatus('✅ تم رفع بياناتك إلى قاعدة البيانات · '+new Date().toLocaleTimeString('ar'), false);
+  }catch(e){
+    setSyncStatus('⚠️ خطأ اتصال بقاعدة البيانات: '+e.message, true);
+  }
+}
+async function pull(manual=false){
+  const f=F();
+  updBadge();
+  const base=normDbUrl(f.url);
+  const room=String(f.room||'').trim();
+  if(!base||!room){
+    if(manual)toast('أدخل رابط قاعدة البيانات وكود الغرفة أولًا');
+    return;
+  }
+  try{
+    const res=await fetch(bs()+'.json'+au());
+    if(!res.ok){
+      const errTxt=await res.text().catch(()=>'');
+      const msg='⚠️ فشل الاتصال بقاعدة البيانات ('+res.status+') — تأكد من الرابط وصلاحيات القراءة/الكتابة';
+      setSyncStatus(msg, true);
+      if(manual)toast(msg);
+      return;
+    }
+    const raw=await res.json();
+    const o=(raw && typeof raw==='object')?raw:{};
+    const myKey=nm();
+    const others=Object.entries(o)
+      .filter(([k,v])=>k!==myKey && v && typeof v==='object')
+      .map(([k,v])=>({...v, did: v.did || k}));
+    S.rivals=others;
+    S.pr=others[0]||null;
+    localStorage.setItem(K,JSON.stringify(S));
+    const stMsg='✅ متزامن مع الغرفة ('+room+') · عدد المنافسين: '+others.length+' · '+new Date().toLocaleTimeString('ar');
+    setSyncStatus(stMsg, false);
+    if(manual)toast(others.length?('تم جلب بيانات '+others.length+' منافس ✅'):'تم الاتصال بالغرفة (بانتظار دخول المنافسين)');
+    if(S.tab=='arena')render();
+  }catch(e){
+    const msg='⚠️ تعذرت المزامنة ('+e.message+')، يعمل التطبيق محليًا';
+    setSyncStatus(msg, true);
+    if(manual)toast(msg);
+  }
+}
+async function testAndConnectDb(){
+  const f=F();
+  const u=$('#fu')?$('#fu').value.trim():f.url;
+  const k=$('#fk')?$('#fk').value.trim():f.key;
+  const r=$('#fr')?$('#fr').value.trim():f.room;
+  if(!u||!r)return toast('اكتب رابط Firebase وكود الغرفة أولًا');
+  f.url=u; f.key=k; f.room=r; f.on=1;
+  if($('#fo'))$('#fo').checked=true;
+  save(); updBadge();
+  setSyncStatus('⏳ جاري اختبار الاتصال ورفع بياناتك...', false);
+  await push2();
+  await pull(true);
+}
+setInterval(()=>{if(F().on&&normDbUrl(F().url)&&String(F().room||'').trim()){push2();pull(false)}},20000);
+
+/* الذكاء الاصطناعي: Gemini API (نص + صور) */
+async function callGemini(parts, jsonMode=true){
+  if(!S.set.api) return null;
+  const model = S.set.model || 'gemini-2.5-flash';
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(S.set.api)}`;
+  const body = {
+    contents: [{role:'user', parts}],
+    generationConfig: {
+      temperature: 0.35,
+      ...(jsonMode ? {responseMimeType: 'application/json'} : {})
+    }
+  };
+  try{
+    const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+    if(!res.ok) return null;
+    const data = await res.json();
+    const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    if(!txt) return null;
+    return jsonMode ? JSON.parse(txt.replace(/```json|```/g,'').trim()) : txt.trim();
+  }catch(e){
+    return null;
+  }
+}
+
+/* ضغط الصورة قبل الإرسال لـ Gemini */
+function compressImage(file, maxW=900, q=0.8){
+  return new Promise((resolve, reject)=>{
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxW / img.width);
+        const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL('image/jpeg', q);
+        resolve({dataUrl, b64: dataUrl.split(',')[1], mime: 'image/jpeg'});
+      };
+      img.onerror = reject;
+      img.src = e.target.result;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* 1. تصوير الطبق وتحليل السعرات والماكروز */
+async function handlePhoto(ev){
+  const file = ev.target.files?.[0];
+  if(!file) return;
+  try{
+    const c = await compressImage(file);
+    SCAN = {img: c.dataUrl, b64: c.b64, mime: c.mime, res: null};
+    render();
+    await analyzeMealPhoto();
+  }catch(e){
+    toast('تعذر قراءة الصورة');
+  }
+}
+
+async function analyzeMealPhoto(){
+  if(!SCAN.b64) return;
+  if(!S.set.api){
+    toast('أدخل مفتاح Gemini API في الإعدادات لتفعيل تحليل الصور');
+    return;
+  }
+  BUSY = true; render();
+  const note = $('#photoNote') ? $('#photoNote').value.trim() : '';
+  const g = tg(dk()), t = tot();
+  const prompt = `حلل صورة الوجبة بدقة غذائية. قدّر كل مكون ظاهر في الطبق ووزنه التقريبي بالجرام وسعراته والماكروز الخاصة به، ثم احسب الإجمالي.
+${note ? `ملاحظة إضافية من المستخدم حول الوجبة: "${note}".` : ''}
+بيانات المستخدم: وزن ${S.p.w} كجم، رياضي (${S.p.sport})، هدف ${S.p.g}، نظام ${S.p.diet}. متبقي له اليوم: ${Math.max(0,g.kc-t.k)} سعرة و ${Math.max(0,g.p-t.p)} جم بروتين.
+أعد كائن JSON فقط بهذا الشكل الدقيق دون أي نص إضافي:
+{
+  "n": "اسم الوجبة الإجمالي بالعربية",
+  "conf": "نسبة الثقة التقديرية مثل 92%",
+  "k": إجمالي_السعرات_رقم,
+  "p": إجمالي_البروتين_رقم,
+  "c": إجمالي_الكارب_رقم,
+  "f": إجمالي_الدهون_رقم,
+  "e": "إيموجي_مناسب",
+  "tip": "نصيحة سريعة مناسبة لميزانية اليوم أو توقيت التمرين",
+  "items": [
+    {"name": "اسم المكون مع الوزن بالجرام", "k": رقم, "p": رقم, "c": رقم, "f": رقم}
+  ]
+}`;
+  const res = await callGemini([
+    {text: prompt},
+    {inline_data: {mime_type: SCAN.mime, data: SCAN.b64}}
+  ], true);
+  BUSY = false;
+  if(res && res.k){
+    SCAN.res = res;
+    toast('تم تحليل الصورة بواسطة الذكاء الاصطناعي ✨');
+  } else {
+    toast('تعذر تحليل الصورة، تأكد من مفتاح Gemini API أو وضوح الصورة');
+  }
+  render();
+}
+
+function addScannedMeal(){
+  if(!SCAN.res) return;
+  const r = SCAN.res;
+  addM({
+    n: r.n || 'وجبة مصوّرة',
+    k: +r.k || 0,
+    p: +r.p || 0,
+    c: +r.c || 0,
+    f: +r.f || 0,
+    e: r.e || '📸',
+    thumb: SCAN.img
+  });
+  aw('scan', 15, 'تسجيل وجبة بالتصوير');
+  SCAN = {img:'', b64:'', mime:'image/jpeg', res:null};
+  save(); render();
+}
+
+/* 2. ماسح المنيو / ملصق التغذية الذكي (Smart Menu & Label Scanner) */
+async function handleSmartScan(ev){
+  const file = ev.target.files?.[0];
+  if(!file) return;
+  try{
+    const c = await compressImage(file, 1024, 0.82);
+    SMART_SCAN = {img: c.dataUrl, b64: c.b64, mime: c.mime, res: null};
+    render();
+    await analyzeSmartScan();
+  }catch(e){
+    toast('تعذر قراءة الصورة');
+  }
+}
+
+async function analyzeSmartScan(){
+  if(!SMART_SCAN.b64) return;
+  if(!S.set.api) return toast('أدخل مفتاح Gemini API في الإعدادات أولًا');
+  BUSY = true; render();
+  const g = tg(dk()), t = tot(), remK = Math.max(0, g.kc - t.k), remP = Math.max(0, g.p - t.p);
+  const prompt = `أنت خبير تغذية رياضية. افحص هذه الصورة سواء كانت (منيو مطعم / قائمة طعام) أو (ملصق حقائق تغذوية Nutrition Facts لمنتج غذائي).
+بيانات المتدرب: النظام ${(DIETS[S.p.diet]||DIETS.hybrid).name}، الهدف ${S.p.g}، الأطعمة المستبعدة "${S.p.ex||'لا يوجد'}"، المتبقي من ميزانية اليوم: ${remK} سعرة و ${remP} جم بروتين.
+- إذا كانت منيو مطعم: رشح أفضل 3 اختيارات مناسبة لهدفه وما تبقى من سعراته، واذكر كيف يطلبها (بدون صوص/مشوي).
+- إذا كانت ملصق منتج: قيّم المنتج هل يناسب التنشيف والرياضة أم لا، واحسب قيم الحصة الواحدة.
+أعد JSON فقط بهذا الشكل الدقيق:
+{
+  "type": "منيو مطعم أو ملصق منتج",
+  "verdict": "تقييم سريع ومباشر من المحلل الذكي",
+  "picks": [
+    {"n": "اسم الاختيار / المنتج", "k": رقم_السعرات_التقديرية, "p": رقم_البروتين, "c": رقم_الكارب, "f": رقم_الدهون, "why": "سبب الاختيار أو طريقة الطلب"}
+  ]
+}`;
+  const res = await callGemini([
+    {text: prompt},
+    {inline_data: {mime_type: SMART_SCAN.mime, data: SMART_SCAN.b64}}
+  ], true);
+  BUSY = false;
+  if(res && Array.isArray(res.picks)){
+    SMART_SCAN.res = res;
+    toast('اكتمل فحص المنيو/المنتج 🔍');
+  } else {
+    toast('تعذر الفحص، تأكد من وضوح الصورة ومفتاح API');
+  }
+  render();
+}
+
+/* مساعد الوجبات النصي + توليد خطة يومية للرياضيين */
+async function ask(){
+  const q=$('#q').value.trim();if(!q)return;
+  const M=q.match(/16:8|18:6|omad/i);
+  if(M){S.set.fast=M[0].toUpperCase()=='OMAD'?'OMAD':M[0];S.p.diet='fast'}
+  const t=/فطار|إفطار/.test(q)?'f':/غداء|غدا/.test(q)?'l':/عشاء/.test(q)?'d':/قبل التمرين/.test(q)?'pre':/بعد التمرين/.test(q)?'post':/سناك/.test(q)?'s':null;
+  const pm=q.match(/(\d+)\s*(جم|جرام|g)/i);
+  if(M&&!t&&!pm){save();render();return toast('تم ضبط الصيام '+S.set.fast)}
+
+  BUSY=true;render();
+  const g=tg(dk()), cs=getCoachState(dk()), ib=S.ib[S.ib.length-1];
+  const sysPrompt = `أنت خبير تغذية رياضية. صمم وجبة واحدة بالعربية تناسب طلب الرياضي: "${q}".
+بيانات الرياضي: الوزن ${S.p.w} كجم، الطول ${S.p.h} سم، الرياضة ${S.p.sport}، الهدف ${S.p.g}، النظام الحالي ${(DIETS[S.p.diet]||DIETS.hybrid).name}، نوع اليوم: ${cs.dtInfo.lb}، المستبعدات: "${S.p.ex||'لا يوجد'}".
+أهداف اليوم: ${g.kc} سعرة، ${g.p} جم بروتين، ${g.c} جم كارب، ${g.f} جم دهون.${ib?` آخر InBody: عضلات ${ib.smm} كجم، دهون ${ib.pbf}%.`:''}
+أعد كائن JSON فقط بهذه الحقول الدقيقة دون أي نص إضافي:
+{"n":"اسم الوجبة مع الكميات بالجرام","k":رقم_السعرات,"p":رقم_البروتين,"c":رقم_الكارب,"f":رقم_الدهون,"e":"إيموجي_مناسب"}`;
+
+  let r = await callGemini([{text: sysPrompt}], true);
+  if(!r || !r.k){
+    const ex=S.p.ex.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+    const pool=ML.filter(x=>x.d.includes(S.p.diet)&&(!t||x.t==t)&&!ex.some(e=>x.n.includes(e)));
+    const x=(pool.length?pool:ML)[Math.random()*(pool.length?pool.length:ML.length)|0];
+    const f=pm?pm[1]/x.p:1;
+    r={...x,n:x.n+(pm?' (معدّلة)':''),k:Math.round(x.k*f),p:Math.round(x.p*f),c:Math.round(x.c*f),f:Math.round(x.f*f)};
+  } else {
+    const imgInfo = matchImg(r.n, '', r.e);
+    r.i = imgInfo.i; r.e = imgInfo.e;
+  }
+  BUSY=false;SG=r;save();render();
+}
+
+async function genFullDayAI(){
+  if(!S.set.api) return toast('أدخل مفتاح Gemini API في الإعدادات أولًا');
+  BUSY=true;render();
+  const g=tg(dk()), cs=getCoachState(dk()), ib=S.ib[S.ib.length-1];
+  const prompt = `أنت خبير تغذية رياضية. صمم خطة وجبات يومية كاملة (5 وجبات: فطار، غداء، وجبة قبل التمرين، وجبة استشفاء بعد التمرين، عشاء) بالعربية وبكميات محددة بالجرام.
+بيانات الرياضي: وزن ${S.p.w} كجم، طول ${S.p.h} سم، عمر ${S.p.a}، الرياضة: ${S.p.sport}، الهدف: ${S.p.g}، النظام: ${(DIETS[S.p.diet]||DIETS.hybrid).name}، نوع اليوم: ${cs.dtInfo.lb}، مستبعدات: "${S.p.ex||'لا يوجد'}".
+المستهدف اليومي: ${g.kc} سعرة، ${g.p} جم بروتين، ${g.c} جم كارب، ${g.f} جم دهون.${ib?` InBody: عضلات ${ib.smm} كجم، دهون ${ib.pbf}%.`:''}
+أعد JSON فقط بهذا الشكل:
+{"note":"نصيحة قصيرة لتوقيت الوجبات حول الجيم والكيكبوكسينج","meals":[{"n":"اسم الوجبة والكميات","k":500,"p":45,"c":40,"f":12,"e":"🍗"}]}`;
+  const res = await callGemini([{text: prompt}], true);
+  BUSY=false;
+  if(res && Array.isArray(res.meals) && res.meals.length){
+    S.customPlan = res.meals.map(m=>({...m, ...matchImg(m.n,'',m.e)}));
+    S.planNote = res.note || 'خطة رياضية مولّدة بواسطة كوتش سام';
+    toast('تم توليد الجدول الرياضي بواسطة الذكاء الاصطناعي ✨');
+  } else {
+    toast('تعذر التوليد من Gemini، تأكد من المفتاح أو الاتصال');
+  }
+  save();render();
+}
+
+async function swapMealAI(idx){
+  const cur = getActivePlan()[idx];
+  if(!cur) return;
+  if(!S.set.api){
+    const ex=S.p.ex.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+    const alts=ML.filter(x=>x.n!=cur.n && x.d.includes(S.p.diet) && !ex.some(e=>x.n.includes(e)));
+    const pick=(alts.length?alts:ML)[Math.random()*(alts.length?alts.length:ML.length)|0];
+    const ratio = cur.k / (pick.k || 400);
+    const rep = {...pick, n:pick.n, k:Math.round(pick.k*ratio), p:Math.round(pick.p*ratio), c:Math.round(pick.c*ratio), f:Math.round(pick.f*ratio)};
+    const list = [...getActivePlan()];
+    list[idx] = rep;
+    S.customPlan = list;
+    save(); render();
+    return toast('تم استبدال الوجبة ببديل مناسب 🔄');
+  }
+  BUSY=true; render();
+  const prompt = `اقترح وجبة بديلة واحدة مختلفة تمامًا عن "${cur.n}" ولكن بنفس القيم الغذائية تقريبًا: ${cur.k} سعرة، ${cur.p} جم بروتين، ${cur.c} جم كارب، ${cur.f} جم دهون.
+النظام: ${(DIETS[S.p.diet]||DIETS.hybrid).name}، الأطعمة المستبعدة: "${S.p.ex||'لا يوجد'}".
+أعد JSON فقط: {"n":"اسم الوجبة بالجرامات","k":رقم,"p":رقم,"c":رقم,"f":رقم,"e":"إيموجي"}`;
+  const rep = await callGemini([{text: prompt}], true);
+  BUSY=false;
+  if(rep && rep.k){
+    const info = matchImg(rep.n, '', rep.e);
+    const list = [...getActivePlan()];
+    list[idx] = {...rep, i:info.i, e:info.e};
+    S.customPlan = list;
+    toast('تم اقتراح بديل بواسطة الذكاء الاصطناعي ✨');
+  } else {
+    toast('تعذر جلب البديل');
+  }
+  save(); render();
+}
+
+async function analyzeIbAI(){
+  if(!S.set.api) return toast('أدخل مفتاح Gemini API في الإعدادات أولًا');
+  if(!S.ib.length) return toast('أضف قراءة InBody أولًا');
+  BUSY=true;render();
+  const latest = S.ib[S.ib.length-1], prev = S.ib.length>1 ? S.ib[S.ib.length-2] : null;
+  const prompt = `حلل قراءة InBody التالية لرياضي (${S.p.sport}) بالعربية في 4 نقاط عملية مختصرة (تقييم الدهون والعضلات، تعديل السعرات/البروتين والكارب حول التمرين، ونصيحة للنظام الحالي ${(DIETS[S.p.diet]||DIETS.hybrid).name}):
+البيانات الشخصية: وزن ${S.p.w} كجم، طول ${S.p.h} سم، هدف ${S.p.g}.
+أحدث قراءة (${latest.d}): وزن ${latest.w} كجم، عضلات ${latest.smm} كجم، نسبة دهون ${latest.pbf}%، كتلة دهون ${latest.fat} كجم، مياه ${latest.tbw||'-'}، دهون حشوية ${latest.vf||'-'}، BMR ${latest.bmr||'-'}.
+${prev?`القراءة السابقة (${prev.d}): وزن ${prev.w}، عضلات ${prev.smm}، نسبة دهون ${prev.pbf}%، كتلة دهون ${prev.fat}.`:'لا توجد قراءة سابقة.'}`;
+  const txt = await callGemini([{text: prompt}], false);
+  BUSY=false;
+  if(txt){S.aiIbReport = txt; toast('تم التحليل بواسطة الذكاء الاصطناعي ✨')}
+  else toast('تعذر الاتصال بـ Gemini');
+  save();render();
+}
+
+async function suggestSuppsAI(){
+  if(!S.set.api) return toast('أدخل مفتاح Gemini API في الإعدادات أولًا');
+  BUSY=true;render();
+  const ib=S.ib[S.ib.length-1];
+  const prompt = `اقترح 5 مكملات غذائية أو رياضية أساسية ومفيدة فقط بناءً على بيانات الرياضي التالية، مع الجرعة والتوقيت المناسب (قبل/بعد التمرين أو مساءً) وسبب الاختيار بالعربية:
+الوزن ${S.p.w} كجم، الطول ${S.p.h} سم، العمر ${S.p.a}، الرياضة ${S.p.sport}، الهدف ${S.p.g}، النظام ${(DIETS[S.p.diet]||DIETS.hybrid).name}.${ib?` InBody: عضلات ${ib.smm} كجم، دهون ${ib.pbf}%.`:''}
+أعد JSON فقط بهذا الشكل:
+{"supps":[{"n":"اسم المكمل","dose":"الجرعة والتوقيت","why":"الفائدة لأدائه الرياضي"}]}`;
+  const res = await callGemini([{text: prompt}], true);
+  BUSY=false;
+  if(res && Array.isArray(res.supps) && res.supps.length){
+    S.supps = res.supps;
+    toast('تم تحديث ستاك المكملات ✨');
+  } else {
+    toast('تعذر الاتصال بـ Gemini');
+  }
+  save();render();
+}
+
+/* إدارة خطة اليوم المرنة */
+function defaultPlan(){
+  const g=tg(dk()),dd=S.p.diet,ex=S.p.ex.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+  const isAthletic = ['hybrid','combat','gym','carbcycle'].includes(dd);
+  const slots = isAthletic ? ['f','pre','l','post','d'] : ['f','l','d','s'];
+  const P = slots.map((t,i)=>{
+    const a=ML.filter(x=>x.t==t&&x.d.includes(dd)&&!ex.some(e=>x.n.includes(e)));
+    return a.length?a[(new Date().getDate()+i)%a.length]:ML.find(x=>x.t==t);
+  }),f=g.kc/P.reduce((q,x)=>q+x.k,0);
+  return P.map(x=>({...x,n:x.n+' (×'+f.toFixed(1)+')',k:Math.round(x.k*f),p:Math.round(x.p*f),c:Math.round(x.c*f),f:Math.round(x.f*f)}));
+}
+function getActivePlan(){
+  if(!Array.isArray(S.customPlan)) S.customPlan = defaultPlan();
+  return S.customPlan;
+}
+function addToPlan(m){
+  const list = [...getActivePlan()];
+  const info = matchImg(m.n, m.i, m.e);
+  list.push({n:m.n, k:+m.k||0, p:+m.p||0, c:+m.c||0, f:+m.f||0, i:info.i, e:info.e});
+  S.customPlan = list;
+  save(); render(); toast('أُضيفت الوجبة إلى خطتك ✅');
+}
+function removeFromPlan(idx){
+  const list = [...getActivePlan()];
+  list.splice(idx, 1);
+  S.customPlan = list;
+  save(); render(); toast('تمت إزالة الوجبة من الخطة');
+}
+function addCustomPlanMeal(){
+  const n = v('cpn').trim() || 'وجبة مخصصة';
+  const k = +v('cpk');
+  if(!k) return toast('أدخل السعرات');
+  addToPlan({n, k, p:+v('cpp')||0, c:+v('cpc')||0, f:+v('cpf')||0});
+}
+function resetPlan(){
+  S.customPlan = defaultPlan();
+  S.planNote = '';
+  save(); render(); toast('تمت إعادة بناء الخطة حسب النظام');
+}
+
+/* مكونات الواجهة */
+const inp=(id,l,v,t='number',x='')=>`<label>${l}<input id="${id}" type="${t}" value="${v}" ${x}></label>`;
+const sel=(id,l,o,v)=>`<label>${l}<select id="${id}">${o.map(([a,b])=>`<option value="${a}" ${a==v?'selected':''}>${b}</option>`).join('')}</select></label>`;
+const bar=(l,v,m,u)=>`<div class="bl"><span>${l}</span><span>${Math.round(v)}/${m}${u}</span></div><div class="bar"><i style="width:${Math.min(100,m?v/m*100:0)}%"></i></div>`;
+function spark(v){
+  if(v.length<2)return'<p class="m">أضف قراءتين على الأقل لعرض الرسم</p>';
+  const a=Math.min(...v),b=Math.max(...v),r=b-a||1,w=300,h=80,pts=v.map((x,i)=>[(i*w/(v.length-1)).toFixed(1),(h-8-(x-a)/r*(h-16)).toFixed(1)]);
+  return`<svg viewBox="0 0 ${w} ${h}" class="ch"><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#3dd6a3" stroke-width="2.5" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="#f5b942"/>`).join('')}</svg><div class="m">من ${a} إلى ${b} · آخر قيمة ${v[v.length-1]}</div>`;
+}
+const DIS='⚕️ قراءات InBody، تقديرات السعرات من الصور، وتوصيات الأنظمة والمكملات (بما فيها Gemini AI) تقديرية لأغراض التنظيم والمتابعة الرياضية، وليست بديلًا عن استشارة طبيب أو أخصائي تغذية أو صيدلي.';
+const mealRow=(m,b)=>`<div class="ml">${im(m)}<div><b>${m.n}</b><div class="m">🔥 ${m.k} سعرة · 🥩 ب ${m.p}جم · 🍚 ك ${m.c}جم · 🥑 د ${m.f}جم</div></div><div class="row" style="margin:0">${b}</div></div>`;
+
+/* ================= الشاشات ================= */
+const VW={
+home(){
+  const d=day(),t=tot(),g=tg(dk()),a=streak(),tdp=S.pl.filter(x=>x.d==dk()&&x.n>0).reduce((s,x)=>s+x.n,0);
+  const cs=getCoachState(dk()), radar=getCoachRadar(), r=SCAN.res, dietObj=DIETS[S.p.diet]||DIETS.hybrid;
+  const who=(S.p.name||F().name||'أنا')+' ('+(F().deviceId||'')+')';
+  return`<div class="card" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+    <span class="m" style="color:var(--t)">👤 <b>${who}</b></span>
+    <button class="s2" style="padding:5px 10px;font-size:12px" onclick="go('set')">✏️ تعديل الاسم وID</button>
+  </div>
+  <div class="card g4">
+    <div class="st"><b>${S.pts}</b>رصيد النقاط</div>
+    <div class="st"><b>${a} 🔥</b>سلسلة الالتزام</div>
+    <div class="st"><b>${tdp}</b>نقاط اليوم</div>
+    <div class="st"><b>${S.wt.length?S.wt[S.wt.length-1].w:S.p.w}</b>الوزن (كجم)</div>
+  </div>
+
+  <!-- رادار الأداء الفوري: بقية ميزانية اليوم + تقييم الأداء -->
+  <div class="card">
+    <h3><span>🎯 رادار الأداء الفوري</span><span class="badge">تحديث حي</span></h3>
+    <div class="radar-wrap">
+      <div class="radar-ring" style="border-color:${radar.color}">
+        <span style="font-size:24px;color:${radar.color}">${radar.score}%</span>
+        <span class="m" style="font-size:10px">جودة اليوم</span>
+      </div>
+      <div style="flex:1;min-width:210px">
+        <p style="font-size:13px;line-height:1.55">${radar.verdict}</p>
+        <div class="budget-grid">
+          <div class="b-box"><span class="m">متبقي سعرات</span><b style="color:${radar.remK<0?'var(--r)':'var(--a)'}">${radar.remK}</b></div>
+          <div class="b-box"><span class="m">متبقي بروتين</span><b style="color:var(--b)">${Math.max(0,radar.remP)} جم</b></div>
+          <div class="b-box"><span class="m">متبقي كارب</span><b>${Math.max(0,radar.remC)} جم</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- كوتش سام: التدرج الذكي في العجز + نوع اليوم التدريبي -->
+  <div class="coach-box">
+    <h3><span>🎯 محرك التدرج · ${cs.phase.name}</span><span class="badge">عجز ${cs.deficitPct}%</span></h3>
+    <p class="m">${cs.phase.desc}</p>
+    <div class="phase-track">
+      ${PHASES.map(ph=>`<div class="ph ${cs.phaseIdx==ph.id?'on':''}" style="cursor:pointer" onclick="setCoachPhase(${ph.id})">${ph.name.split(':')[0]}<br><span class="m">${ph.pct?'-'+ph.pct+'%':'ثبات'}</span></div>`).join('')}
+    </div>
+    <div style="margin:8px 0">
+      <b style="font-size:12px">⚡ طبيعة تمرينك اليوم (يضبط السعرات والكارب تلقائيًا):</b>
+      <div class="pill-row">
+        ${Object.entries(DAY_TYPES).map(([k,obj])=>`<span class="pill ${cs.dtKey==k?'on':''}" onclick="setDayType('${k}')">${obj.lb}</span>`).join('')}
+      </div>
+    </div>
+    <div class="bl"><span>سعرات الثبات: ${cs.tdee}</span><span>هدف اليوم المعدّل: <b style="color:var(--a)">${g.kc} سعرة</b></span></div>
+    ${S.coach.note?`<div class="ai-box" style="margin-top:8px;font-size:13px">${S.coach.note.replace(/\*\*(.*?)\*\*/g,'<b>$1</b>')}</div>`:''}
+    <div class="row">
+      <button class="warn-btn" onclick="runSmartCoachAI()" ${BUSY?'disabled':''}>${BUSY?'⏳ النظام يراجع بياناتك...':'🧠 مراجعة أسبوعية وضبط العجز'}</button>
+      <label style="display:inline-flex;align-items:center;gap:6px;margin:0;cursor:pointer"><input type="checkbox" ${S.coach.auto?'checked':''} style="width:auto" onchange="S.coach.auto=this.checked?1:0;save();render()"> تدرج تلقائي كل أسبوعين</label>
+    </div>
+  </div>
+
+  <!-- تصوير الوجبة بالكاميرا + تحليل المكونات بالجرام -->
+  <div class="card">
+    <h3><span>📸 احسب سعرات وجبتك بالتصوير</span><span class="badge">+15 نقطة</span></h3>
+    <p class="m">صوّر الطبق بالكاميرا أو اختر صورة من الاستوديو، وسيقوم الذكاء الاصطناعي بتقدير كل مكون بالجرام والسعرات والماكروز فورًا.</p>
+    <div class="cam-box">
+      <input type="file" id="camInput" accept="image/*" capture="environment" hidden onchange="handlePhoto(event)">
+      <input type="file" id="galInput" accept="image/*" hidden onchange="handlePhoto(event)">
+      <div class="row" style="justify-content:center;margin-top:0">
+        <button onclick="$('#camInput').click()" ${BUSY?'disabled':''}>📷 افتح الكاميرا وصوّر</button>
+        <button class="s2" onclick="$('#galInput').click()" ${BUSY?'disabled':''}>🖼️ اختر من الاستوديو</button>
+      </div>
+      <div style="margin-top:8px"><input id="photoNote" placeholder="ملاحظة اختيارية لرفع الدقة (مثلاً: 220 جم صدور مشوية بدون زيت + 150 جم أرز)" value=""></div>
+      ${SCAN.img?`<img src="${SCAN.img}" class="preview-img">`:''}
+      ${BUSY&&SCAN.img?`<p style="color:var(--a);margin-top:6px">⏳ جاري تحليل مكونات الطبق بالجرام...</p>`:''}
+      ${SCAN.img&&!BUSY?`<div class="row" style="justify-content:center"><button class="s2" onclick="analyzeMealPhoto()">🔄 إعادة التحليل</button><button class="del-btn" onclick="SCAN={img:'',b64:'',mime:'image/jpeg',res:null};render()">مسح الصورة</button></div>`:''}
+    </div>
+    ${r?`<div class="ai-box">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>${r.e||'🍽️'} ${r.n}</b><span class="badge">دقة تقديرية: ${r.conf||'عالية'}</span></div>
+      <div class="g4" style="margin:8px 0">
+        <div class="st"><b>${r.k}</b>سعرة</div>
+        <div class="st"><b>${r.p}جم</b>بروتين</div>
+        <div class="st"><b>${r.c}جم</b>كارب</div>
+        <div class="st"><b>${r.f}جم</b>دهون</div>
+      </div>
+      ${Array.isArray(r.items)&&r.items.length?`<div style="margin:6px 0"><b style="font-size:12px">المكونات المكتشفة:</b>${r.items.map(it=>`<div class="item-chip"><span>${it.name}</span><span class="m">${it.k} سعرة · ب ${it.p}جم</span></div>`).join('')}</div>`:''}
+      ${r.tip?`<p class="m">💡 ${r.tip}</p>`:''}
+      <div class="row"><button onclick="addScannedMeal()">✅ اعتماد وإضافة الوجبة لليوم</button></div>
+    </div>`:''}
+  </div>
+
+  <!-- أهداف اليوم -->
+  <div class="card"><h3><span>أهداف اليوم (${dietObj.short})</span><span class="badge">${cs.dtInfo.badge}</span></h3>
+  ${bar('سعرات',t.k,g.kc,'')}${bar('بروتين',t.p,g.p,'جم')}${bar('كارب',t.c,g.c,'جم')}${bar('دهون',t.f,g.f,'جم')}
+  <p class="m" style="margin-bottom:8px">${dietObj.timing}</p>
+  <div class="row"><button onclick="act('wo')">${d.wo?'✅':'🏋️'} تمرين +15</button><button onclick="act('fast')">${d.fast?'✅':'⏳'} نافذة صيام +15</button></div></div>
+
+  <!-- الترطيب والإلكترولايت -->
+  <div class="card">
+    <h3><span>💧 الماء والإلكترولايت (مهم للكيكبوكسينج والجيم)</span><span class="badge">${day().water||0} / 3000 مل</span></h3>
+    ${bar('الترطيب اليومي',day().water||0,3000,'مل')}
+    <p class="m">جرعات الإلكترولايت اليوم: <b>${day().electro||0}</b> · أثناء الكيكبوكسينج أو الحر يُنصح بتعويض الأملاح مع الماء.</p>
+    <div class="row">
+      <button class="s2" onclick="addWater(250,0)">+250 مل ماء</button>
+      <button class="s2" onclick="addWater(500,0)">+500 مل ماء</button>
+      <button class="s2" onclick="addWater(500,1)">⚡ +500 مل + إلكترولايت</button>
+    </div>
+  </div>
+
+  <!-- تسجيل وجبة يدويًا -->
+  <div class="card"><h3>➕ تسجيل وجبة يدويًا</h3><div class="g4">${inp('mn','الاسم','','text')}${inp('mk','سعرات','')}${inp('mp','بروتين','')}${inp('mc','كارب','')}${inp('mf','دهون','')}</div><div class="row"><button onclick="addF()">إضافة</button></div>
+  <h3 style="margin-top:12px">وجباتك اليوم</h3>
+  ${d.m.map((m,i)=>mealRow(m,`<button class="del-btn" onclick="del(${i})">🗑</button>`)).join('')||'<p class="m">لا وجبات مسجلة اليوم</p>'}</div>
+
+  <!-- الوزن الأسبوعي -->
+  <div class="card"><h3>⚖️ الوزن الأسبوعي ومتابعة الاستجابة</h3><p class="m">حالة النزول: <b>${cs.status}</b></p><div class="row"><div style="flex:1">${inp('wv','كجم','','number','step=0.1')}</div><button onclick="addW()">تسجيل +10</button></div>${spark(S.wt.slice(-12).map(x=>x.w))}</div>`;
+},
+
+calc(){
+  const fIdx = Math.min(FOODS.length-1, Math.max(0, +S.calc.foodIdx || 0));
+  const grams = Math.max(1, +S.calc.grams || 100);
+  const food = FOODS[fIdx];
+  const mult = grams / 100;
+  const res = {
+    n: `${grams} جم ${food.n}`,
+    k: Math.round(food.k * mult),
+    p: +(food.p * mult).toFixed(1),
+    c: +(food.c * mult).toFixed(1),
+    f: +(food.f * mult).toFixed(1)
+  };
+
+  // بدائل الكارب الذكية: نفس كمية الكارب الصافي تلقائيًا
+  const carbs = FOODS.filter(x=>x.cat==='carb');
+  const swIdx = Math.min(carbs.length-1, Math.max(0, +S.calc.swapIdx || 0));
+  const baseCarb = carbs[swIdx];
+  const targetCarbGrams = +(baseCarb.c * mult).toFixed(1);
+  const equivalents = carbs.filter(x=>x.id !== baseCarb.id).map(x=>{
+    const eqG = x.c > 0 ? Math.round((targetCarbGrams / x.c) * 100) : 0;
+    const eqK = Math.round((x.k * eqG) / 100);
+    return {n: x.n, grams: eqG, k: eqK};
+  });
+
+  const sr = SMART_SCAN.res;
+
+  return`
+  <!-- 1. حاسبة الميزان بالجرام -->
+  <div class="card">
+    <h3><span>⚖️ حاسبة الميزان بالجرام (بدون إنترنت)</span><span class="badge">دقة المطبخ</span></h3>
+    <p class="m">اختر الصنف وأدخل الوزن من ميزان المطبخ لمعرفة السعرات والماكروز فورًا وتسجيلها بضغطة واحدة.</p>
+    <div class="g2" style="margin-top:8px">
+      <label>اختر الصنف الغذائي
+        <select onchange="S.calc.foodIdx=+this.value;save();render()">
+          ${FOODS.map((it,i)=>`<option value="${i}" ${i===fIdx?'selected':''}>${it.n}</option>`).join('')}
+        </select>
+      </label>
+      <label>الوزن بالجرام (جم)
+        <input type="number" min="1" step="5" value="${grams}" oninput="S.calc.grams=+this.value||1;save();render()">
+      </label>
+    </div>
+    <div class="pill-row">
+      ${[50,100,150,200,220,250,300].map(w=>`<span class="pill ${grams===w?'on':''}" onclick="S.calc.grams=${w};save();render()">${w} جم</span>`).join('')}
+    </div>
+    <div class="g4" style="margin:10px 0">
+      <div class="st"><b>${res.k}</b>سعرة</div>
+      <div class="st"><b>${res.p}جم</b>بروتين</div>
+      <div class="st"><b>${res.c}جم</b>كارب</div>
+      <div class="st"><b>${res.f}جم</b>دهون</div>
+    </div>
+    <p class="m" style="margin-bottom:8px">💡 ${food.note}</p>
+    <div class="row">
+      <button onclick="addM({n:'${res.n.replace(/'/g,"")}',k:${res.k},p:${Math.round(res.p)},c:${Math.round(res.c)},f:${Math.round(res.f)}})">✅ سجلها في أكلي اليوم</button>
+      <button class="s2" onclick="addToPlan({n:'${res.n.replace(/'/g,"")}',k:${res.k},p:${Math.round(res.p)},c:${Math.round(res.c)},f:${Math.round(res.f)}})">+ أضفها للخطة</button>
+    </div>
+  </div>
+
+  <!-- 2. محوّل بدائل الكارب بنفس الجرامات الصافية -->
+  <div class="card">
+    <h3><span>🔄 محوّل بدائل الكارب (تبديل بنفس الكارب الصافي)</span><span class="badge">${targetCarbGrams} جم كارب</span></h3>
+    <p class="m">زهقت من البطاطس أو الأرز؟ اختر الكمية الأصلية وستحصل على الوزن الدقيق لكل بديل بنفس الكارب.</p>
+    <div style="margin-top:8px">
+      <label>مصدر الكارب الأصلي (بوزن ${grams} جم)
+        <select onchange="S.calc.swapIdx=+this.value;save();render()">
+          ${carbs.map((it,i)=>`<option value="${i}" ${i===swIdx?'selected':''}>${it.n} (${it.c} جم كارب / 100جم)</option>`).join('')}
+        </select>
+      </label>
+    </div>
+    <div style="margin-top:8px">
+      ${equivalents.map(eq=>`<div class="swap-card" style="display:flex;justify-content:space-between;align-items:center">
+        <div><b>${eq.n}</b><div class="m">يعطيك نفس الـ ${targetCarbGrams} جم كارب (${eq.k} سعرة)</div></div>
+        <span class="badge" style="font-size:13px;padding:4px 10px">${eq.grams} جم</span>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- 3. ماسح المنيو وملصقات المنتجات بالذكاء الاصطناعي -->
+  <div class="card">
+    <h3><span>🔍 فاحص المنيو وملصقات المنتجات (AI)</span><span class="badge">مطاعم وسوبرماركت</span></h3>
+    <p class="m">صوّر منيو أي مطعم أو جدول الحقائق التغذوية على أي منتج، وسيخبرك كوتش سام فورًا هل يناسبك ويرشح أفضل اختيار لميزانيتك.</p>
+    <div class="cam-box">
+      <input type="file" id="smartCam" accept="image/*" capture="environment" hidden onchange="handleSmartScan(event)">
+      <input type="file" id="smartGal" accept="image/*" hidden onchange="handleSmartScan(event)">
+      <div class="row" style="justify-content:center;margin-top:0">
+        <button onclick="$('#smartCam').click()" ${BUSY?'disabled':''}>📷 صوّر منيو أو ملصق</button>
+        <button class="s2" onclick="$('#smartGal').click()" ${BUSY?'disabled':''}>🖼️ اختر صورة</button>
+      </div>
+      ${SMART_SCAN.img?`<img src="${SMART_SCAN.img}" class="preview-img">`:''}
+      ${BUSY&&SMART_SCAN.img?`<p style="color:var(--a);margin-top:6px">⏳ جاري قراءة القيم ومقارنتها بميزانيتك...</p>`:''}
+      ${SMART_SCAN.img&&!BUSY?`<div class="row" style="justify-content:center"><button class="s2" onclick="analyzeSmartScan()">🔄 إعادة الفحص</button><button class="del-btn" onclick="SMART_SCAN={img:'',b64:'',mime:'image/jpeg',res:null};render()">مسح</button></div>`:''}
+    </div>
+    ${sr?`<div class="ai-box">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>📋 ${sr.type||'نتيجة الفحص'}</b><span class="badge">كوتش سام</span></div>
+      <p style="margin:6px 0;font-size:13px">${sr.verdict}</p>
+      ${(sr.picks||[]).map(pk=>`<div class="ml">
+        <div>
+          <b>${pk.n}</b>
+          <div class="m">🔥 ${pk.k} سعرة · 🥩 ب ${pk.p}جم · 🍚 ك ${pk.c}جم · 🥑 د ${pk.f}جم</div>
+          <div class="m" style="color:#b8d4d3">${pk.why}</div>
+        </div>
+        <button onclick="addM({n:'${(pk.n||'وجبة مطعم').replace(/'/g,"")}',k:${+pk.k||0},p:${+pk.p||0},c:${+pk.c||0},f:${+pk.f||0}})">+ سجّل</button>
+      </div>`).join('')}
+    </div>`:''}
+  </div>`;
+},
+
+inb(){
+  const a=ibA(),L=S.ib.slice(-6).reverse();
+  return`<div class="card"><h3>📏 قراءة InBody جديدة</h3><div class="g4">${inp('xd','التاريخ',dk(),'date')}${inp('xw','الوزن كجم','','number','step=0.1')}${inp('xs','العضلات SMM','','number','step=0.1')}${inp('xp','الدهون PBF %','','number','step=0.1')}${inp('xf','كتلة الدهون كجم','','number','step=0.1')}${inp('xt','ماء الجسم TBW','','number','step=0.1')}${inp('xv','دهون حشوية','')}${inp('xb','BMR','')}</div><div class="row"><button onclick="addIB()">حفظ القراءة +30</button><button class="warn-btn" onclick="analyzeIbAI()" ${BUSY?'disabled':''}>${BUSY?'⏳ جاري التحليل...':'✨ تحليل عميق بـ Gemini'}</button></div></div>
+  <div class="card"><h3>🔍 التحليل والمقارنة</h3>${a?`<p class="${a.cl}">${a.m}</p><p class="m">تغير الدهون ${a.df.toFixed(1)} كجم · تغير العضلات ${a.ds.toFixed(1)} كجم</p>${a.loss?'<p class="m">🤖 تم رفع البروتين 0.2 جم/كجم وتخفيف العجز الحراري 5% تلقائيًا.</p>':''}`:'<p class="m">أضف قراءتين لتظهر المقارنة التلقائية.</p>'}
+  ${S.aiIbReport?`<div class="ai-box"><b>✨ تقرير التحليل الذكي:</b><div style="white-space:pre-line;margin-top:6px;font-size:13px">${S.aiIbReport}</div></div>`:''}
+  <div class="warn">${DIS}</div></div>
+  <div class="card"><h3>📈 الاتجاهات</h3><b>نسبة الدهون %</b>${spark(S.ib.map(x=>x.pbf))}<br><b>كتلة العضلات</b>${spark(S.ib.map(x=>x.smm))}</div>
+  <div class="card"><h3>السجل</h3><table><tr><th>التاريخ</th><th>وزن</th><th>عضلات</th><th>دهون%</th><th>BMR</th></tr>${L.map(x=>`<tr><td>${x.d}</td><td>${x.w}</td><td>${x.smm}</td><td>${x.pbf}</td><td>${x.bmr||'-'}</td></tr>`).join('')||'<tr><td colspan="5" class="m">لا قراءات</td></tr>'}</table></div>`;
+},
+
+plan(){
+  const p=S.p,g=tg(dk()),cs=getCoachState(dk()),P=getActivePlan();
+  const planSum = P.reduce((a,m)=>({k:a.k+m.k,p:a.p+m.p,c:a.c+m.c,f:a.f+m.f}),{k:0,p:0,c:0,f:0});
+  const curDiet = DIETS[p.diet] || DIETS.hybrid;
+  const flt = S.libFilter || 'all';
+  const ex = p.ex.split(/[,،]/).map(s=>s.trim()).filter(Boolean);
+  const libMeals = ML.filter(m => (flt=='all' || m.t==flt) && !ex.some(e=>m.n.includes(e)));
+  const activeSupps = S.supps.length ? S.supps : SUPP_DB.filter(x=>x.tags.includes(p.diet));
+  const todaySuppLog = S.suppLog[dk()] || {};
+
+  return`<div class="card"><h3>👤 الملف الرياضي وإعدادات التدرج</h3>
+  <div style="margin-bottom:8px">${inp('pname','اسمك',p.name||'','text','placeholder=اكتب اسمك هنا')}</div>
+  <div class="g4">${inp('pw','الوزن الحالي',p.w,'number','step=0.1')}${inp('ptw','الوزن المستهدف',p.targetW||88,'number','step=0.1')}${inp('ph','الطول سم',p.h)}${inp('pa','العمر',p.a)}${sel('ps','الجنس',[['m','ذكر'],['f','أنثى']],p.s)}${sel('pc','النشاط',[[1.375,'خفيف (1-2 تمرين)'],[1.55,'متوسط (3-4 تمارين)'],[1.725,'رياضي عالٍ (5-6 جيم + قتال)'],[1.9,'مكثف جدًا (حصتين يوميًا)']],p.act)}${sel('psport','الرياضة الأساسية',[['hybrid','جيم + كيكبوكسينج (هجين)'],['combat','كيكبوكسينج / ملاكمة'],['gym','حديد وبناء عضل'],['general','لياقة عامة']],p.sport||'hybrid')}${sel('pg','الهدف',[['bal','تنشيف متوازن (تدرج 10%→20%)'],['fast','تنشيف سريع (تدرج 15%→25%)'],['keep','إعادة تشكيل الجسم (Recomp)'],['gain','ضخامة عضلية صافية (+10%)']],p.g)}</div>
+  <div class="g2" style="margin-top:8px">${sel('pd','النظام الغذائي',Object.entries(DIETS).map(([k,v])=>[k,v.name]),p.diet)}${inp('psd','تاريخ بداية الرحلة',p.startDate||dk(),'date')}</div>
+  <div style="margin-top:8px">${inp('pe','أطعمة مستبعدة (بفاصلة)',p.ex,'text')}</div>
+  <div class="row"><button onclick="sp()">حفظ وتحديث الخطة</button><button class="s2" onclick="S.coach.adjKcal=0;S.coach.refeedUntil=null;save();render();toast('تم تصفير التعديل اليدوي للمدرب')">تصفير تعديل السعرات (${S.coach.adjKcal>=0?'+':''}${S.coach.adjKcal})</button></div></div>
+
+  <div class="card"><h3>🎯 مقارنة الأنظمة الغذائية والرياضية</h3>
+  <div class="sport-banner">
+    <b>${curDiet.name}</b>
+    <p class="m" style="color:#d6e4e3;margin-top:4px">${curDiet.desc}</p>
+    <p class="m" style="color:var(--a);margin-top:4px">${curDiet.timing}</p>
+  </div>
+  <p style="margin:6px 0">${g.kc} سعرة (${cs.dtInfo.lb}) · بروتين ${g.p} جم · كارب ${g.c} جم · دهون ${g.f} جم</p>
+  <table><tr><th>النظام</th><th>سعرات</th><th>ب</th><th>ك</th><th>د</th></tr>${Object.entries(DIETS).map(([d,obj])=>{const x=tg(dk(),d);return`<tr class="${d==p.diet?'w':''}" style="cursor:pointer" onclick="S.p.diet='${d}';resetPlan()"><td>${obj.short}</td><td>${x.kc}</td><td>${x.p}</td><td>${x.c}</td><td>${x.f}</td></tr>`}).join('')}</table><p class="m">اضغط على أي نظام في الجدول للتبديل الفوري إليه.</p></div>
+
+  <div class="card">
+    <h3><span>🍽️ خطتك المرنة (تشمل وقود التمرين)</span><span class="badge">${planSum.k} سعرة · ${planSum.p}جم بروتين</span></h3>
+    ${S.planNote?`<p class="m" style="margin-bottom:6px">✨ ${S.planNote}</p>`:''}
+    ${P.map((m,i)=>mealRow(m,`
+      <button title="سجلها في أكلي اليوم" onclick="logPlanMeal(${i})">✅</button>
+      <button class="s2" title="هات بديل" onclick="swapMealAI(${i})" ${BUSY?'disabled':''}>🔄</button>
+      <button class="del-btn" title="احذف من الخطة" onclick="removeFromPlan(${i})">🗑</button>
+    `)).join('')||'<p class="m">خطتك فارغة حاليًا؛ أضف وجبات من المكتبة أو بالذكاء الاصطناعي أدناه.</p>'}
+    <div class="row">
+      <button class="warn-btn" onclick="genFullDayAI()" ${BUSY?'disabled':''}>${BUSY?'⏳ جاري التصميم...':'✨ صمم جدول رياضي كامل بـ Gemini'}</button>
+      <button class="s2" onclick="resetPlan()">🔄 إعادة بناء الخطة القياسية</button>
+    </div>
+    <div style="margin-top:10px;padding-top:10px;border-top:1px solid #223a3f">
+      <b style="font-size:13px">➕ أضف وجبتك الخاصة للخطة:</b>
+      <div class="g4" style="margin-top:4px">${inp('cpn','اسم الوجبة','','text')}${inp('cpk','سعرات','')}${inp('cpp','بروتين','')}${inp('cpc','كارب','')}${inp('cpf','دهون','')}</div>
+      <div class="row"><button class="s2" onclick="addCustomPlanMeal()">إضافة للخطة</button></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📚 مكتبة وجبات الرياضيين والبدائل</h3>
+    <div class="pill-row">
+      ${[['all','الكل'],['f','فطار'],['pre','⚡ قبل التمرين'],['l','غداء'],['post','🔋 بعد التمرين'],['d','عشاء'],['s','سناك']].map(([k,lb])=>`<span class="pill ${flt==k?'on':''}" onclick="S.libFilter='${k}';render()">${lb}</span>`).join('')}
+    </div>
+    ${libMeals.map(m=>mealRow(m,`
+      <button class="s2" onclick="addLibMealById('${m.id}',true)">+ للخطة</button>
+      <button onclick="addLibMealById('${m.id}',false)">أكلت الآن</button>
+    `)).join('')}
+  </div>
+
+  <div class="card"><h3>✨ مساعد الوجبات الذكي (كوتش سام AI)</h3><label>اطلب وجبة بمواصفاتك أو لتوقيت تمرينك<input id="q" placeholder="مثلاً: وجبة خفيفة قبل حصة الكيكبوكسينج بـ 45 دقيقة · أو وجبة بعد الجيم 50 جم بروتين"></label><div class="row"><button onclick="ask()" ${BUSY?'disabled':''}>${BUSY?'⏳ جاري التفكير...':'اقترح وجبة'}</button></div>
+  ${SG?mealRow(SG,`<button class="s2" onclick="addToPlan(SG)">+ للخطة</button><button onclick="addM(SG)">أكلت الآن</button>`):''}</div>
+
+  <div class="card">
+    <h3><span>💊 ستاك المكملات الرياضية المقترح</span><button class="warn-btn" style="padding:6px 10px;font-size:12px" onclick="suggestSuppsAI()" ${BUSY?'disabled':''}>✨ تخصيص بـ Gemini</button></h3>
+    ${activeSupps.map((spItem,idx)=>{
+      const taken = !!todaySuppLog[idx];
+      return`<div class="ml">
+        <div>
+          <b>${spItem.n}</b>
+          <div class="m">الجرعة: ${spItem.dose}</div>
+          <div class="m" style="color:#b8d4d3">${spItem.why}</div>
+        </div>
+        <button class="${taken?'':'s2'}" onclick="toggleSupp(${idx})">${taken?'✅ تم':'تناولت +5'}</button>
+      </div>`;
+    }).join('')}
+    <div class="warn">${DIS}</div>
+  </div>
+
+  <div class="card"><h3>⏱️ الصيام المتقطع</h3><div class="g2">${sel('fm','النمط',[['16:8','16:8'],['18:6','18:6'],['OMAD','OMAD']],S.set.fast)}${inp('fe','بداية الأكل',S.set.eat,'time')}</div><div class="row"><button class="s2" onclick="sf()">ضبط</button></div><div id="fs" class="st" style="margin-top:8px"></div></div>`;
+},
+
+arena(){
+  const me=sum();
+  const list=(S.rivals&&S.rivals.length)?S.rivals:(S.pr?[S.pr]:[]);
+  const p=list[0]||null;
+  const wk=Math.floor(Date.now()/6048e5),code=btoa(unescape(encodeURIComponent(JSON.stringify(me))));
+  const allBoard=[me,...list].sort((a,b)=>(b.tp||0)-(a.tp||0));
+  const rows=[['إجمالي النقاط','tp',1],['نقاط اليوم','td',1],['نقاط الأسبوع','wp',1],['سلسلة الالتزام','st',1],['التزام البروتين %','pa',1],['التزام السعرات %','ka',1],['تغير الدهون (كجم)','df',-1],['تغير العضلات (كجم)','ds',1]];
+  const W=(a,b,s)=>s*(a-b)>0?'w':'';
+  const ch=[['c1','🥩 بروتين 5 أيام متتالية','ps',5],['c2','🔥 أعلى نقاط هذا الأسبوع','wp',0]].map(([id,n,k,m])=>{const lead=p&&me[k]>(p[k]||0)&&me[k]>=m,done=S.cl[id+wk];return`<div class="ml"><div>${n}<div class="m">أنت ${me[k]} · المنافس ${p?p[k]:'—'}</div></div>${done?'✅':lead?`<button onclick="cl('${id}')">استلم +40</button>`:'<span class="m">—</span>'}</div>`}).join('');
+  const dbActive=!!(F().on&&normDbUrl(F().url)&&String(F().room||'').trim());
+  return`
+  <div class="card">
+    <h3><span>☁️ حالة قاعدة بيانات المنافسة</span><span class="badge">${dbActive?'متصل: '+F().room:'غير مربوط'}</span></h3>
+    <p class="m">${dbActive?'الغرفة: <b>'+F().room+'</b> · القاعدة: <code>'+normDbUrl(F().url)+'</code>':'لم يتم ربط قاعدة بيانات بعد. اربط Firebase Realtime Database ليتم تبادل النقاط والالتزام تلقائيًا بينك وبين المنافسين.'}</p>
+    <div class="row">
+      <button onclick="pull(true)">🔄 مزامنة الآن</button>
+      <button class="s2" onclick="go('set')">⚙️ إعداد قاعدة البيانات</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3><span>🪪 هويتك في المنافسة</span><span class="badge">${me.did}</span></h3>
+    <p class="m">اسم المستخدم: <b>${me.n}</b> · معرّف الجهاز (ID): <code>${me.did}</code></p>
+    <div class="row"><button class="s2" onclick="go('set')">✏️ تعديل الاسم أو ID</button></div>
+  </div>
+  <div class="card">
+    <h3><span>🏆 لوحة المتصدرين (الاسم + ID)</span><span class="badge">${allBoard.length} مشارك</span></h3>
+    <table>
+      <tr><th>#</th><th>اسم المستخدم</th><th>ID</th><th>نقاط</th><th>سلسلة</th></tr>
+      ${allBoard.map((item,idx)=>`<tr class="${item.did===me.did?'w':''}">
+        <td>${idx+1}</td>
+        <td>${item.n||'—'}</td>
+        <td><code>${item.did||'—'}</code></td>
+        <td>${item.tp||0}</td>
+        <td>${item.st||0}🔥</td>
+      </tr>`).join('')}
+    </table>
+  </div>
+  <div class="card"><h3>⚔️ المقارنة المباشرة</h3>${p?`<table><tr><th></th><th>${me.n}</th><th>${p.n}</th></tr>${rows.map(([l,k,s])=>`<tr><td>${l}</td><td class="${W(me[k],p[k],s)}">${me[k]}</td><td class="${W(p[k],me[k],s)}">${p[k]}</td></tr>`).join('')}</table>`:'<p class="m">لا توجد بيانات منافس بعد. اربط قاعدة البيانات من الإعدادات أو الصق كود المنافس أدناه.</p>'}</div>
+  <div class="card"><h3>🎯 التحديات الثنائية</h3>${ch}</div>
+  <div class="card"><h3>🔗 المزامنة والمشاركة</h3><label>كودك للمشاركة اليدوية<input readonly value="${code}" onclick="this.select()"></label><label>كود المنافس<input id="pcode"></label><div class="row"><button onclick="impP()">إضافة / تحديث المنافس</button><button class="s2" onclick="pull(true)">🔄 تحديث من قاعدة البيانات</button></div></div>`;
+},
+
+shop(){
+  const a=streak(),mn=S.set.min,rd=Math.round((Math.min(100,S.pts/300*100)+Math.min(a,mn)/mn*100)/2),bl=S.cheat&&daysDiff(dk(),S.cheat)<=3&&dk()!=S.cheat;
+  return`<div class="card"><h3>🛍️ المتجر · رصيدك ${S.pts}</h3>${SH.map(x=>`<div class="ml"><div>${x.n}<div class="m">${x.c} نقطة${x.ch?' · يتطلب سلسلة '+mn+' أيام':''}</div></div><button onclick="buy(${x.id})">شراء</button></div>`).join('')}</div>
+  <div class="card"><h3>🍕 جاهزية الوجبة المفتوحة ${rd}%</h3>${bar('النقاط',Math.min(S.pts,300),300,'')}${bar('السلسلة',Math.min(a,mn),mn,' يوم')}${bl?'<p>⚖️ خطة الموازنة: خفض 125 سعرة يوميًا لمدة 3 أيام بعد الوجبة (مطبّق تلقائيًا في أهدافك).</p>':''}</div>
+  <div class="card"><h3>سجل النقاط</h3><table>${S.pl.slice(0,12).map(x=>`<tr><td>${x.d}</td><td>${x.why}</td><td class="${x.n>0?'w':'bad'}">${x.n>0?'+':''}${x.n}</td></tr>`).join('')||'<tr><td class="m">لا سجل</td></tr>'}</table></div>`;
+},
+
+set(){
+  const f=F();
+  return`
+  <div class="card">
+    <h3><span>🪪 اسم المستخدم ومعرّف الجهاز (ID)</span><button class="s2" style="padding:5px 10px;font-size:12px" onclick="S.set.fb.deviceId=genDeviceId();save();render();toast('تم توليد ID جديد')">🔄 ID جديد</button></h3>
+    <div class="g2">
+      ${inp('uname','اسم المستخدم',S.p.name||f.name||'','text','placeholder=اكتب اسمك هنا')}
+      ${inp('udid','معرّف الجهاز الفريد (Device ID)',f.deviceId||'','text','placeholder=DEV-XXXX')}
+    </div>
+  </div>
+  <div class="card"><h3>☁️ قاعدة بيانات المنافسة (Firebase Realtime DB)</h3>
+  <div class="g2">${inp('fu','رابط قاعدة البيانات (Database URL)',f.url,'text','placeholder=https://xxx-default-rtdb.europe-west1.firebasedatabase.app')}${inp('fk','مفتاح Auth / Secret (اختياري في وضع الاختبار)',f.key,'text')}${inp('fr','كود الغرفة المشترك (Room Code)',f.room,'text','placeholder=room-7741')}</div>
+  <label style="margin-top:8px"><input type="checkbox" id="fo" ${f.on?'checked':''} style="width:auto"> تفعيل المزامنة التلقائية مع المنافسين</label>
+  <p class="m" id="cs">أدخل نفس Room Code عندك وعند المنافس، وتأكد أن Rules في Firebase تسمح بالقراءة والكتابة لـ <code>rooms</code>.</p>
+  <div class="row"><button type="button" class="s2" onclick="testAndConnectDb()">🔌 اختبار الاتصال ومزامنة الآن</button></div></div>
+  <div class="card"><h3>✨ إعدادات Gemini AI (للمدرب الذكي والتصوير)</h3><div class="g2">${inp('sa','مفتاح Gemini API (مجاني من Google AI Studio)',S.set.api,'password','placeholder=AIzaSy...')}${sel('sm_model','موديل Gemini',[['gemini-2.5-flash','Gemini 2.5 Flash (سريع ويدعم الصور)'],['gemini-2.5-pro','Gemini 2.5 Pro (تحليل أعمق)']],S.set.model)}</div>
+  <div class="g2" style="margin-top:8px">${inp('sm','أيام السلسلة لشراء الوجبة المفتوحة',S.set.min)}</div>
+  <div class="row"><button onclick="ss()">حفظ الإعدادات</button></div></div>
+  <div class="card"><h3>💾 النسخ الاحتياطي</h3><div class="row"><button onclick="exp()">تصدير JSON</button><button class="s2" onclick="$('#fi').click()">استيراد JSON</button><button class="s2" onclick="rs()">إعادة ضبط</button></div><input type="file" id="fi" accept=".json" hidden onchange="imp(event)"><div class="warn">${DIS}</div></div>`;
+}};
+
+const SH=[{id:1,n:'مشروب مفضّل ☕',c:40},{id:2,n:'ساعة ترفيه 🎮',c:70},{id:3,n:'سناك مفتوح 🍫',c:120},{id:4,n:'وجبة مفتوحة 🍕',c:300,ch:1}];
+
+/* الإجراءات */
+const v=id=>$('#'+id).value;
+
+function logPlanMeal(i){const m=getActivePlan()[i];if(m)addM(m);}
+function addLibMealById(id,toPlan){const m=ML.find(x=>x.id===id);if(!m)return;if(toPlan)addToPlan(m);else addM(m);}
+function addWater(ml,isElectro){
+  const d=day();d.water=(d.water||0)+ml;if(isElectro)d.electro=(d.electro||0)+1;
+  if((d.water||0)>=2500)aw('hyd',10,'إتمام الترطيب اليومي (2.5 لتر+)');
+  save();render();toast(isElectro?`+${ml} مل ماء + إلكترولايت 🥊`:`+${ml} مل ماء 💧`);
+}
+
+function addM(m){
+  const info=matchImg(m.n,m.i,m.e);
+  day().m.push({n:m.n,k:+m.k,p:+m.p||0,c:+m.c||0,f:+m.f||0,i:info.i,e:info.e,thumb:m.thumb||''});
+  ev();save();render();toast('تمت الإضافة لوجبات اليوم ✅');
+}
+function addF(){const n=v('mn')||'وجبة',k=+v('mk');if(!k)return toast('أدخل السعرات');addM({n,k,p:v('mp'),c:v('mc'),f:v('mf')})}
+const del=i=>{day().m.splice(i,1);save();render()};
+function addW(){const w=+v('wv');if(!w)return;S.wt.push({d:dk(),w});S.p.w=w;aw('w',10,'تسجيل الوزن');save();render()}
+function addIB(){const o={d:v('xd')||dk(),w:+v('xw'),smm:+v('xs'),pbf:+v('xp'),fat:+v('xf'),tbw:+v('xt'),vf:+v('xv'),bmr:+v('xb')};if(!o.w||!o.smm||!o.fat)return toast('أدخل الوزن والعضلات وكتلة الدهون');S.ib.push(o);S.ib.sort((a,b)=>a.d>b.d?1:-1);S.p.w=o.w;aw('ib',30,'تسجيل InBody');save();render()}
+function sp(){
+  const p=S.p;
+  if($('#pname')){p.name=$('#pname').value.trim();if(p.name)S.set.fb.name=p.name;}
+  p.w=+v('pw');p.targetW=+v('ptw')||88;p.h=+v('ph');p.a=+v('pa');p.s=v('ps');p.act=+v('pc');p.sport=v('psport');p.g=v('pg');p.diet=v('pd');
+  p.startDate=v('psd')||dk();p.ex=v('pe');
+  resetPlan();toast('تم تحديث الاسم والملف الرياضي والخطة');
+}
+function sf(){S.set.fast=v('fm');S.set.eat=v('fe')||'12:00';save();render()}
+function toggleSupp(idx){
+  const log = S.suppLog[dk()] || (S.suppLog[dk()]={});
+  if(log[idx]) return;
+  log[idx] = 1;
+  aw('supp_'+idx, 5, 'تناول المكمل');
+  save(); render();
+}
+function buy(id){const it=SH.find(x=>x.id==id);if(S.pts<it.c)return toast('نقاطك لا تكفي');if(it.ch&&streak()<S.set.min)return toast('تحتاج سلسلة '+S.set.min+' أيام');S.pts-=it.c;S.pl.unshift({d:dk(),n:-it.c,why:'شراء: '+it.n});if(it.ch){day().cheat=1;S.cheat=dk();toast('وجبة مفتوحة معتمدة 🎉 السلسلة محفوظة')}else toast('تم الشراء ✅');save();render()}
+function cl(id){const wk=Math.floor(Date.now()/6048e5);S.cl[id+wk]=1;S.pts+=40;S.earn+=40;S.pl.unshift({d:dk(),n:40,why:'فوز بتحدٍّ ثنائي'});save();render();toast('+40 نقطة 🏆')}
+function impP(){
+  try{
+    const obj=JSON.parse(decodeURIComponent(escape(atob(v('pcode').trim()))));
+    if(!obj||typeof obj!=='object')return toast('كود غير صالح');
+    if(!obj.did)obj.did='DEV-EXT';
+    S.pr=obj;
+    S.rivals=[...(S.rivals||[]).filter(x=>x.did!==obj.did),obj];
+    save();render();toast('تمت إضافة المنافس ('+(obj.n||'')+') ✅');
+  }catch(e){toast('كود غير صالح')}
+}
+function ss(){
+  const f=F();
+  const uName=$('#uname')?$('#uname').value.trim():'';
+  const dId=$('#udid')?$('#udid').value.trim():'';
+  if($('#uname'))S.p.name=uName;
+  if(dId)f.deviceId=dId;
+  f.url=v('fu').trim();f.key=v('fk').trim();f.room=v('fr').trim();
+  f.name=uName||'أنا';
+  f.on=$('#fo').checked?1:0;S.set.min=Math.max(1,+v('sm')||7);S.set.api=v('sa').trim();S.set.model=v('sm_model');
+  save();updBadge();toast('تم حفظ الاسم والبيانات بنجاح');if(f.on){push2();pull()}
+}
+const exp=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='muhkam-backup-'+dk()+'.json';a.click()};
+const imp=e=>{const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result),d=D();S={...d,...o,p:{...d.p,...o.p},calc:{...d.calc,...(o.calc||{})},coach:{...d.coach,...(o.coach||{})},set:{...d.set,...o.set,fb:{...d.set.fb,...(o.set||{}).fb}}};save();render();toast('تم الاستيراد')}catch(x){toast('ملف غير صالح')}};r.readAsText(e.target.files[0])};
+const rs=()=>{if(confirm('سيتم حذف كل البيانات. متأكد؟')){S=D();save();render()}};
+
+/* مؤقت الصيام */
+function tick(){
+  const el=$('#fs');if(!el)return;
+  const m=S.set.fast,fh=m=='OMAD'?23:+m.split(':')[0],eh=24-fh,[h,mi]=S.set.eat.split(':').map(Number),n=new Date(),s=new Date(n);
+  s.setHours(h,mi,0,0);let e=(n-s)/36e5;if(e<0)e+=24;const ea=e<eh,t=Math.floor((ea?eh-e:24-e)*3600);
+  el.innerHTML=(ea?'🍽️ نافذة الأكل':'⏳ نافذة الصيام')+`<b class="big">${z2(t/3600|0)}:${z2(t%3600/60|0)}:${z2(t%60)}</b>${ea?'تنتهي بعد':'تبدأ نافذة الأكل بعد'}`;
+}
+setInterval(tick,1000);
+
+const TB=[['home','🏠','اليوم'],['calc','⚖️','الميزان'],['inb','📏','InBody'],['plan','🧠','الخطة'],['arena','⚔️','الحلبة'],['shop','🛍️','المتجر'],['set','⚙️','الإعدادات']];
+const go=t=>{S.tab=t;render();scrollTo(0,0)};
+function render(){
+  if(!VW[S.tab])S.tab='home';
+  $('#v').innerHTML=VW[S.tab]();
+  $('#nav').innerHTML=TB.map(x=>`<button class="${x[0]==S.tab?'on':''}" onclick="go('${x[0]}')">${x[1]}<br>${x[2]}</button>`).join('');
+  updBadge();tick();
+}
+render();if(F().on)pull();
+</script></body></html>
