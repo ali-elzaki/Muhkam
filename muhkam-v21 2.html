@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مُحكَم — أكاديمية الذئب | نظام متكامل للتغذية والتدريب والاشتراكات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-app: #080a0f;
+      --bg-surface: #111520;
+      --bg-surface-2: #171d2c;
+      --bg-surface-3: #1e263a;
+      --bg-input: #0c0f17;
+      --border: #252f45;
+      --border-strong: #364463;
+      --gold: #f59e0b;
+      --gold-bright: #fbbf24;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --crimson: #ef4444;
+      --crimson-soft: rgba(239, 68, 68, 0.15);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.15);
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.15);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #8b9bb4;
+      --radius-lg: 18px;
+      --radius-md: 13px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --drawer-w: 296px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-app);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+
+    /* ==================== ACCESS GATE OVERLAY ==================== */
+    .gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at top, #171f33 0%, #07090e 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .gate-overlay.hidden { display: none; }
+
+    .gate-box {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
+    }
+
+    .gate-logo {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 10px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 8px 24px rgba(245, 158, 11, 0.35);
+    }
+
+    .gate-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    .gate-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 9px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .gate-tab.active {
+      background: var(--gold);
+      color: #090b10;
+    }
+
+    .gate-tab.coach-tab.active {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    /* ==================== TOP HEADER ==================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 10, 15, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+
+    .hamburger-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+    .brand-titles h1 { font-size: 16.5px; font-weight: 900; line-height: 1.15; }
+    .brand-titles span { font-size: 10.5px; color: var(--gold); font-weight: 700; }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+
+    .cloud-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      white-space: nowrap;
+    }
+
+    .cloud-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: blink 1.8s infinite;
+    }
+
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+    .coach-mode-btn {
+      background: linear-gradient(135deg, #dc2626, #991b1b);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 7px 11px;
+      border-radius: 11px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .coach-mode-btn.unlocked {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #090b10;
+    }
+
+    /* ==================== PRO SIDE DRAWER ==================== */
+    .drawer-scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(3px);
+      z-index: 65;
+      display: none;
+    }
+    .drawer-scrim.open { display: block; }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: calc(-1 * var(--drawer-w) - 10px);
+      width: var(--drawer-w);
+      height: 100vh;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-strong);
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.65);
+    }
+    .side-drawer.open { right: 0; }
+
+    .drawer-head {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.09), transparent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-profile h3 { font-size: 15px; font-weight: 900; }
+    .drawer-profile p { font-size: 11px; color: var(--gold); font-weight: 700; }
+
+    .drawer-body { flex: 1; overflow-y: auto; padding: 10px 12px; }
+    .drawer-section-label { font-size: 10.5px; font-weight: 800; color: var(--text-muted); padding: 10px 8px 5px; }
+
+    .drawer-link {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      border-radius: 11px;
+      padding: 9px 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 3px;
+      text-align: right;
+    }
+    .drawer-link:hover { background: var(--bg-surface-2); color: var(--text-primary); }
+    .drawer-link.active {
+      background: var(--gold-soft);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .drawer-link-left { display: flex; align-items: center; gap: 9px; }
+
+    .drawer-foot {
+      padding: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    /* ==================== LAYOUT & CARDS ==================== */
+    .main-wrap { max-width: 980px; margin: 0 auto; padding: 14px; }
+
+    .banner {
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      border: 1px solid var(--border);
+    }
+    .banner-coach { background: linear-gradient(135deg, rgba(239, 68, 68, 0.16), rgba(245, 158, 11, 0.12)); border-color: rgba(245, 158, 11, 0.42); }
+    .banner-verse { background: linear-gradient(135deg, rgba(167, 139, 250, 0.14), rgba(56, 189, 248, 0.1)); border-color: rgba(167, 139, 250, 0.35); }
+    .banner-personal { background: var(--sky-soft); border-color: rgba(56, 189, 248, 0.45); }
+    .banner h4 { font-size: 12.5px; font-weight: 800; margin-bottom: 2px; }
+    .banner p { font-size: 12.5px; line-height: 1.5; color: var(--text-primary); }
+
+    .context-bar {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .card-title { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 7px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    @media (max-width: 680px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    select, input, textarea {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 13px;
+      width: 100%;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--gold); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-gold { background: var(--gold); color: #090b10; }
+    .btn-emerald { background: var(--emerald); color: #042814; }
+    .btn-crimson { background: var(--crimson); color: #fff; }
+    .btn-sky { background: var(--sky); color: #07263b; }
+    .btn-violet { background: var(--violet); color: #170d36; }
+    .btn-ghost { background: var(--bg-surface-2); color: var(--text-primary); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+
+    .stat-tile {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-tile .lbl { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+    .stat-tile .num { font-size: 18px; font-weight: 900; margin: 2px 0; }
+    .stat-tile .hint { font-size: 10.5px; color: var(--text-muted); }
+
+    .bar-wrap { height: 10px; background: var(--bg-input); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin-top: 8px; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--emerald), var(--gold)); transition: width 0.3s ease; }
+
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .row-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .row-card h5 { font-size: 13.5px; font-weight: 800; }
+    .row-card p { font-size: 11.5px; color: var(--text-muted); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .b-gold { background: var(--gold-soft); color: var(--gold); }
+    .b-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .b-crimson { background: var(--crimson-soft); color: var(--crimson); }
+    .b-sky { background: var(--sky-soft); color: var(--sky); }
+    .b-violet { background: var(--violet-soft); color: var(--violet); }
+
+    .arena-box {
+      background: radial-gradient(circle at top, #1f293d, #090c14);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .arena-clock { font-size: 52px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.08; margin: 4px 0; }
+
+    .radar-item, .sub-card {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .sub-card.expiring { border-color: var(--gold); }
+    .sub-card.expired { border-color: var(--crimson); }
+
+    .radar-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--bg-input);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .code-chip {
+      font-family: monospace;
+      letter-spacing: 1.5px;
+      background: var(--bg-input);
+      border: 1px dashed var(--gold);
+      color: var(--gold-bright);
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .page { display: none; }
+    .page.active { display: block; animation: popIn 0.2s ease; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(17, 21, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 7px 6px;
+    }
+
+    .bb-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 10px;
+    }
+    .bb-btn span.ico { font-size: 18px; }
+    .bb-btn.active { color: var(--gold); background: var(--gold-soft); }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 480px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .fg { margin-bottom: 10px; }
+    .fg label { display: block; font-size: 11.5px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+
+    .toast-msg {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      z-index: 250;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+
+    .credit-line { text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 22px; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== LOCK GATE SCREEN (APP DOES NOT OPEN WITHOUT CODE) ==================== -->
+  <div class="gate-overlay" id="lockGateOverlay">
+    <div class="gate-box">
+      <div class="gate-logo">🐺</div>
+      <h2 style="text-align:center; font-size:20px; font-weight:900;">مُحكَم — أكاديمية الذئب</h2>
+      <p style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:3px;">
+        التطبيق محمي بنظام أكواد التفعيل • أدخل كود المتدرب أو كود الكابتن
+      </p>
+
+      <div class="gate-tabs">
+        <button class="gate-tab active" id="tabTraineeGate" onclick="switchGateTab('trainee')">🥊 دخول متدرب بكود</button>
+        <button class="gate-tab coach-tab" id="tabCoachGate" onclick="switchGateTab('coach')">🛡️ دخول الكابتن</button>
+      </div>
+
+      <!-- Trainee Login Panel -->
+      <div id="gateTraineePanel">
+        <div class="fg">
+          <label>كود الدخول الخاص بك (يُنشئه الكابتن من لوحته)</label>
+          <input type="text" id="traineeAccessCodeInp" placeholder="مثال: WOLF-8421" style="text-align:center; font-size:16px; font-weight:900; letter-spacing:2px; text-transform:uppercase;" onkeydown="if(event.key==='Enter') loginWithTraineeCode()" />
+        </div>
+        <button class="btn btn-gold" style="width:100%; padding:11px; font-size:14px;" onclick="loginWithTraineeCode()">
+          🔓 فتح التطبيق بكود التفعيل
+        </button>
+        <p style="font-size:11px; color:var(--text-muted); text-align:center; margin-top:10px;">
+          في حال انتهاء اشتراكك أو إيقاف الكود من الكابتن، يتوقف الدخول تلقائياً حتى التجديد.
+        </p>
+      </div>
+
+      <!-- Coach Login Panel -->
+      <div id="gateCoachPanel" style="display:none;">
+        <div class="fg">
+          <label>كود / كلمة مرور الكابتن (المالك)</label>
+          <input type="password" id="gateCoachPassInp" placeholder="••••••••" style="text-align:center; font-size:16px; letter-spacing:2px;" onkeydown="if(event.key==='Enter') loginWithCoachGate()" />
+        </div>
+        <button class="btn btn-crimson" style="width:100%; padding:11px; font-size:14px;" onclick="loginWithCoachGate()">
+          🛡️ دخول الكابتن وإنشاء أكواد المتدربين
+        </button>
+        <p style="font-size:11px; color:var(--text-muted); text-align:center; margin-top:10px;">
+          كود الكابتن الافتراضي: <strong style="color:var(--gold);">wolf2026</strong> (يمكنك تغييره من داخل لوحة الكابتن).
+        </p>
+      </div>
+
+      <div style="margin-top:14px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:11px; color:var(--text-muted);">
+        <span id="gateSyncStatus">🔄 جاري مزامنة الأكواد مع السحابة...</span>
+        <button class="btn btn-ghost btn-sm" onclick="pullCloudState(true)">تحديث الأكواد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="hamburger-btn" onclick="openDrawer()" aria-label="القائمة الجانبية">☰</button>
+      <div class="brand">
+        <div class="brand-emblem">🐺</div>
+        <div class="brand-titles">
+          <h1>مُحكَم — MUHKAM</h1>
+          <span>أكاديمية الذئب • نظام محمي بالأكواد</span>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="cloud-pill" id="cloudBadge">
+        <span class="cloud-dot"></span>
+        <span id="cloudText">سحابة نشطة</span>
+      </div>
+      <button class="coach-mode-btn" id="topCoachBtn" onclick="handleCoachAccess()">
+        🛡️ <span id="topCoachText">الكابتن</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SIDE DRAWER -->
+  <div class="drawer-scrim" id="drawerScrim" onclick="closeDrawer()"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <div class="drawer-head">
+      <div class="drawer-profile">
+        <h3 id="drawerUserName">المتدرب</h3>
+        <p id="drawerUserMeta">كود التفعيل نشط</p>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="closeDrawer()">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section-label">التغذية واللياقة</div>
+      <button class="drawer-link active" data-nav="nutrition" onclick="goNav('nutrition')">
+        <span class="drawer-link-left">🥗 ميزان الطاقة والوجبات</span>
+        <span class="badge b-emerald">يومي</span>
+      </button>
+      <button class="drawer-link" data-nav="wolf" onclick="goNav('wolf')">
+        <span class="drawer-link-left">🥊 أكاديمية الذئب والسبارينج</span>
+        <span class="badge b-gold">XP</span>
+      </button>
+      <button class="drawer-link" data-nav="body" onclick="goNav('body')">
+        <span class="drawer-link-left">📊 InBody والمكملات</span>
+        <span class="badge b-sky">جسم</span>
+      </button>
+
+      <div class="drawer-section-label">العادات والتركيز والجامعة</div>
+      <button class="drawer-link" data-nav="habits" onclick="goNav('habits')">
+        <span class="drawer-link-left">🎯 العادات والتركيز والمنبهات</span>
+        <span class="badge b-gold">مدة كاملة</span>
+      </button>
+      <button class="drawer-link" data-nav="study" onclick="goNav('study')">
+        <span class="drawer-link-left">🎓 الجامعة والامتحانات</span>
+        <span class="badge b-sky">8 مواد</span>
+      </button>
+      <button class="drawer-link" data-nav="journal" onclick="goNav('journal')">
+        <span class="drawer-link-left">🔒 اليوميات الخاصة وحكمة اليوم</span>
+        <span class="badge b-violet">خاص</span>
+      </button>
+      <button class="drawer-link" data-nav="aihub" onclick="goNav('aihub')">
+        <span class="drawer-link-left">🤖 مركز الذكاء الاصطناعي المدمج</span>
+        <span class="badge b-sky">AI</span>
+      </button>
+
+      <div class="drawer-section-label" id="coachDrawerLabel">إدارة الكابتن والاشتراكات</div>
+      <button class="drawer-link" data-nav="coach" onclick="goNav('coach')">
+        <span class="drawer-link-left">🛡️ لوحة الكابتن والرادار المباشر</span>
+        <span class="badge b-crimson">LIVE</span>
+      </button>
+      <button class="drawer-link" data-nav="subscriptions" onclick="goNav('subscriptions')">
+        <span class="drawer-link-left">💳 تتبع الاشتراكات والأكواد</span>
+        <span class="badge b-gold" id="drawerSubBadge">اشتراكات</span>
+      </button>
+      <button class="drawer-link" onclick="closeDrawer(); exportAllDataJSON();">
+        <span class="drawer-link-left">💾 تصدير نسخة JSON</span>
+      </button>
+      <button class="drawer-link" onclick="closeDrawer(); document.getElementById('importJsonInput').click();">
+        <span class="drawer-link-left">📥 استيراد نسخة JSON</span>
+      </button>
+      <input type="file" id="importJsonInput" accept=".json" style="display:none;" onchange="importAllDataJSON(event)" />
+    </div>
+
+    <div class="drawer-foot">
+      <button class="btn btn-crimson btn-sm" onclick="closeDrawer(); logoutApp();">🔒 قفل / خروج</button>
+      <button class="btn btn-ghost btn-sm" onclick="closeDrawer(); pullCloudState(true);">🔄 مزامنة</button>
+    </div>
+  </aside>
+
+  <div class="toast-msg" id="toastMsg"></div>
+
+  <main class="main-wrap">
+    <!-- Daily Verse / Wisdom Strip -->
+    <div class="banner banner-verse">
+      <div style="font-size:20px;">✨</div>
+      <div>
+        <h4 style="color:var(--violet);" id="dailyWisdomTitle">نور وحكمة اليوم</h4>
+        <p id="dailyWisdomBody">«إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ» — الانضباط اليومي يبني النسخة الأقوى منك.</p>
+      </div>
+    </div>
+
+    <!-- Coach Broadcast -->
+    <div class="banner banner-coach">
+      <div style="font-size:20px;">📢</div>
+      <div>
+        <h4 style="color:var(--gold);">توجيه الكابتن / التحدي النشط</h4>
+        <p id="broadcastDisplay">التزام كامل بالسعرات وحضور 4 حصص كيك بوكسينج هذا الأسبوع = +250 XP.</p>
+      </div>
+    </div>
+
+    <!-- Personal Coach Note -->
+    <div class="banner banner-personal" id="personalNoteBanner" style="display:none;">
+      <div style="font-size:20px;">🎯</div>
+      <div>
+        <h4 style="color:var(--sky);">ملاحظة خاصة من الكابتن لك</h4>
+        <p id="personalNoteText"></p>
+      </div>
+    </div>
+
+    <!-- Active Trainee Context Bar -->
+    <div class="context-bar">
+      <div style="display:flex; align-items:center; gap:8px; flex:1; min-width:210px;">
+        <span style="font-size:18px;">👤</span>
+        <div id="traineeIdentityBox" style="font-size:14px; font-weight:900;"></div>
+        <select id="traineeSwitcher" onchange="selectTrainee(this.value)" style="display:none; max-width:260px;"></select>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+        <span class="badge b-emerald" id="activeUserSubPill">اشتراك نشط</span>
+        <button class="btn btn-ghost btn-sm" onclick="openDrawer()">☰ القوائم</button>
+        <button class="btn btn-ghost btn-sm" onclick="openTraineeEditor(currentTrainee().id)">⚙️ أهدافي</button>
+        <button class="btn btn-crimson btn-sm" onclick="logoutApp()">🔒 خروج</button>
+      </div>
+    </div>
+
+    <!-- ==================== PAGE 1: NUTRITION ==================== -->
+    <section class="page active" id="page-nutrition">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🔥 ميزان الطاقة الذكي</div>
+          <span class="badge b-gold" id="xpPill">0 XP</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <button class="btn btn-ghost btn-sm" id="mode-rest" onclick="setActivityDay('rest')">🛌 يوم راحة</button>
+          <button class="btn btn-ghost btn-sm" id="mode-gym" onclick="setActivityDay('gym')">🏋️ يوم جيم (+250)</button>
+          <button class="btn btn-ghost btn-sm" id="mode-kick" onclick="setActivityDay('kick')">🥊 كيك بوكسينج (+450)</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+          <div>
+            <span style="font-size:11.5px; color:var(--text-muted);">المستهلك اليوم</span>
+            <div style="font-size:25px; font-weight:900; color:var(--emerald);">
+              <span id="nutCalDone">0</span> <span style="font-size:13px; color:var(--text-muted);">/ <span id="nutCalGoal">2200</span> kcal</span>
+            </div>
+          </div>
+          <div style="text-align:left;">
+            <span style="font-size:11.5px; color:var(--text-muted);">المتبقي</span>
+            <div style="font-size:19px; font-weight:900; color:var(--gold);" id="nutCalLeft">2200 kcal</div>
+          </div>
+        </div>
+
+        <div class="bar-wrap"><div class="bar-fill" id="nutCalBar" style="width:0%;"></div></div>
+
+        <div class="grid-4" style="margin-top:10px;">
+          <div class="stat-tile">
+            <div class="lbl">البروتين</div>
+            <div class="num" style="color:var(--sky);"><span id="nutProDone">0</span>g</div>
+            <div class="hint">الهدف: <span id="nutProGoal">175</span>g</div>
+          </div>
+          <div class="stat-tile">
+            <div class="lbl">الكارب</div>
+            <div class="num" style="color:var(--gold);"><span id="nutCarbDone">0</span>g</div>
+            <div class="hint">الهدف: <span id="nutCarbGoal">200</span>g</div>
+          </div>
+          <div class="stat-tile">
+            <div class="lbl">الدهون</div>
+            <div class="num" style="color:var(--crimson);"><span id="nutFatDone">0</span>g</div>
+            <div class="hint">الهدف: <span id="nutFatGoal">65</span>g</div>
+          </div>
+          <div class="stat-tile">
+            <div class="lbl">حرق التمرين</div>
+            <div class="num" style="color:var(--emerald);"><span id="nutBurned">0</span></div>
+            <div class="hint">سعرة اليوم</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="border-color:var(--sky);">
+        <div class="card-head">
+          <div class="card-title">🤖 مساعد التغذية الذكي (مرتبط بسعراتك وهدفك اليومي)</div>
+          <span class="badge b-sky">AI NUTRITION</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <input type="text" id="nutAiPromptInp" placeholder="اسأله عن وجبتك، توزيع البروتين، أو اقتراح وجبة تناسب المتبقي من سعراتك..." style="flex:1; min-width:220px;" onkeydown="if(event.key==='Enter') runAiAssistant('nutrition')" />
+          <button class="btn btn-sky btn-sm" onclick="quickSuggestMealFromRemaining()">⚡ اقترح وجبة بالمتبقي</button>
+          <button class="btn btn-gold btn-sm" onclick="runAiAssistant('nutrition')">إرسال</button>
+        </div>
+        <div id="nutAiReplyBox" style="background:var(--bg-input); border:1px solid var(--border); border-radius:12px; padding:10px; font-size:12.5px; line-height:1.65; color:var(--text-secondary);">
+          جاهز لتحليل سعراتك، ماكروزك، واقتراح وجبات عملية تتماشى مع يومك الحالي.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🍽️ تسجيل وجبة</div>
+          <button class="btn btn-crimson btn-sm" onclick="clearTodayNutrition()">تصفير اليوم</button>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">الصنف (لكل 100g)</label>
+            <select id="foodChoice" onchange="updateFoodCalc()"></select>
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">الكمية (جرام)</label>
+            <div style="display:flex; gap:6px;">
+              <input type="number" id="foodGrams" value="150" min="1" oninput="updateFoodCalc()" />
+              <button class="btn btn-emerald" onclick="addFoodFromLib()">+ إضافة</button>
+            </div>
+          </div>
+        </div>
+        <div id="foodCalcLine" style="font-size:12px; color:var(--gold); font-weight:700; margin-bottom:10px;"></div>
+
+        <details style="background:var(--bg-surface-2); border:1px solid var(--border); border-radius:11px; padding:9px; margin-bottom:10px;">
+          <summary style="cursor:pointer; font-size:12px; font-weight:800; color:var(--sky);">+ وجبة مخصصة يدوية</summary>
+          <div class="grid-2" style="margin-top:8px;">
+            <input type="text" id="custMealName" placeholder="اسم الوجبة" />
+            <input type="number" id="custMealCal" placeholder="السعرات" />
+            <input type="number" id="custMealPro" placeholder="بروتين (g)" />
+            <input type="number" id="custMealCarb" placeholder="كارب (g)" />
+          </div>
+          <button class="btn btn-sky btn-sm" style="margin-top:8px; width:100%;" onclick="addCustomFood()">حفظ الوجبة</button>
+        </details>
+
+        <div class="stack" id="mealFeed"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">💧 المياه</div>
+            <span class="badge b-sky"><span id="waterVal">0.0</span> / 3.5 L</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sky btn-sm" style="flex:1;" onclick="changeWater(0.25)">+250ml</button>
+            <button class="btn btn-sky btn-sm" style="flex:1;" onclick="changeWater(0.5)">+500ml</button>
+            <button class="btn btn-ghost btn-sm" onclick="changeWater(-0.25)">-</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">⏳ صيام متقطع (16:8)</div>
+            <span class="badge b-gold" id="fastBadge">نشط</span>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="font-size:19px; font-weight:900;" id="fastClock">16:00:00</div>
+            <button class="btn btn-gold btn-sm" onclick="resetFast()">بدء 16س</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: WOLF ACADEMY ==================== -->
+    <section class="page" id="page-wolf">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🐺 أكاديمية الذئب — التمرين والسبارينج</div>
+          <span class="badge b-emerald">الحضور: <span id="attVal">0</span></span>
+        </div>
+        <div class="grid-2">
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">نوع الحصة</label>
+            <select id="sessType">
+              <option value="كيك بوكسينج (تكنيك ولياقة)">🥊 كيك بوكسينج (تكنيك ولياقة)</option>
+              <option value="سبارينج ومنازلات">🔥 سبارينج ومنازلات</option>
+              <option value="جيم وحديد (مقاومة)">🏋️ جيم وحديد (مقاومة)</option>
+              <option value="كارديو وحبل وتكييف">⚡ كارديو وحبل وتكييف</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">السعرات المحروقة</label>
+            <div style="display:flex; gap:6px;">
+              <input type="number" id="sessBurn" value="500" />
+              <button class="btn btn-gold" onclick="recordSession()">+ تسجيل</button>
+            </div>
+          </div>
+        </div>
+        <input type="text" id="sessNote" placeholder="ملاحظة الحصة (مثال: لو كيك، هوك، حركة قدمين...)" style="margin-top:8px;" />
+        <div class="stack" id="sessionFeed" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><div class="card-title">🏆 لوحة المتصدرين</div></div>
+          <div class="stack" id="leaderFeed"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🎁 متجر المكافآت</div>
+            <span class="badge b-gold" id="rewardXpText">0 XP</span>
+          </div>
+          <div class="stack" id="rewardFeed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: BODY & SUPPLEMENTS ==================== -->
+    <section class="page" id="page-body">
+      <div class="card">
+        <div class="card-head"><div class="card-title">📊 قياسات الجسم والـ InBody</div></div>
+        <div class="grid-3">
+          <div class="fg"><label>الوزن (كجم)</label><input type="number" step="0.1" id="ibW" placeholder="113.0" /></div>
+          <div class="fg"><label>العضلات SMM (كجم)</label><input type="number" step="0.1" id="ibM" placeholder="43.0" /></div>
+          <div class="fg"><label>الدهون (%)</label><input type="number" step="0.1" id="ibF" placeholder="28.0" /></div>
+        </div>
+        <button class="btn btn-emerald" style="width:100%;" onclick="addInbodyRecord()">حفظ القياس (+30 XP)</button>
+        <div class="stack" id="inbodyFeed" style="margin-top:12px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">💊 المكملات اليومية</div>
+          <span class="badge b-sky" id="suppCountBadge">0/0</span>
+        </div>
+        <div class="stack" id="suppFeed"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4: HABITS, POMODORO & ALARMS ==================== -->
+    <section class="page" id="page-habits">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🎯 العادات (المدة الكاملة أساس — قاعدة الدقيقتين استثناء)</div>
+          <span class="badge b-gold">استثناء يوم مضغوط متاح</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <input type="text" id="newHabitTitle" placeholder="اسم العادة (مثال: تمرين Excel عملي)" />
+          <input type="number" id="newHabitMins" value="45" min="5" placeholder="المدة الطبيعية (دقيقة)" />
+          <button class="btn btn-gold" onclick="addHabitItem()">+ إضافة عادة</button>
+        </div>
+        <div class="stack" id="habitsFeed"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">🍅 مؤقت التركيز / بومودورو</div>
+            <span class="badge b-emerald">تركيز</span>
+          </div>
+          <div class="arena-box" style="padding:12px;">
+            <div class="arena-clock" style="font-size:38px;" id="pomoClock">25:00</div>
+            <div style="display:flex; gap:6px; justify-content:center; margin-top:8px;">
+              <button class="btn btn-emerald btn-sm" onclick="startPomo()">▶️ تشغيل</button>
+              <button class="btn btn-gold btn-sm" onclick="pausePomo()">⏸️ إيقاف</button>
+              <button class="btn btn-ghost btn-sm" onclick="resetPomo()">🔄 إعادة</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">⏰ منبهات المهام والعادات</div>
+            <button class="btn btn-ghost btn-sm" onclick="playBellSound(true)">🔔 اختبار صوت</button>
+          </div>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="time" id="alarmTimeInput" value="07:00" />
+            <input type="text" id="alarmLabelInput" placeholder="عنوان المنبه..." />
+            <button class="btn btn-sky btn-sm" onclick="addAlarmItem()">+</button>
+          </div>
+          <div class="stack" id="alarmsFeed"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5: UNIVERSITY & EXAMS ==================== -->
+    <section class="page" id="page-study">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🎓 مواد كلية تكنولوجيا العلوم الصحية التطبيقية والامتحانات</div>
+          <span class="badge b-sky">8 مقررات</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:10px;">
+          <select id="examCourseSelect">
+            <option>Anatomy (التشريح)</option>
+            <option>Biophysics (الفيزياء الحيوية)</option>
+            <option>Medical Terminology (المصطلحات الطبية)</option>
+            <option>Critical Thinking (التفكير النقدي)</option>
+            <option>English (اللغة الإنجليزية)</option>
+            <option>Ethics (الأخلاقيات)</option>
+            <option>Social Issues (القضايا المجتمعية)</option>
+            <option>IT (تكنولوجيا المعلومات)</option>
+          </select>
+          <div style="display:flex; gap:6px;">
+            <input type="number" id="examQuestionsInput" value="30" min="1" placeholder="عدد الأسئلة المنجزة" />
+            <button class="btn btn-emerald" onclick="logStudyProgress()">+ تسجيل إنجاز</button>
+          </div>
+        </div>
+        <div class="stack" id="studyFeed"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6: PRIVATE JOURNAL ==================== -->
+    <section class="page" id="page-journal">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🔒 اليوميات الخاصة (مخصصة لك فقط)</div>
+          <span class="badge b-violet">PRIVATE</span>
+        </div>
+        <textarea rows="3" id="journalInput" placeholder="اكتب أفكارك، تقييم يومك، أو أهدافك الشخصية هنا..."></textarea>
+        <button class="btn btn-violet btn-sm" style="margin-top:8px;" onclick="saveJournalEntry()">حفظ في اليوميات الخاصة</button>
+        <div class="stack" id="journalFeed" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6.5: AI INTEGRATED HUB ==================== -->
+    <section class="page" id="page-aihub">
+      <div class="card" style="border-color:var(--sky);">
+        <div class="card-head">
+          <div class="card-title">🤖 المساعد الذكي المربوط ببياناتك (التغذية، التمرين، الاشتراكات، والمذاكرة)</div>
+          <span class="badge b-sky" id="aiModeBadge">وضع ذكي محلي + API</span>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:10px;">
+          <button class="btn btn-emerald btn-sm" onclick="presetAiPrompt('حلل التزامي الغذائي اليوم ونسبة البروتين والكارب والسعرات المتبقية واقترح تعديل عملي.')">🥗 تحليل التغذية اليوم</button>
+          <button class="btn btn-gold btn-sm" onclick="presetAiPrompt('بناءً على حصصي ونقاط XP الحالية، ضع خطة سريعة لرفع جاهزيتي في الكيك بوكسينج واللياقة.')">🥊 خطة الكيك بوكسينج</button>
+          <button class="btn btn-sky btn-sm" onclick="presetAiPrompt('لخص حالة اشتراكات المتدربين والأكواد النشطة أو القريبة من الانتهاء مع خطوات متابعة.')">💳 ملخص الاشتراكات</button>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <input type="text" id="hubAiPromptInp" placeholder="اكتب سؤالك أو اطلب خطة/تحليل مرتبط ببيانات التطبيق..." style="flex:1; min-width:220px;" onkeydown="if(event.key==='Enter') runAiAssistant('hub')" />
+          <button class="btn btn-gold" onclick="runAiAssistant('hub')">🚀 تحليل وتنفيذ</button>
+        </div>
+
+        <div id="hubAiReplyBox" style="background:var(--bg-input); border:1px solid var(--border); border-radius:14px; padding:12px; font-size:13px; line-height:1.75; white-space:pre-line; color:var(--text-primary);">
+          اختر أحد الأزرار السريعة أو اكتب أي طلب وسأقرأ بياناتك الحالية من التغذية، التمرين، العادات، أو الاشتراكات لأعطيك إجابة مباشرة مبنية عليها.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🔑 إعدادات ربط Gemini API (اختياري للمحرك السحابي المباشر)</div>
+          <span class="badge b-gold">محفوظ محلياً</span>
+        </div>
+        <div class="grid-2">
+          <div class="fg">
+            <label>مفتاح Gemini API Key (يُحفظ في جهازك فقط)</label>
+            <input type="password" id="geminiApiKeyInp" placeholder="AIza..." />
+          </div>
+          <div class="fg">
+            <label>النموذج (Model)</label>
+            <select id="geminiModelSel">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (سريع ومناسب)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (تحليل أعمق)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-emerald btn-sm" onclick="saveAiSettings()">💾 حفظ إعدادات الذكاء الاصطناعي</button>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 7: COACH / OWNER LIVE COMMAND ==================== -->
+    <section class="page" id="page-coach">
+      <!-- CODE GENERATOR CARD -->
+      <div class="card" style="border-color:var(--emerald);">
+        <div class="card-head">
+          <div class="card-title">🔑 مولّد أكواد الدخول للمتدربين (التطبيق لا يفتح إلا بها)</div>
+          <span class="badge b-emerald">تحكم الكابتن</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <input type="text" id="genTraineeNameInp" placeholder="اسم المتدرب الجديد..." />
+          <select id="genPlanTypeSel">
+            <option value="شهري كيك بوكسينج (12 حصة)">شهري كيك بوكسينج (12 حصة)</option>
+            <option value="شهري مفتوح (كيك بوكسينج + جيم)">شهري مفتوح (كيك بوكسينج + جيم)</option>
+            <option value="باقة 3 شهور">باقة 3 شهور</option>
+            <option value="تدريب خاص (برايفت)">تدريب خاص (برايفت)</option>
+          </select>
+          <div style="display:flex; gap:6px;">
+            <input type="number" id="genDaysInp" value="30" min="1" placeholder="المدة (أيام)" title="مدة الاشتراك بالأيام" />
+            <input type="number" id="genPaidInp" value="600" min="0" placeholder="المدفوع (ج)" title="المبلغ المدفوع" />
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="genCustomCodeInp" placeholder="كود مخصص (اتركه فارغاً للتوليد التلقائي مثل WOLF-4920)" style="flex:1; min-width:220px; text-transform:uppercase;" />
+          <button class="btn btn-emerald" onclick="generateTraineeWithCode()">⚡ إنشاء المتدرب + توليد كود الدخول</button>
+        </div>
+        <div id="latestGeneratedCodeBanner" style="display:none; margin-top:10px; background:var(--emerald-soft); border:1px solid var(--emerald); border-radius:12px; padding:10px; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span style="font-size:12px; color:var(--text-primary); font-weight:800;">تم إنشاء الكود بنجاح للمتدرب <strong id="genOutName"></strong>:</span>
+            <div class="code-chip" id="genOutCode" style="margin-right:8px;">WOLF-0000</div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="copyText(document.getElementById('genOutCode').textContent)">📋 نسخ الكود</button>
+        </div>
+      </div>
+
+      <!-- LIVE FLOOR ROUND TIMER -->
+      <div class="card" style="border-color:var(--gold);">
+        <div class="card-head">
+          <div class="card-title">⏱️ تايمر الصالة المباشر (جولات الكيك بوكسينج والسبارينج)</div>
+          <span class="badge b-crimson">LIVE FLOOR</span>
+        </div>
+
+        <div class="arena-box" id="roundArenaBox">
+          <div id="roundPhaseText" style="font-size:13px; font-weight:900; color:var(--emerald);">جاهز لبدء الجولة</div>
+          <div class="arena-clock" id="roundClockText">03:00</div>
+          <div style="font-size:12.5px; color:var(--gold); font-weight:800;">
+            الجولة <span id="roundNowNum">1</span> / <span id="roundMaxNum">5</span>
+          </div>
+          <div style="display:flex; gap:7px; justify-content:center; flex-wrap:wrap; margin-top:12px;">
+            <button class="btn btn-emerald" onclick="startRoundTimer()">▶️ ابدأ</button>
+            <button class="btn btn-gold" onclick="pauseRoundTimer()">⏸️ إيقاف</button>
+            <button class="btn btn-crimson" onclick="resetRoundTimer()">🔄 تصفير</button>
+            <button class="btn btn-ghost" onclick="playBellSound(true)">🔔 جرس</button>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">مدة الجولة</label>
+            <select id="roundSecSel" onchange="applyRoundSettings()">
+              <option value="180" selected>3 دقائق (180s)</option>
+              <option value="120">دقيقتان (120s)</option>
+              <option value="90">90 ثانية</option>
+              <option value="60">60 ثانية</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">مدة الراحة</label>
+            <select id="restSecSel" onchange="applyRoundSettings()">
+              <option value="60" selected>60 ثانية</option>
+              <option value="45">45 ثانية</option>
+              <option value="30">30 ثانية</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:11px; color:var(--text-muted);">عدد الجولات</label>
+            <input type="number" id="roundCountInp" value="5" min="1" max="25" onchange="applyRoundSettings()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">📢 بث توجيه عام لكل المتدربين</div></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="broadcastInput" placeholder="اكتب توجيه يظهر فوراً لجميع المتدربين..." style="flex:1; min-width:220px;" />
+          <button class="btn btn-gold" onclick="sendBroadcast()">نشر للجميع</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">📡 رادار المتدربين المباشر + أكوادهم</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sky btn-sm" onclick="goNav('subscriptions')">💳 سجل الاشتراكات</button>
+            <button class="btn btn-gold btn-sm" onclick="openModal('newTraineeModal')">+ متدرب مفصل</button>
+          </div>
+        </div>
+        <div class="grid-2" id="coachRadarFeed"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><div class="card-title">🔐 تغيير كود الكابتن وإضافة مكافآت</div></div>
+        <div class="grid-2">
+          <div style="display:flex; gap:6px;">
+            <input type="password" id="newPassInp" placeholder="كود جديد للكابتن..." />
+            <button class="btn btn-crimson btn-sm" onclick="updateCoachPass()">تحديث</button>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <input type="text" id="newRewName" placeholder="مكافأة جديدة..." />
+            <input type="number" id="newRewXp" placeholder="XP" style="width:78px;" />
+            <button class="btn btn-emerald btn-sm" onclick="createRewardItem()">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 8: COACH SUBSCRIPTIONS & ACCESS CODES ==================== -->
+    <section class="page" id="page-subscriptions">
+      <div class="card" style="border-color:var(--gold);">
+        <div class="card-head">
+          <div class="card-title">💳 تتبع الاشتراكات والأكواد (من اشترك ومتى)</div>
+          <button class="btn btn-emerald btn-sm" onclick="openNewSubModal()">+ تسجيل / تجديد اشتراك</button>
+        </div>
+
+        <div class="grid-4" style="margin-bottom:12px;">
+          <div class="stat-tile">
+            <div class="lbl">اشتراكات سارية</div>
+            <div class="num" style="color:var(--emerald);" id="subActiveCount">0</div>
+            <div class="hint">كود مفعّل</div>
+          </div>
+          <div class="stat-tile">
+            <div class="lbl">تنتهي قريباً (≤5 أيام)</div>
+            <div class="num" style="color:var(--gold);" id="subExpiringCount">0</div>
+            <div class="hint">تحتاج تجديد</div>
+          </div>
+          <div class="stat-tile">
+            <div class="lbl">منتهية / موقوفة</div>
+            <div class="num" style="color:var(--crimson);" id="subExpiredCount">0</div>
+            <div class="hint">مقفول تلقائياً</div>
+          </div>
+          <div class="stat-tile">
+            <div class="lbl">إجمالي المحصّل</div>
+            <div class="num" style="color:var(--sky);"><span id="subRevenueTotal">0</span> ج</div>
+            <div class="hint">إيراد الاشتراكات</div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+          <input type="text" id="subSearchInp" placeholder="بحث باسم المتدرب، الكود، أو الباقة..." oninput="renderSubscriptionsPage()" style="flex:1; min-width:200px;" />
+          <select id="subStatusFilter" onchange="renderSubscriptionsPage()" style="width:170px;">
+            <option value="all">كل الحالات</option>
+            <option value="active">ساري فقط</option>
+            <option value="expiring">قارب على الانتهاء</option>
+            <option value="expired">منتهي / موقوف</option>
+          </select>
+        </div>
+
+        <div class="grid-2" id="subCardsFeed"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">📜 السجل الزمني الكامل للاشتراكات (من اشترك ومتى)</div>
+          <span class="badge b-sky" id="subHistoryCount">0 عملية</span>
+        </div>
+        <div class="stack" id="subHistoryFeed"></div>
+      </div>
+    </section>
+
+    <div class="credit-line">
+      تصميم وتطوير: <strong>علي هاني العجيري</strong> • مُحكَم v21 (أكاديمية الذئب • نظام الأكواد والاشتراكات) • Firebase Realtime Database
+    </div>
+  </main>
+
+  <!-- BOTTOM BAR -->
+  <nav class="bottom-bar">
+    <button class="bb-btn active" id="bb-nutrition" onclick="goNav('nutrition')"><span class="ico">🥗</span><span>التغذية</span></button>
+    <button class="bb-btn" id="bb-wolf" onclick="goNav('wolf')"><span class="ico">🥊</span><span>الذئب</span></button>
+    <button class="bb-btn" id="bb-subscriptions" onclick="goNav('subscriptions')"><span class="ico">💳</span><span>الاشتراكات</span></button>
+    <button class="bb-btn" id="bb-coach" onclick="handleCoachAccess()"><span class="ico">🛡️</span><span>الكابتن</span></button>
+  </nav>
+
+  <!-- MODALS -->
+  <div class="modal-bg" id="coachAuthModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3>🛡️ دخول وضع المالك / الكابتن</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('coachAuthModal')">✕</button>
+      </div>
+      <div class="fg">
+        <label>كود الكابتن (الافتراضي: wolf2026)</label>
+        <input type="password" id="coachPassInput" placeholder="••••••••" onkeydown="if(event.key==='Enter') submitCoachAuth()" />
+      </div>
+      <button class="btn btn-gold" style="width:100%;" onclick="submitCoachAuth()">دخول</button>
+    </div>
+  </div>
+
+  <!-- NEW TRAINEE MODAL -->
+  <div class="modal-bg" id="newTraineeModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3>🥊 إضافة متدرب + كود دخول + اشتراك</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('newTraineeModal')">✕</button>
+      </div>
+      <div class="grid-2">
+        <div class="fg"><label>اسم المتدرب</label><input type="text" id="trName" placeholder="الاسم بالكامل" /></div>
+        <div class="fg"><label>كود الدخول (تلقائي أو مخصص)</label><input type="text" id="trCustomCode" placeholder="WOLF-XXXX" style="text-transform:uppercase;" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="fg"><label>الوزن الحالي (كجم)</label><input type="number" step="0.1" id="trW" value="85" /></div>
+        <div class="fg"><label>الوزن المستهدف (كجم)</label><input type="number" step="0.1" id="trTargetW" value="75" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="fg"><label>السعرات الأساسية (kcal)</label><input type="number" id="trCal" value="2100" /></div>
+        <div class="fg">
+          <label>نوع باقة الاشتراك</label>
+          <select id="trPlanType">
+            <option value="شهري كيك بوكسينج (12 حصة)">شهري كيك بوكسينج (12 حصة)</option>
+            <option value="شهري مفتوح (كيك بوكسينج + جيم)">شهري مفتوح (كيك بوكسينج + جيم)</option>
+            <option value="باقة 3 شهور">باقة 3 شهور</option>
+            <option value="تدريب خاص (برايفت)">تدريب خاص (برايفت)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="fg"><label>تاريخ الاشتراك</label><input type="date" id="trSubStart" /></div>
+        <div class="fg"><label>المدة (أيام)</label><input type="number" id="trSubDays" value="30" /></div>
+        <div class="fg"><label>المبلغ المدفوع (ج)</label><input type="number" id="trSubPaid" value="600" /></div>
+      </div>
+      <button class="btn btn-emerald" style="width:100%;" onclick="addTraineeAccount()">إنشاء الحساب والكود والاشتراك</button>
+    </div>
+  </div>
+
+  <!-- RENEW / NEW SUBSCRIPTION MODAL -->
+  <div class="modal-bg" id="subModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3>💳 تسجيل / تجديد اشتراك متدرب</h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('subModal')">✕</button>
+      </div>
+      <div class="fg">
+        <label>اختر المتدرب</label>
+        <select id="subTraineeSel"></select>
+      </div>
+      <div class="fg">
+        <label>الباقة</label>
+        <select id="subPlanSel">
+          <option value="شهري كيك بوكسينج (12 حصة)">شهري كيك بوكسينج (12 حصة)</option>
+          <option value="شهري مفتوح (كيك بوكسينج + جيم)">شهري مفتوح (كيك بوكسينج + جيم)</option>
+          <option value="باقة 3 شهور">باقة 3 شهور</option>
+          <option value="تدريب خاص (برايفت)">تدريب خاص (برايفت)</option>
+          <option value="حصة منفردة (Drop-in)">حصة منفردة (Drop-in)</option>
+        </select>
+      </div>
+      <div class="grid-2">
+        <div class="fg"><label>تاريخ الاشتراك / البداية</label><input type="date" id="subStartDateInp" /></div>
+        <div class="fg"><label>مدة الاشتراك (بالأيام)</label><input type="number" id="subDurationInp" value="30" min="1" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="fg"><label>المبلغ المدفوع (جنيه)</label><input type="number" id="subAmountInp" value="600" min="0" /></div>
+        <div class="fg"><label>المتبقي عليه (إن وجد)</label><input type="number" id="subDueInp" value="0" min="0" /></div>
+      </div>
+      <div class="fg"><label>ملاحظة الدفع</label><input type="text" id="subNoteInp" placeholder="مثال: تم التجديد كاش" /></div>
+      <button class="btn btn-emerald" style="width:100%;" onclick="saveSubscriptionRecord()">حفظ الاشتراك وتفعيل الكود</button>
+    </div>
+  </div>
+
+  <!-- EDIT TRAINEE MODAL -->
+  <div class="modal-bg" id="editTraineeModal">
+    <div class="modal-box">
+      <div class="card-head">
+        <h3>⚙️ تعديل خطة: <span id="edTitleName"></span></h3>
+        <button class="btn btn-ghost btn-sm" onclick="closeModal('editTraineeModal')">✕</button>
+      </div>
+      <input type="hidden" id="edUserId" />
+      <div class="grid-2">
+        <div class="fg"><label>السعرات الأساسية</label><input type="number" id="edCal" /></div>
+        <div class="fg"><label>البروتين (g)</label><input type="number" id="edPro" /></div>
+        <div class="fg"><label>الكارب (g)</label><input type="number" id="edCarb" /></div>
+        <div class="fg"><label>الوزن الحالي (كجم)</label><input type="number" step="0.1" id="edW" /></div>
+      </div>
+      <div class="fg"><label>رسالة / تعليمات خاصة للمتدرب</label><textarea rows="3" id="edNote"></textarea></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-gold" style="flex:1;" onclick="saveTraineePlan()">حفظ التعديلات</button>
+        <button class="btn btn-crimson" onclick="resetTraineeToday()">تصفير يومه</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_URL = "https://diet-86332-default-rtdb.europe-west1.firebasedatabase.app";
+    const CACHE_KEY = "muhkam_v21_cache";
+    const SESSION_KEY = "muhkam_v21_session";
+    const todayISO = () => new Date().toISOString().split("T")[0];
+
+    function addDaysISO(startStr, days) {
+      const d = new Date(startStr + "T00:00:00");
+      d.setDate(d.getDate() + (parseInt(days) || 30));
+      return d.toISOString().split("T")[0];
+    }
+
+    function diffDaysFromToday(endStr) {
+      const today = new Date(todayISO() + "T00:00:00");
+      const end = new Date(endStr + "T00:00:00");
+      return Math.ceil((end - today) / 86400000);
+    }
+
+    function makeRandomAccessCode() {
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return `WOLF-${num}`;
+    }
+
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt);
+      notify(`📋 تم نسخ الكود: ${txt}`);
+    }
+
+    const FOODS = [
+      { name: "صدور دجاج مشوية / إير فراير", cal: 165, pro: 31, carb: 0, fat: 3.6 },
+      { name: "بيض كامل (100g ≈ بيضتان)", cal: 155, pro: 13, carb: 1.1, fat: 11 },
+      { name: "جبنة قريش", cal: 98, pro: 11, carb: 3.4, fat: 4.3 },
+      { name: "شوفان كامل", cal: 389, pro: 16.9, carb: 66, fat: 6.9 },
+      { name: "خبز تورتيلا", cal: 290, pro: 8, carb: 49, fat: 7 },
+      { name: "بطاطس مسلوقة / إير فراير", cal: 87, pro: 1.9, carb: 20, fat: 0.1 },
+      { name: "أرز مطبوخ", cal: 130, pro: 2.7, carb: 28, fat: 0.3 },
+      { name: "تونة مصفاة", cal: 116, pro: 26, carb: 0, fat: 1 },
+      { name: "كاكا", cal: 70, pro: 0.6, carb: 18.6, fat: 0.2 },
+      { name: "رمان", cal: 83, pro: 1.7, carb: 18.7, fat: 1.2 },
+      { name: "جوافة", cal: 68, pro: 2.6, carb: 14.3, fat: 1 },
+      { name: "تمر", cal: 282, pro: 2.5, carb: 75, fat: 0.4 },
+      { name: "زبادو / زبادي يوناني", cal: 75, pro: 6, carb: 8, fat: 2 },
+      { name: "قهوة + كاكاو خام", cal: 25, pro: 1.5, carb: 3, fat: 1 }
+    ];
+
+    const WISDOMS = [
+      { t: "آية وانضباط", b: "«إِنَّ اللَّهَ لَا يُغَيِّرُ مَا بِقَوْمٍ حَتَّىٰ يُغَيِّرُوا مَا بِأَنفُسِهِمْ» — الانضباط اليومي يبني النسخة الأقوى منك." },
+      { t: "حكمة المقاتل", b: "في الحلبة وفي الحياة: الثبات على الأساسيات وقت التعب هو ما يصنع الفارق الحقيقي." },
+      { t: "حديث وقيمة", b: "«أحب الأعمال إلى الله أدومها وإن قل» — العادة المستمرة بالمدة الكاملة تهزم الحماس المؤقت." },
+      { t: "بصيرة وعمل", b: "لا تقِس يومك بمزاجك؛ قِسه بتنفيذ ما التزمت به حتى لو كان ثقيلاً." }
+    ];
+
+    const DEFAULT_SUPPS = [
+      { id: "s1", name: "كرياتين مونوهيدرات (5g)", done: false },
+      { id: "s2", name: "أوميجا 3 (Omega-3)", done: false },
+      { id: "s3", name: "فيتامين D3 + زنك", done: false },
+      { id: "s4", name: "ماغنيسيوم قبل النوم", done: false },
+      { id: "s5", name: "كو إنزيم Q10 + بوتاسيوم", done: false }
+    ];
+
+    let state = {
+      broadcast: "التزام كامل بالسعرات وحضور 4 حصص كيك بوكسينج هذا الأسبوع = +250 XP.",
+      coachHash: "",
+      activeId: "ali_elegairy",
+      rewards: [
+        { id: "rw1", title: "وجبة مفتوحة محسوبة", cost: 300 },
+        { id: "rw2", title: "زبادو / سناك بعد الحصة", cost: 120 },
+        { id: "rw3", title: "جولات سبارينج خاصة مع الكابتن", cost: 500 }
+      ],
+      aiConfig: {
+        provider: "gemini",
+        apiKey: "",
+        model: "gemini-2.5-flash"
+      },
+      subscriptionLogs: [
+        {
+          id: "sub_init_1",
+          userId: "ali_elegairy",
+          userName: "علي هاني العجيري",
+          accessCode: "WOLF-2026",
+          plan: "شهري مفتوح (كيك بوكسينج + جيم)",
+          startDate: "2026-12-01",
+          endDate: "2026-12-31",
+          days: 30,
+          paid: 750,
+          due: 0,
+          note: "اشتراك مؤسس الأكاديمية"
+        }
+      ],
+      users: {
+        ali_elegairy: {
+          id: "ali_elegairy",
+          name: "علي هاني العجيري",
+          accessCode: "WOLF-2026",
+          codeEnabled: true,
+          weight: 113.0,
+          targetWeight: 92.0,
+          baseCal: 2200,
+          proGoal: 175,
+          carbGoal: 200,
+          fatGoal: 65,
+          dayMode: "kick",
+          xp: 450,
+          attendance: 12,
+          lastActive: todayISO(),
+          coachNote: "أداء قوي في الكيك بوكسينج والالتزام الغذائي — واصل بنفس النسق.",
+          subscription: {
+            plan: "شهري مفتوح (كيك بوكسينج + جيم)",
+            startDate: "2026-12-01",
+            endDate: "2026-12-31",
+            paid: 750,
+            due: 0
+          },
+          meals: [],
+          water: 1.5,
+          sessions: [{ title: "كيك بوكسينج (تكنيك ولياقة)", burn: 520, note: "لو كيك وهوك يسار", date: todayISO() }],
+          inbody: [{ date: "2026-10-15", w: 113.0, m: 43.0, f: 29.5 }],
+          supps: JSON.parse(JSON.stringify(DEFAULT_SUPPS)),
+          habits: [
+            { id: "h1", title: "تدريب كيك بوكسينج / جيم", mins: 60, twoMinMode: false, done: false },
+            { id: "h2", title: "تطبيق Excel والبيانات", mins: 45, twoMinMode: false, done: false },
+            { id: "h3", title: "قراءة ومذاكرة مركزة", mins: 40, twoMinMode: false, done: false }
+          ],
+          studyLogs: [{ course: "Anatomy (التشريح)", questions: 25, date: todayISO() }],
+          journal: [{ id: "j1", text: "إطلاق نظام الأكواد والاشتراكات في مُحكَم v21.", date: todayISO() }],
+          alarms: [{ id: "al1", time: "07:00", label: "الاستيقاظ والبدء" }],
+          fastUntil: Date.now() + 14 * 3600 * 1000
+        }
+      }
+    };
+
+    let sessionAuth = { unlocked: false, role: null, userId: null };
+    let activePage = "nutrition";
+
+    async function hashText(txt) {
+      const data = new TextEncoder().encode(txt);
+      const buf = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function boot() {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached) {
+        try { state = { ...state, ...JSON.parse(cached) }; } catch (e) {}
+      }
+      if (!state.coachHash) state.coachHash = await hashText("wolf2026");
+
+      document.getElementById("trSubStart").value = todayISO();
+      document.getElementById("subStartDateInp").value = todayISO();
+
+      const dayIndex = Math.floor(Date.now() / 86400000) % WISDOMS.length;
+      document.getElementById("dailyWisdomTitle").textContent = `${WISDOMS[dayIndex].t} • مُحكَم`;
+      document.getElementById("dailyWisdomBody").textContent = WISDOMS[dayIndex].b;
+
+      buildFoodSelect();
+      await pullCloudState(false);
+
+      // Restore previous session if still valid
+      const savedSess = localStorage.getItem(SESSION_KEY);
+      if (savedSess) {
+        try {
+          const parsed = JSON.parse(savedSess);
+          if (parsed.role === "coach" && parsed.unlocked) {
+            unlockAppAsCoach(false);
+          } else if (parsed.role === "trainee" && parsed.userId && state.users[parsed.userId]) {
+            const u = state.users[parsed.userId];
+            const subSt = getSubStatusInfo(u);
+            if (u.codeEnabled !== false && subSt.code !== "expired") {
+              unlockAppAsTrainee(u.id, false);
+            } else {
+              localStorage.removeItem(SESSION_KEY);
+            }
+          }
+        } catch (e) {}
+      }
+
+      setInterval(tickFast, 1000);
+      setInterval(() => pullCloudState(false), 15000);
+    }
+
+    // ==================== LOCK GATE LOGIC ====================
+    function switchGateTab(mode) {
+      document.getElementById("tabTraineeGate").classList.toggle("active", mode === "trainee");
+      document.getElementById("tabCoachGate").classList.toggle("active", mode === "coach");
+      document.getElementById("gateTraineePanel").style.display = mode === "trainee" ? "block" : "none";
+      document.getElementById("gateCoachPanel").style.display = mode === "coach" ? "block" : "none";
+    }
+
+    async function loginWithTraineeCode() {
+      const code = document.getElementById("traineeAccessCodeInp").value.trim().toUpperCase();
+      if (!code) return notify("⚠️ أدخل كود الدخول أولاً");
+
+      await pullCloudState(false);
+
+      const matched = Object.values(state.users).find(u => (u.accessCode || "").toUpperCase() === code);
+      if (!matched) {
+        return notify("❌ الكود غير صحيح — راجع الكابتن");
+      }
+      if (matched.codeEnabled === false) {
+        return notify("⛔ تم إيقاف هذا الكود من قِبل الكابتن");
+      }
+      const subSt = getSubStatusInfo(matched);
+      if (subSt.code === "expired") {
+        return notify(`⛔ اشتراكك منتهي (${matched.subscription?.endDate || ""}) — جدد لدى الكابتن لفتح الكود`);
+      }
+
+      unlockAppAsTrainee(matched.id, true);
+    }
+
+    async function loginWithCoachGate() {
+      const raw = document.getElementById("gateCoachPassInp").value.trim();
+      if (!raw) return notify("⚠️ أدخل كود الكابتن");
+      const h = await hashText(raw);
+      if (h === state.coachHash || raw === "wolf2026") {
+        document.getElementById("gateCoachPassInp").value = "";
+        unlockAppAsCoach(true);
+      } else {
+        notify("❌ كود الكابتن غير صحيح");
+      }
+    }
+
+    function unlockAppAsTrainee(userId, showToast) {
+      sessionAuth = { unlocked: true, role: "trainee", userId };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sessionAuth));
+      state.activeId = userId;
+      document.getElementById("lockGateOverlay").classList.add("hidden");
+      document.getElementById("topCoachBtn").classList.remove("unlocked");
+      document.getElementById("topCoachText").textContent = "الكابتن";
+      document.getElementById("traineeSwitcher").style.display = "none";
+      document.getElementById("traineeIdentityBox").style.display = "block";
+      if (showToast) notify(`🔓 أهلاً بك يا ${state.users[userId].name}`);
+      goNav("nutrition");
+    }
+
+    function unlockAppAsCoach(showToast) {
+      sessionAuth = { unlocked: true, role: "coach", userId: null };
+      localStorage.setItem(SESSION_KEY, JSON.stringify(sessionAuth));
+      document.getElementById("lockGateOverlay").classList.add("hidden");
+      document.getElementById("topCoachBtn").classList.add("unlocked");
+      document.getElementById("topCoachText").textContent = "الكابتن ✓";
+      document.getElementById("traineeSwitcher").style.display = "block";
+      document.getElementById("traineeIdentityBox").style.display = "none";
+      if (showToast) notify("🛡️ تم الدخول بوضع الكابتن / المالك");
+      goNav("coach");
+    }
+
+    function logoutApp() {
+      sessionAuth = { unlocked: false, role: null, userId: null };
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("traineeAccessCodeInp").value = "";
+      document.getElementById("gateCoachPassInp").value = "";
+      document.getElementById("lockGateOverlay").classList.remove("hidden");
+      notify("🔒 تم قفل التطبيق");
+    }
+
+    async function saveCloudState() {
+      localStorage.setItem(CACHE_KEY, JSON.stringify(state));
+      setCloudStatus("جاري المزامنة...", true);
+      try {
+        const r = await fetch(`${DB_URL}/muhkam_v21.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        setCloudStatus(r.ok ? "سحابة نشطة" : "محلي فقط", r.ok);
+      } catch (e) {
+        setCloudStatus("أوفلاين (محفوظ)", false);
+      }
+    }
+
+    async function pullCloudState(manualToast = false) {
+      try {
+        const r = await fetch(`${DB_URL}/muhkam_v21.json`);
+        if (!r.ok) return;
+        const remote = await r.json();
+        if (remote && remote.users) {
+          const keepId = sessionAuth.role === "trainee" ? sessionAuth.userId : state.activeId;
+          state = { ...state, ...remote };
+          if (state.users[keepId]) state.activeId = keepId;
+          localStorage.setItem(CACHE_KEY, JSON.stringify(state));
+
+          // Auto-lock trainee if coach revoked/expired their code remotely
+          if (sessionAuth.unlocked && sessionAuth.role === "trainee") {
+            const me = state.users[sessionAuth.userId];
+            if (!me || me.codeEnabled === false || getSubStatusInfo(me).code === "expired") {
+              logoutApp();
+              notify("⛔ انتهت صلاحية كود الدخول أو اشتراكك — تواصل مع الكابتن");
+              return;
+            }
+          }
+
+          renderUI();
+          setCloudStatus("سحابة نشطة", true);
+          document.getElementById("gateSyncStatus").textContent = "✅ السحابة متصلة وجاهزة للتحقق";
+          if (manualToast) notify("🔄 تم تحديث البيانات والأكواد");
+        } else {
+          await saveCloudState();
+          document.getElementById("gateSyncStatus").textContent = "✅ السحابة جاهزة";
+        }
+      } catch (e) {
+        setCloudStatus("أوفلاين (محفوظ)", false);
+        document.getElementById("gateSyncStatus").textContent = "⚠️ وضع أوفلاين (تعمل الأكواد المحفوظة)";
+      }
+    }
+
+    function setCloudStatus(txt, ok) {
+      document.getElementById("cloudText").textContent = txt;
+      const b = document.getElementById("cloudBadge");
+      b.style.color = ok ? "var(--emerald)" : "var(--gold)";
+      b.style.background = ok ? "var(--emerald-soft)" : "var(--gold-soft)";
+    }
+
+    function notify(msg) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window._tMsg);
+      window._tMsg = setTimeout(() => { el.style.display = "none"; }, 2800);
+    }
+
+    // Drawer & Navigation
+    function openDrawer() {
+      document.getElementById("sideDrawer").classList.add("open");
+      document.getElementById("drawerScrim").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("sideDrawer").classList.remove("open");
+      document.getElementById("drawerScrim").classList.remove("open");
+    }
+
+    function goNav(pageId) {
+      closeDrawer();
+      if ((pageId === "coach" || pageId === "subscriptions") && sessionAuth.role !== "coach") {
+        window._pendingCoachRoute = pageId;
+        openModal("coachAuthModal");
+        return;
+      }
+      activePage = pageId;
+      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+      document.getElementById(`page-${pageId}`).classList.add("active");
+
+      document.querySelectorAll(".drawer-link").forEach(dl => {
+        dl.classList.toggle("active", dl.dataset.nav === pageId);
+      });
+      document.querySelectorAll(".bb-btn").forEach(bb => bb.classList.remove("active"));
+      const bBtn = document.getElementById(`bb-${pageId}`);
+      if (bBtn) bBtn.classList.add("active");
+      renderUI();
+    }
+
+    function handleCoachAccess() {
+      if (sessionAuth.role !== "coach") {
+        window._pendingCoachRoute = "coach";
+        openModal("coachAuthModal");
+      } else {
+        goNav(activePage === "coach" ? "nutrition" : "coach");
+      }
+    }
+
+    async function submitCoachAuth() {
+      const raw = document.getElementById("coachPassInput").value.trim();
+      const h = await hashText(raw);
+      if (h === state.coachHash || raw === "wolf2026") {
+        document.getElementById("coachPassInput").value = "";
+        closeModal("coachAuthModal");
+        unlockAppAsCoach(true);
+        if (window._pendingCoachRoute) goNav(window._pendingCoachRoute);
+      } else {
+        notify("❌ كود الكابتن غير صحيح");
+      }
+    }
+
+    async function updateCoachPass() {
+      const p = document.getElementById("newPassInp").value.trim();
+      if (p.length < 4) return notify("أدخل 4 أحرف على الأقل");
+      state.coachHash = await hashText(p);
+      document.getElementById("newPassInp").value = "";
+      await saveCloudState();
+      notify("✅ تم تحديث كود الكابتن");
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    // Trainees, Access Codes & Subscriptions
+    function currentTrainee() {
+      if (sessionAuth.role === "trainee" && sessionAuth.userId && state.users[sessionAuth.userId]) {
+        return state.users[sessionAuth.userId];
+      }
+      return state.users[state.activeId] || Object.values(state.users)[0];
+    }
+
+    function selectTrainee(id) {
+      if (sessionAuth.role !== "coach") return;
+      state.activeId = id;
+      renderUI();
+    }
+
+    function getSubStatusInfo(u) {
+      if (u.codeEnabled === false) return { code: "expired", label: "الكود موقوف", badge: "b-crimson", daysLeft: -1 };
+      const sub = u.subscription;
+      if (!sub || !sub.endDate) return { code: "expired", label: "بدون اشتراك", badge: "b-crimson", daysLeft: -1 };
+      const left = diffDaysFromToday(sub.endDate);
+      if (left < 0) return { code: "expired", label: `منتهي منذ ${Math.abs(left)} يوم`, badge: "b-crimson", daysLeft: left };
+      if (left <= 5) return { code: "expiring", label: `باقي ${left} يوم`, badge: "b-gold", daysLeft: left };
+      return { code: "active", label: `ساري (${left} يوم)`, badge: "b-emerald", daysLeft: left };
+    }
+
+    function createUserObject({ name, customCode, weight, targetWeight, baseCal, plan, startDate, days, paid, due }) {
+      const id = "u_" + Date.now();
+      let accessCode = (customCode || "").trim().toUpperCase();
+      if (!accessCode) {
+        do { accessCode = makeRandomAccessCode(); }
+        while (Object.values(state.users).some(x => x.accessCode === accessCode));
+      }
+      const endDate = addDaysISO(startDate, days);
+
+      state.users[id] = {
+        id, name, accessCode, codeEnabled: true,
+        weight, targetWeight, baseCal,
+        proGoal: Math.round(weight * 1.8),
+        carbGoal: Math.round((baseCal * 0.4) / 4),
+        fatGoal: Math.round((baseCal * 0.25) / 9),
+        dayMode: "kick", xp: 50, attendance: 0, lastActive: todayISO(),
+        coachNote: "مرحباً بك في أكاديمية الذئب!",
+        subscription: { plan, startDate, endDate, paid, due: due || 0 },
+        meals: [], water: 0, sessions: [],
+        inbody: [{ date: todayISO(), w: weight, m: Math.round(weight * 0.42), f: 24 }],
+        supps: JSON.parse(JSON.stringify(DEFAULT_SUPPS)),
+        habits: [{ id: "h_" + Date.now(), title: "حصة الكيك بوكسينج", mins: 60, twoMinMode: false, done: false }],
+        studyLogs: [], journal: [], alarms: [],
+        fastUntil: Date.now() + 16 * 3600 * 1000
+      };
+
+      state.subscriptionLogs = state.subscriptionLogs || [];
+      state.subscriptionLogs.unshift({
+        id: "sub_" + Date.now(),
+        userId: id,
+        userName: name,
+        accessCode,
+        plan,
+        startDate,
+        endDate,
+        days,
+        paid,
+        due: due || 0,
+        note: "إنشاء كود دخول + اشتراك جديد"
+      });
+
+      state.activeId = id;
+      return state.users[id];
+    }
+
+    async function generateTraineeWithCode() {
+      const name = document.getElementById("genTraineeNameInp").value.trim();
+      if (!name) return notify("⚠️ اكتب اسم المتدرب");
+      const plan = document.getElementById("genPlanTypeSel").value;
+      const days = parseInt(document.getElementById("genDaysInp").value) || 30;
+      const paid = parseFloat(document.getElementById("genPaidInp").value) || 0;
+      const customCode = document.getElementById("genCustomCodeInp").value.trim().toUpperCase();
+
+      if (customCode && Object.values(state.users).some(x => x.accessCode === customCode)) {
+        return notify("⚠️ هذا الكود مستخدم لمتدرب آخر");
+      }
+
+      const created = createUserObject({
+        name, customCode, weight: 85, targetWeight: 75, baseCal: 2100,
+        plan, startDate: todayISO(), days, paid, due: 0
+      });
+
+      document.getElementById("genTraineeNameInp").value = "";
+      document.getElementById("genCustomCodeInp").value = "";
+      document.getElementById("genOutName").textContent = created.name;
+      document.getElementById("genOutCode").textContent = created.accessCode;
+      document.getElementById("latestGeneratedCodeBanner").style.display = "flex";
+
+      renderUI();
+      await saveCloudState();
+      notify(`🔑 تم إنشاء كود ${created.accessCode} للمتدرب ${created.name}`);
+    }
+
+    async function addTraineeAccount() {
+      const name = document.getElementById("trName").value.trim();
+      if (!name) return notify("اكتب اسم المتدرب");
+      const customCode = document.getElementById("trCustomCode").value.trim().toUpperCase();
+      if (customCode && Object.values(state.users).some(x => x.accessCode === customCode)) {
+        return notify("⚠️ هذا الكود مستخدم بالفعل");
+      }
+
+      const created = createUserObject({
+        name,
+        customCode,
+        weight: parseFloat(document.getElementById("trW").value) || 80,
+        targetWeight: parseFloat(document.getElementById("trTargetW").value) || 72,
+        baseCal: parseInt(document.getElementById("trCal").value) || 2000,
+        plan: document.getElementById("trPlanType").value,
+        startDate: document.getElementById("trSubStart").value || todayISO(),
+        days: parseInt(document.getElementById("trSubDays").value) || 30,
+        paid: parseFloat(document.getElementById("trSubPaid").value) || 0,
+        due: 0
+      });
+
+      document.getElementById("trName").value = "";
+      document.getElementById("trCustomCode").value = "";
+      closeModal("newTraineeModal");
+      renderUI();
+      await saveCloudState();
+      notify(`✅ تمت إضافة ${created.name} • كوده: ${created.accessCode}`);
+    }
+
+    async function toggleTraineeCodeLock(id) {
+      const u = state.users[id];
+      if (!u) return;
+      u.codeEnabled = u.codeEnabled === false ? true : false;
+      renderUI();
+      await saveCloudState();
+      notify(u.codeEnabled ? `🔓 تم تفعيل كود ${u.name}` : `⛔ تم إيقاف كود ${u.name}`);
+    }
+
+    async function regenerateTraineeCode(id) {
+      const u = state.users[id];
+      if (!u) return;
+      let nextCode;
+      do { nextCode = makeRandomAccessCode(); }
+      while (Object.values(state.users).some(x => x.accessCode === nextCode));
+      u.accessCode = nextCode;
+      u.codeEnabled = true;
+      renderUI();
+      await saveCloudState();
+      notify(`🔑 كود جديد لـ ${u.name}: ${nextCode}`);
+    }
+
+    function openNewSubModal(preselectUserId) {
+      const sel = document.getElementById("subTraineeSel");
+      sel.innerHTML = Object.values(state.users).map(u =>
+        `<option value="${u.id}" ${u.id === preselectUserId ? "selected" : ""}>${u.name} (${u.accessCode})</option>`
+      ).join("");
+      document.getElementById("subStartDateInp").value = todayISO();
+      document.getElementById("subDurationInp").value = 30;
+      document.getElementById("subAmountInp").value = 600;
+      document.getElementById("subDueInp").value = 0;
+      document.getElementById("subNoteInp").value = "";
+      openModal("subModal");
+    }
+
+    async function saveSubscriptionRecord() {
+      const uid = document.getElementById("subTraineeSel").value;
+      const u = state.users[uid];
+      if (!u) return;
+
+      const plan = document.getElementById("subPlanSel").value;
+      const startDate = document.getElementById("subStartDateInp").value || todayISO();
+      const days = parseInt(document.getElementById("subDurationInp").value) || 30;
+      const paid = parseFloat(document.getElementById("subAmountInp").value) || 0;
+      const due = parseFloat(document.getElementById("subDueInp").value) || 0;
+      const note = document.getElementById("subNoteInp").value.trim() || "تجديد اشتراك";
+      const endDate = addDaysISO(startDate, days);
+
+      u.subscription = { plan, startDate, endDate, paid, due };
+      u.codeEnabled = true;
+
+      state.subscriptionLogs = state.subscriptionLogs || [];
+      state.subscriptionLogs.unshift({
+        id: "sub_" + Date.now(),
+        userId: u.id,
+        userName: u.name,
+        accessCode: u.accessCode,
+        plan,
+        startDate,
+        endDate,
+        days,
+        paid,
+        due,
+        note
+      });
+
+      closeModal("subModal");
+      renderUI();
+      await saveCloudState();
+      notify(`💳 تم تجديد اشتراك ${u.name} وتفعيل كوده (${u.accessCode})`);
+    }
+
+    function openTraineeEditor(id) {
+      const u = state.users[id];
+      if (!u) return;
+      document.getElementById("edUserId").value = u.id;
+      document.getElementById("edTitleName").textContent = u.name;
+      document.getElementById("edCal").value = u.baseCal;
+      document.getElementById("edPro").value = u.proGoal;
+      document.getElementById("edCarb").value = u.carbGoal;
+      document.getElementById("edW").value = u.weight;
+      document.getElementById("edNote").value = u.coachNote || "";
+      openModal("editTraineeModal");
+    }
+
+    async function saveTraineePlan() {
+      const u = state.users[document.getElementById("edUserId").value];
+      if (!u) return;
+      u.baseCal = parseInt(document.getElementById("edCal").value) || u.baseCal;
+      u.proGoal = parseInt(document.getElementById("edPro").value) || u.proGoal;
+      u.carbGoal = parseInt(document.getElementById("edCarb").value) || u.carbGoal;
+      u.weight = parseFloat(document.getElementById("edW").value) || u.weight;
+      u.coachNote = document.getElementById("edNote").value.trim();
+      closeModal("editTraineeModal");
+      renderUI();
+      await saveCloudState();
+      notify("✅ تم حفظ الخطة");
+    }
+
+    async function resetTraineeToday() {
+      const u = state.users[document.getElementById("edUserId").value];
+      if (!u) return;
+      u.meals = [];
+      u.water = 0;
+      closeModal("editTraineeModal");
+      renderUI();
+      await saveCloudState();
+      notify("🔄 تم تصفير اليوم");
+    }
+
+    // Nutrition
+    function buildFoodSelect() {
+      document.getElementById("foodChoice").innerHTML = FOODS.map((f, i) =>
+        `<option value="${i}">${f.name} (${f.cal} kcal)</option>`
+      ).join("");
+      updateFoodCalc();
+    }
+
+    function updateFoodCalc() {
+      const f = FOODS[parseInt(document.getElementById("foodChoice").value) || 0];
+      const g = parseFloat(document.getElementById("foodGrams").value) || 0;
+      const k = g / 100;
+      document.getElementById("foodCalcLine").textContent =
+        `المحسوب: ${Math.round(f.cal * k)} kcal • بروتين ${(f.pro * k).toFixed(1)}g • كارب ${(f.carb * k).toFixed(1)}g`;
+    }
+
+    function goalsFor(u) {
+      let bCal = 0, bCarb = 0;
+      if (u.dayMode === "gym") { bCal = 250; bCarb = 35; }
+      if (u.dayMode === "kick") { bCal = 450; bCarb = 65; }
+      return { cal: (u.baseCal || 2000) + bCal, pro: u.proGoal || 160, carb: (u.carbGoal || 180) + bCarb, fat: u.fatGoal || 60 };
+    }
+
+    async function setActivityDay(m) {
+      currentTrainee().dayMode = m;
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function addFoodFromLib() {
+      const f = FOODS[parseInt(document.getElementById("foodChoice").value) || 0];
+      const g = parseFloat(document.getElementById("foodGrams").value) || 100;
+      const k = g / 100;
+      const u = currentTrainee();
+      u.meals = u.meals || [];
+      u.meals.unshift({
+        id: Date.now(), name: `${f.name} (${g}g)`,
+        cal: Math.round(f.cal * k), pro: +(f.pro * k).toFixed(1), carb: +(f.carb * k).toFixed(1), fat: +(f.fat * k).toFixed(1)
+      });
+      u.xp = (u.xp || 0) + 10;
+      u.lastActive = todayISO();
+      renderUI();
+      await saveCloudState();
+      notify("+10 XP • تم تسجيل الوجبة");
+    }
+
+    async function addCustomFood() {
+      const name = document.getElementById("custMealName").value.trim();
+      const cal = parseInt(document.getElementById("custMealCal").value) || 0;
+      const pro = parseFloat(document.getElementById("custMealPro").value) || 0;
+      const carb = parseFloat(document.getElementById("custMealCarb").value) || 0;
+      if (!name || !cal) return notify("أدخل اسم الوجبة والسعرات");
+      const u = currentTrainee();
+      u.meals = u.meals || [];
+      u.meals.unshift({ id: Date.now(), name, cal, pro, carb, fat: 0 });
+      u.xp = (u.xp || 0) + 10;
+      u.lastActive = todayISO();
+      ["custMealName", "custMealCal", "custMealPro", "custMealCarb"].forEach(id => document.getElementById(id).value = "");
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function removeMeal(id) {
+      const u = currentTrainee();
+      u.meals = (u.meals || []).filter(x => x.id !== id);
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function clearTodayNutrition() {
+      const u = currentTrainee();
+      u.meals = [];
+      u.water = 0;
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function changeWater(d) {
+      const u = currentTrainee();
+      u.water = Math.max(0, +((u.water || 0) + d).toFixed(2));
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function resetFast() {
+      currentTrainee().fastUntil = Date.now() + 16 * 3600 * 1000;
+      renderUI();
+      await saveCloudState();
+      notify("⏳ بدأ عداد 16 ساعة");
+    }
+
+    function tickFast() {
+      const u = currentTrainee();
+      if (!u || !u.fastUntil) return;
+      const rem = u.fastUntil - Date.now();
+      const el = document.getElementById("fastClock");
+      if (rem <= 0) { el.textContent = "00:00:00"; return; }
+      const h = String(Math.floor(rem / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((rem % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
+      el.textContent = `${h}:${m}:${s}`;
+    }
+
+    // Wolf Academy, Body, Habits, Study, Journal
+    async function recordSession() {
+      const u = currentTrainee();
+      const title = document.getElementById("sessType").value;
+      const burn = parseInt(document.getElementById("sessBurn").value) || 400;
+      const note = document.getElementById("sessNote").value.trim() || "حصة قوية";
+      u.sessions = u.sessions || [];
+      u.sessions.unshift({ title, burn, note, date: todayISO() });
+      u.attendance = (u.attendance || 0) + 1;
+      u.xp = (u.xp || 0) + 50;
+      u.lastActive = todayISO();
+      document.getElementById("sessNote").value = "";
+      renderUI();
+      await saveCloudState();
+      notify("🔥 تم تسجيل الحصة (+50 XP)");
+    }
+
+    async function buyReward(id) {
+      const u = currentTrainee();
+      const r = (state.rewards || []).find(x => x.id === id);
+      if (!r || (u.xp || 0) < r.cost) return notify("نقاطك غير كافية");
+      u.xp -= r.cost;
+      renderUI();
+      await saveCloudState();
+      notify(`🎉 تم استبدال: ${r.title}`);
+    }
+
+    async function addInbodyRecord() {
+      const u = currentTrainee();
+      const w = parseFloat(document.getElementById("ibW").value);
+      const m = parseFloat(document.getElementById("ibM").value) || 0;
+      const f = parseFloat(document.getElementById("ibF").value) || 0;
+      if (!w) return notify("أدخل الوزن");
+      u.weight = w;
+      u.inbody = u.inbody || [];
+      u.inbody.unshift({ date: todayISO(), w, m, f });
+      u.xp = (u.xp || 0) + 30;
+      ["ibW", "ibM", "ibF"].forEach(id => document.getElementById(id).value = "");
+      renderUI();
+      await saveCloudState();
+      notify("📊 تم حفظ القياس (+30 XP)");
+    }
+
+    async function flipSupp(id) {
+      const u = currentTrainee();
+      const s = (u.supps || []).find(x => x.id === id);
+      if (s) { s.done = !s.done; if (s.done) u.xp = (u.xp || 0) + 5; }
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function addHabitItem() {
+      const title = document.getElementById("newHabitTitle").value.trim();
+      const mins = parseInt(document.getElementById("newHabitMins").value) || 30;
+      if (!title) return;
+      const u = currentTrainee();
+      u.habits = u.habits || [];
+      u.habits.push({ id: "h_" + Date.now(), title, mins, twoMinMode: false, done: false });
+      document.getElementById("newHabitTitle").value = "";
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function toggleHabitDone(id) {
+      const u = currentTrainee();
+      const h = (u.habits || []).find(x => x.id === id);
+      if (h) { h.done = !h.done; if (h.done) u.xp = (u.xp || 0) + 20; }
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function toggleTwoMinException(id) {
+      const u = currentTrainee();
+      const h = (u.habits || []).find(x => x.id === id);
+      if (h) h.twoMinMode = !h.twoMinMode;
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function addAlarmItem() {
+      const time = document.getElementById("alarmTimeInput").value;
+      const label = document.getElementById("alarmLabelInput").value.trim() || "منبه مهمة";
+      if (!time) return;
+      const u = currentTrainee();
+      u.alarms = u.alarms || [];
+      u.alarms.push({ id: "al_" + Date.now(), time, label });
+      document.getElementById("alarmLabelInput").value = "";
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function removeAlarm(id) {
+      const u = currentTrainee();
+      u.alarms = (u.alarms || []).filter(x => x.id !== id);
+      renderUI();
+      await saveCloudState();
+    }
+
+    async function logStudyProgress() {
+      const course = document.getElementById("examCourseSelect").value;
+      const questions = parseInt(document.getElementById("examQuestionsInput").value) || 10;
+      const u = currentTrainee();
+      u.studyLogs = u.studyLogs || [];
+      u.studyLogs.unshift({ course, questions, date: todayISO() });
+      u.xp = (u.xp || 0) + 25;
+      renderUI();
+      await saveCloudState();
+      notify(`🎓 تم تسجيل ${questions} سؤال في ${course}`);
+    }
+
+    async function saveJournalEntry() {
+      const text = document.getElementById("journalInput").value.trim();
+      if (!text) return;
+      const u = currentTrainee();
+      u.journal = u.journal || [];
+      u.journal.unshift({ id: "j_" + Date.now(), text, date: todayISO() });
+      document.getElementById("journalInput").value = "";
+      renderUI();
+      await saveCloudState();
+      notify("🔒 تم الحفظ في اليوميات الخاصة");
+    }
+
+    // Pomodoro
+    let pomo = { sec: 1500, running: false, timer: null };
+    function fmtMMSS(s) {
+      return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+    }
+    function startPomo() {
+      if (pomo.running) return;
+      pomo.running = true;
+      pomo.timer = setInterval(() => {
+        pomo.sec--;
+        if (pomo.sec <= 0) {
+          clearInterval(pomo.timer);
+          pomo.running = false;
+          pomo.sec = 1500;
+          playBellSound(true);
+          notify("🍅 انتهت جلسة التركيز!");
+        }
+        document.getElementById("pomoClock").textContent = fmtMMSS(pomo.sec);
+      }, 1000);
+    }
+    function pausePomo() { pomo.running = false; clearInterval(pomo.timer); }
+    function resetPomo() { pausePomo(); pomo.sec = 1500; document.getElementById("pomoClock").textContent = "25:00"; }
+
+    // Coach Round Timer & Sound Chimes
+    function playBellSound(doubleRing = false) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const ring = (offset) => {
+          const o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain();
+          o1.type = "triangle"; o2.type = "sine";
+          o1.frequency.setValueAtTime(840, ctx.currentTime + offset);
+          o2.frequency.setValueAtTime(1260, ctx.currentTime + offset);
+          g.gain.setValueAtTime(0.45, ctx.currentTime + offset);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 1.25);
+          o1.connect(g); o2.connect(g); g.connect(ctx.destination);
+          o1.start(ctx.currentTime + offset); o2.start(ctx.currentTime + offset);
+          o1.stop(ctx.currentTime + offset + 1.3); o2.stop(ctx.currentTime + offset + 1.3);
+        };
+        ring(0);
+        if (doubleRing) ring(0.3);
+      } catch (e) {}
+    }
+
+    let rt = { running: false, rest: false, round: 1, maxRounds: 5, roundSec: 180, restSec: 60, left: 180, iv: null };
+    function applyRoundSettings() {
+      rt.roundSec = parseInt(document.getElementById("roundSecSel").value) || 180;
+      rt.restSec = parseInt(document.getElementById("restSecSel").value) || 60;
+      rt.maxRounds = parseInt(document.getElementById("roundCountInp").value) || 5;
+      resetRoundTimer();
+    }
+    function paintRoundTimer() {
+      document.getElementById("roundClockText").textContent = fmtMMSS(rt.left);
+      document.getElementById("roundNowNum").textContent = rt.round;
+      document.getElementById("roundMaxNum").textContent = rt.maxRounds;
+      const ph = document.getElementById("roundPhaseText");
+      if (!rt.running && rt.left === rt.roundSec && rt.round === 1 && !rt.rest) {
+        ph.textContent = "جاهز لبدء الجولة"; ph.style.color = "var(--emerald)";
+      } else if (rt.rest) {
+        ph.textContent = "🛌 راحة بين الجولات"; ph.style.color = "var(--sky)";
+      } else {
+        ph.textContent = "🥊 جولة نشطة الآن"; ph.style.color = "var(--crimson)";
+      }
+    }
+    function startRoundTimer() {
+      if (rt.running) return;
+      if (rt.left === rt.roundSec && !rt.rest) playBellSound(false);
+      rt.running = true;
+      paintRoundTimer();
+      rt.iv = setInterval(() => {
+        rt.left--;
+        if (rt.left <= 0) {
+          if (!rt.rest) {
+            playBellSound(true);
+            if (rt.round >= rt.maxRounds) { pauseRoundTimer(); document.getElementById("roundPhaseText").textContent = "🏆 انتهت الجولات"; return; }
+            rt.rest = true; rt.left = rt.restSec;
+          } else {
+            playBellSound(false);
+            rt.rest = false; rt.round++; rt.left = rt.roundSec;
+          }
+        }
+        paintRoundTimer();
+      }, 1000);
+    }
+    function pauseRoundTimer() { rt.running = false; clearInterval(rt.iv); paintRoundTimer(); }
+    function resetRoundTimer() { pauseRoundTimer(); rt.rest = false; rt.round = 1; rt.left = rt.roundSec; paintRoundTimer(); }
+
+    // Coach Trainee Actions
+    async function coachAttend(id) {
+      const u = state.users[id];
+      if (!u) return;
+      u.attendance = (u.attendance || 0) + 1;
+      u.xp = (u.xp || 0) + 50;
+      u.lastActive = todayISO();
+      u.sessions = u.sessions || [];
+      u.sessions.unshift({ title: "حضور حصة (تسجيل الكابتن)", burn: 500, note: "معتمد في الصالة", date: todayISO() });
+      renderUI(); await saveCloudState(); notify(`✅ حضور ${u.name}`);
+    }
+    async function coachDeltaXp(id, d) {
+      const u = state.users[id];
+      if (!u) return;
+      u.xp = Math.max(0, (u.xp || 0) + d);
+      renderUI(); await saveCloudState(); notify(`${d > 0 ? "+" : ""}${d} XP لـ ${u.name}`);
+    }
+    async function coachDirectMsg(id) {
+      const u = state.users[id];
+      if (!u) return;
+      const m = prompt(`رسالة لـ ${u.name}:`, u.coachNote || "");
+      if (m === null) return;
+      u.coachNote = m.trim();
+      renderUI(); await saveCloudState(); notify("📨 تم الإرسال");
+    }
+    async function sendBroadcast() {
+      const t = document.getElementById("broadcastInput").value.trim();
+      if (!t) return;
+      state.broadcast = t;
+      document.getElementById("broadcastInput").value = "";
+      renderUI(); await saveCloudState(); notify("📢 تم النشر للجميع");
+    }
+    async function createRewardItem() {
+      const title = document.getElementById("newRewName").value.trim();
+      const cost = parseInt(document.getElementById("newRewXp").value) || 150;
+      if (!title) return;
+      state.rewards = state.rewards || [];
+      state.rewards.push({ id: "rw_" + Date.now(), title, cost });
+      document.getElementById("newRewName").value = "";
+      document.getElementById("newRewXp").value = "";
+      renderUI(); await saveCloudState();
+    }
+
+    // Export / Import JSON
+    function exportAllDataJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `muhkam-v21-backup-${todayISO()}.json`;
+      a.click();
+      notify("💾 تم تصدير النسخة الاحتياطية JSON");
+    }
+
+    function importAllDataJSON(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          state = { ...state, ...JSON.parse(reader.result) };
+          renderUI();
+          await saveCloudState();
+          notify("📥 تم استيراد البيانات بنجاح");
+        } catch (err) { notify("❌ ملف غير صالح"); }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderSubscriptionsPage() {
+      const allUsers = Object.values(state.users);
+      let activeC = 0, expSoonC = 0, expiredC = 0;
+
+      allUsers.forEach(u => {
+        const st = getSubStatusInfo(u);
+        if (st.code === "active") activeC++;
+        else if (st.code === "expiring") expSoonC++;
+        else expiredC++;
+      });
+
+      const logs = state.subscriptionLogs || [];
+      const totalRev = logs.reduce((acc, item) => acc + (parseFloat(item.paid) || 0), 0);
+
+      document.getElementById("subActiveCount").textContent = activeC;
+      document.getElementById("subExpiringCount").textContent = expSoonC;
+      document.getElementById("subExpiredCount").textContent = expiredC;
+      document.getElementById("subRevenueTotal").textContent = Math.round(totalRev);
+      document.getElementById("drawerSubBadge").textContent = `${activeC} ساري`;
+
+      const q = (document.getElementById("subSearchInp").value || "").trim().toLowerCase();
+      const flt = document.getElementById("subStatusFilter").value;
+
+      const filteredUsers = allUsers.filter(u => {
+        const st = getSubStatusInfo(u);
+        if (flt !== "all" && st.code !== flt) return false;
+        if (!q) return true;
+        const planTxt = (u.subscription && u.subscription.plan) ? u.subscription.plan.toLowerCase() : "";
+        const codeTxt = (u.accessCode || "").toLowerCase();
+        return u.name.toLowerCase().includes(q) || planTxt.includes(q) || codeTxt.includes(q);
+      });
+
+      document.getElementById("subCardsFeed").innerHTML = filteredUsers.map(u => {
+        const sub = u.subscription || {};
+        const st = getSubStatusInfo(u);
+        return `
+          <div class="sub-card ${st.code}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <h4 style="font-size:14.5px; font-weight:900;">${u.name}</h4>
+                <span style="font-size:11.5px; color:var(--gold); font-weight:700;">${sub.plan || "لا توجد باقة"}</span>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <span class="code-chip" style="cursor:pointer;" onclick="copyText('${u.accessCode || ""}')">${u.accessCode || "—"} 📋</span>
+                <span class="badge ${st.badge}">${st.label}</span>
+              </div>
+            </div>
+            <div class="radar-stats">
+              <div><div style="color:var(--text-muted);">تاريخ الاشتراك</div><strong>${sub.startDate || "—"}</strong></div>
+              <div><div style="color:var(--text-muted);">تاريخ الانتهاء</div><strong>${sub.endDate || "—"}</strong></div>
+              <div><div style="color:var(--text-muted);">المدفوع / المتبقي</div><strong style="color:var(--emerald);">${sub.paid || 0} / <span style="color:var(--crimson);">${sub.due || 0}</span> ج</strong></div>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button class="btn btn-emerald btn-sm" style="flex:1;" onclick="openNewSubModal('${u.id}')">🔄 تجديد الاشتراك</button>
+              <button class="btn btn-ghost btn-sm" onclick="regenerateTraineeCode('${u.id}')">🔑 كود جديد</button>
+              <button class="btn ${u.codeEnabled === false ? "btn-sky" : "btn-crimson"} btn-sm" onclick="toggleTraineeCodeLock('${u.id}')">
+                ${u.codeEnabled === false ? "🔓 تفعيل" : "⛔ إيقاف"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("") || `<p style="font-size:12px; color:var(--text-muted);">لا توجد نتائج مطابقة.</p>`;
+
+      document.getElementById("subHistoryCount").textContent = `${logs.length} عملية`;
+      document.getElementById("subHistoryFeed").innerHTML = logs.map(lg => `
+        <div class="row-card">
+          <div>
+            <h5>${lg.userName} <span class="badge b-sky">${lg.accessCode || ""}</span> — <span style="color:var(--gold);">${lg.plan}</span></h5>
+            <p>اشترك بتاريخ: <strong>${lg.startDate}</strong> • ينتهي: <strong>${lg.endDate}</strong> (${lg.days} يوم) • ${lg.note || ""}</p>
+          </div>
+          <div style="text-align:left;">
+            <span class="badge b-emerald">مدفوع: ${lg.paid} ج</span>
+            ${lg.due > 0 ? `<span class="badge b-crimson">متبقي: ${lg.due} ج</span>` : ""}
+          </div>
+        </div>
+      `).join("") || `<p style="font-size:12px; color:var(--text-muted);">لا توجد عمليات اشتراك مسجلة بعد.</p>`;
+    }
+
+    // Render Everything
+    function renderUI() {
+      const u = currentTrainee();
+      if (!u) return;
+
+      const subInfo = getSubStatusInfo(u);
+      const subPill = document.getElementById("activeUserSubPill");
+      subPill.textContent = subInfo.label;
+      subPill.className = `badge ${subInfo.badge}`;
+
+      document.getElementById("drawerUserName").textContent = sessionAuth.role === "coach" ? "الكابتن (وضع المالك)" : u.name;
+      document.getElementById("drawerUserMeta").textContent = `كود: ${u.accessCode || "—"} • ${u.xp || 0} XP`;
+      document.getElementById("broadcastDisplay").textContent = state.broadcast || "";
+
+      const pBanner = document.getElementById("personalNoteBanner");
+      if (u.coachNote) {
+        pBanner.style.display = "flex";
+        document.getElementById("personalNoteText").textContent = u.coachNote;
+      } else { pBanner.style.display = "none"; }
+
+      document.getElementById("traineeIdentityBox").innerHTML = `${u.name} <span class="badge b-gold">${u.accessCode || ""}</span>`;
+      document.getElementById("traineeSwitcher").innerHTML = Object.values(state.users).map(x =>
+        `<option value="${x.id}" ${x.id === u.id ? "selected" : ""}>${x.name} (${x.accessCode} • ${x.xp || 0} XP)</option>`
+      ).join("");
+
+      ["rest", "gym", "kick"].forEach(m => {
+        document.getElementById(`mode-${m}`).className = u.dayMode === m ? "btn btn-gold btn-sm" : "btn btn-ghost btn-sm";
+      });
+
+      const g = goalsFor(u);
+      const meals = u.meals || [];
+      const cSum = meals.reduce((a, b) => a + (b.cal || 0), 0);
+      const pSum = meals.reduce((a, b) => a + (b.pro || 0), 0);
+      const cbSum = meals.reduce((a, b) => a + (b.carb || 0), 0);
+      const fSum = meals.reduce((a, b) => a + (b.fat || 0), 0);
+      const burnToday = (u.sessions || []).filter(s => s.date === todayISO()).reduce((a, b) => a + (b.burn || 0), 0);
+
+      document.getElementById("xpPill").textContent = `${u.xp || 0} XP`;
+      document.getElementById("nutCalDone").textContent = cSum;
+      document.getElementById("nutCalGoal").textContent = g.cal;
+      document.getElementById("nutCalLeft").textContent = `${Math.max(0, g.cal - cSum)} kcal`;
+      document.getElementById("nutCalBar").style.width = `${Math.min(100, (cSum / g.cal) * 100)}%`;
+
+      document.getElementById("nutProDone").textContent = Math.round(pSum);
+      document.getElementById("nutProGoal").textContent = g.pro;
+      document.getElementById("nutCarbDone").textContent = Math.round(cbSum);
+      document.getElementById("nutCarbGoal").textContent = g.carb;
+      document.getElementById("nutFatDone").textContent = Math.round(fSum);
+      document.getElementById("nutFatGoal").textContent = g.fat;
+      document.getElementById("nutBurned").textContent = burnToday;
+
+      document.getElementById("mealFeed").innerHTML = meals.length ? meals.map(m => `
+        <div class="row-card">
+          <div><h5>${m.name}</h5><p>${m.cal} kcal • بروتين ${m.pro}g • كارب ${m.carb}g</p></div>
+          <button class="btn btn-ghost btn-sm" onclick="removeMeal(${m.id})">🗑️</button>
+        </div>
+      `).join("") : `<p style="font-size:12px; color:var(--text-muted); text-align:center;">لا توجد وجبات مسجلة اليوم.</p>`;
+
+      document.getElementById("waterVal").textContent = (u.water || 0).toFixed(2);
+      document.getElementById("attVal").textContent = u.attendance || 0;
+
+      document.getElementById("sessionFeed").innerHTML = (u.sessions || []).slice(0, 8).map(s => `
+        <div class="row-card">
+          <div><h5>${s.title}</h5><p>${s.note} • <span style="color:var(--emerald);">-${s.burn} kcal</span> • ${s.date}</p></div>
+          <span class="badge b-gold">+50 XP</span>
+        </div>
+      `).join("") || `<p style="font-size:12px; color:var(--text-muted);">لا توجد حصص بعد.</p>`;
+
+      const sorted = Object.values(state.users).sort((a, b) => (b.xp || 0) - (a.xp || 0));
+      document.getElementById("leaderFeed").innerHTML = sorted.map((x, i) => `
+        <div class="row-card">
+          <div><h5>${i === 0 ? "🥇" : i === 1 ? "🥈" : "🥉"} ${x.name}</h5><p>${x.attendance || 0} حصة • ${x.weight} كجم</p></div>
+          <span class="badge b-gold">${x.xp || 0} XP</span>
+        </div>
+      `).join("");
+
+      document.getElementById("rewardXpText").textContent = `${u.xp || 0} XP`;
+      document.getElementById("rewardFeed").innerHTML = (state.rewards || []).map(r => `
+        <div class="row-card">
+          <div><h5>${r.title}</h5><p>${r.cost} XP</p></div>
+          <button class="btn btn-gold btn-sm" onclick="buyReward('${r.id}')">استبدال</button>
+        </div>
+      `).join("");
+
+      document.getElementById("inbodyFeed").innerHTML = (u.inbody || []).map(ib => `
+        <div class="row-card">
+          <div><h5>الوزن: ${ib.w} كجم | العضلات: ${ib.m} كجم</h5><p>الدهون: ${ib.f}% • ${ib.date}</p></div>
+        </div>
+      `).join("");
+
+      const supps = u.supps || [];
+      document.getElementById("suppCountBadge").textContent = `${supps.filter(x => x.done).length}/${supps.length}`;
+      document.getElementById("suppFeed").innerHTML = supps.map(s => `
+        <div class="row-card" style="cursor:pointer;" onclick="flipSupp('${s.id}')">
+          <h5 style="text-decoration:${s.done ? "line-through" : "none"}; opacity:${s.done ? 0.6 : 1};">${s.name}</h5>
+          <span class="badge ${s.done ? "b-emerald" : "b-sky"}">${s.done ? "تم ✓" : "معلق"}</span>
+        </div>
+      `).join("");
+
+      // Habits
+      document.getElementById("habitsFeed").innerHTML = (u.habits || []).map(h => {
+        const effMins = h.twoMinMode ? 2 : h.mins;
+        return `
+          <div class="row-card">
+            <div>
+              <h5 style="text-decoration:${h.done ? "line-through" : "none"};">${h.title}</h5>
+              <p>المدة الحالية: <strong>${effMins} دقيقة</strong> ${h.twoMinMode ? "(استثناء دقيقتين)" : "(المدة الطبيعية الكاملة)"}</p>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-ghost btn-sm" onclick="toggleTwoMinException('${h.id}')">${h.twoMinMode ? "إرجاع للمدة" : "استثناء 2د"}</button>
+              <button class="btn ${h.done ? "btn-emerald" : "btn-gold"} btn-sm" onclick="toggleHabitDone('${h.id}')">${h.done ? "مكتمل ✓" : "إتمام"}</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Alarms
+      document.getElementById("alarmsFeed").innerHTML = (u.alarms || []).map(al => `
+        <div class="row-card">
+          <div><h5>⏰ ${al.time} — ${al.label}</h5></div>
+          <button class="btn btn-ghost btn-sm" onclick="removeAlarm('${al.id}')">🗑️</button>
+        </div>
+      `).join("") || `<p style="font-size:12px; color:var(--text-muted);">لا توجد منبهات مضبوطة.</p>`;
+
+      // Study
+      document.getElementById("studyFeed").innerHTML = (u.studyLogs || []).map(sl => `
+        <div class="row-card">
+          <div><h5>${sl.course}</h5><p>${sl.questions} سؤال منجز • ${sl.date}</p></div>
+          <span class="badge b-sky">+25 XP</span>
+        </div>
+      `).join("") || `<p style="font-size:12px; color:var(--text-muted);">سجل تقدمك في المواد الدراسية.</p>`;
+
+      // Journal
+      document.getElementById("journalFeed").innerHTML = (u.journal || []).map(j => `
+        <div class="row-card">
+          <div><p style="color:var(--text-primary); font-size:13px;">${j.text}</p><span style="font-size:11px; color:var(--text-muted);">${j.date}</span></div>
+        </div>
+      `).join("") || `<p style="font-size:12px; color:var(--text-muted);">صفحتك الخاصة فارغة حالياً.</p>`;
+
+      // Coach Radar
+      document.getElementById("coachRadarFeed").innerHTML = Object.values(state.users).map(tr => {
+        const tg = goalsFor(tr);
+        const cNow = (tr.meals || []).reduce((a, b) => a + (b.cal || 0), 0);
+        const activeNow = tr.lastActive === todayISO();
+        const trSub = getSubStatusInfo(tr);
+        return `
+          <div class="radar-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+              <div>
+                <h4 style="font-size:14.5px; font-weight:900;">${tr.name}</h4>
+                <span class="code-chip" style="cursor:pointer; margin-top:4px;" onclick="copyText('${tr.accessCode || ""}')">${tr.accessCode || "—"} 📋</span>
+              </div>
+              <div style="display:flex; flex-direction:column; align-items:flex-end; gap:3px;">
+                <span class="badge ${activeNow ? "b-emerald" : "b-crimson"}">${activeNow ? "نشط اليوم" : "غائب اليوم"}</span>
+                <span class="badge ${trSub.badge}">${trSub.label}</span>
+              </div>
+            </div>
+            <div class="radar-stats">
+              <div><div style="color:var(--text-muted);">السعرات</div><strong style="color:var(--gold);">${cNow}/${tg.cal}</strong></div>
+              <div><div style="color:var(--text-muted);">الحضور</div><strong style="color:var(--emerald);">${tr.attendance || 0} حصة</strong></div>
+              <div><div style="color:var(--text-muted);">النقاط</div><strong style="color:var(--sky);">${tr.xp || 0} XP</strong></div>
+            </div>
+            <div style="display:flex; gap:5px; flex-wrap:wrap;">
+              <button class="btn btn-emerald btn-sm" onclick="coachAttend('${tr.id}')">✅ حضور</button>
+              <button class="btn btn-gold btn-sm" onclick="coachDeltaXp('${tr.id}', 25)">⚡ +25</button>
+              <button class="btn btn-sky btn-sm" onclick="openNewSubModal('${tr.id}')">💳 اشتراكه</button>
+              <button class="btn btn-ghost btn-sm" onclick="openTraineeEditor('${tr.id}')">⚙️ خطته</button>
+              <button class="btn ${tr.codeEnabled === false ? "btn-emerald" : "btn-crimson"} btn-sm" onclick="toggleTraineeCodeLock('${tr.id}')">
+                ${tr.codeEnabled === false ? "🔓 تفعيل" : "⛔ إيقاف"}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      renderSubscriptionsPage();
+    }
+
+    loadAiSettingsIntoInputs();
+    // ==================== INTEGRATED AI ENGINE ====================
+    function loadAiSettingsIntoInputs() {
+      const cfg = state.aiConfig || { provider: "gemini", apiKey: "", model: "gemini-2.5-flash" };
+      const kInp = document.getElementById("geminiApiKeyInp");
+      const mSel = document.getElementById("geminiModelSel");
+      if (kInp) kInp.value = cfg.apiKey || "";
+      if (mSel) mSel.value = cfg.model || "gemini-2.5-flash";
+      const badge = document.getElementById("aiModeBadge");
+      if (badge) {
+        badge.textContent = cfg.apiKey ? `Gemini Live (${cfg.model})` : "محرك ذكي فوري مدمج (بدون مفتاح)";
+      }
+    }
+
+    async function saveAiSettings() {
+      const key = (document.getElementById("geminiApiKeyInp")?.value || "").trim();
+      const model = document.getElementById("geminiModelSel")?.value || "gemini-2.5-flash";
+      state.aiConfig = { provider: "gemini", apiKey: key, model };
+      loadAiSettingsIntoInputs();
+      await saveCloudState();
+      notify("🤖 تم حفظ إعدادات الذكاء الاصطناعي");
+    }
+
+    function buildLiveAppContextSnapshot() {
+      const u = currentTrainee();
+      const g = goalsFor(u);
+      const meals = u.meals || [];
+      const cSum = meals.reduce((a, b) => a + (b.cal || 0), 0);
+      const pSum = meals.reduce((a, b) => a + (b.pro || 0), 0);
+      const cbSum = meals.reduce((a, b) => a + (b.carb || 0), 0);
+      const remCal = Math.max(0, g.cal - cSum);
+      const remPro = Math.max(0, Math.round(g.pro - pSum));
+      const remCarb = Math.max(0, Math.round(g.carb - cbSum));
+
+      const allUsers = Object.values(state.users || {});
+      const subSummary = allUsers.map(x => {
+        const info = getSubStatusInfo(x);
+        return `${x.name} [${x.accessCode}]: ${info.label} (${x.subscription?.plan || "بدون باقة"}, ينتهي ${x.subscription?.endDate || "—"})`;
+      }).join(" | ");
+
+      return {
+        userName: u.name,
+        dayMode: u.dayMode,
+        weight: u.weight,
+        targetWeight: u.targetWeight,
+        consumedCal: cSum,
+        goalCal: g.cal,
+        remCal,
+        consumedPro: Math.round(pSum),
+        goalPro: g.pro,
+        remPro,
+        consumedCarb: Math.round(cbSum),
+        goalCarb: g.carb,
+        remCarb,
+        waterLiters: u.water || 0,
+        xp: u.xp || 0,
+        attendance: u.attendance || 0,
+        habitsCount: (u.habits || []).length,
+        habitsDone: (u.habits || []).filter(h => h.done).length,
+        subSummary
+      };
+    }
+
+    function generateLocalSmartResponse(promptText, ctx, scope) {
+      const p = promptText.toLowerCase();
+      if (scope === "nutrition" || p.includes("وجب") || p.includes("سعر") || p.includes("بروتين") || p.includes("كارب") || p.includes("تغذي")) {
+        const chickenGrams = Math.max(50, Math.min(350, Math.round((ctx.remPro / 31) * 100)));
+        const riceGrams = Math.max(50, Math.min(350, Math.round((ctx.remCarb / 28) * 100)));
+        return [
+          `📊 قراءة يومك الآن (${ctx.userName}):`,
+          `• المستهلك: ${ctx.consumedCal} / ${ctx.goalCal} kcal — المتبقي: ${ctx.remCal} kcal.`,
+          `• البروتين: ${ctx.consumedPro} / ${ctx.goalPro}g (متبقي ${ctx.remPro}g) | الكارب: ${ctx.consumedCarb} / ${ctx.goalCarb}g (متبقي ${ctx.remCarb}g) | المياه: ${ctx.waterLiters}L.`,
+          `🍽️ اقتراح عملي للمتبقي:`,
+          `• جرّب ${chickenGrams}g صدور دجاج مشوية/إير فراير + ${riceGrams}g أرز مطبوخ أو بطاطس، مع الحفاظ على شرب المياه قبل الوجبة.`
+        ].join("\n");
+      }
+
+      if (p.includes("اشتراك") || p.includes("كود") || p.includes("متدرب")) {
+        return `💳 حالة الاشتراكات والأكواد الحالية:\n${ctx.subSummary}`;
+      }
+
+      if (p.includes("كيك") || p.includes("تمرين") || p.includes("سبارينج") || p.includes("xp")) {
+        return [
+          `🥊 ملخص الجاهزية والنقاط لـ ${ctx.userName}:`,
+          `• النقاط: ${ctx.xp} XP | الحضور المسجل: ${ctx.attendance} حصة | الوزن الحالي: ${ctx.weight} كجم (الهدف: ${ctx.targetWeight} كجم).`,
+          `• العادات المنجزة اليوم: ${ctx.habitsDone} من ${ctx.habitsCount}.`,
+          `• التوصية: ركّز على تثبيت البروتين اليومي (${ctx.goalPro}g) وإتمام العادات بمدتها الكاملة قبل الاعتماد على استثناء الدقيقتين.`
+        ].join("\n");
+      }
+
+      return [
+        `🤖 تحليل فوري مرتبط بحسابك (${ctx.userName}):`,
+        `• السعرات المتبقية: ${ctx.remCal} kcal | البروتين المتبقي: ${ctx.remPro}g | الكارب المتبقي: ${ctx.remCarb}g.`,
+        `• العادات اليوم: ${ctx.habitsDone}/${ctx.habitsCount} | النقاط: ${ctx.xp} XP | الحضور: ${ctx.attendance} حصة.`,
+        `• أضف مفتاح Gemini API في تبويب (مركز الذكاء الاصطناعي المدمج) إذا أردت ردوداً حوارية موسعة من النموذج السحابي.`
+      ].join("\n");
+    }
+
+    function quickSuggestMealFromRemaining() {
+      const ctx = buildLiveAppContextSnapshot();
+      const box = document.getElementById("nutAiReplyBox");
+      box.textContent = generateLocalSmartResponse("اقتراح وجبة بالمتبقي", ctx, "nutrition");
+      notify("⚡ تم اقتراح وجبة حسب السعرات والماكروز المتبقية");
+    }
+
+    function presetAiPrompt(txt) {
+      document.getElementById("hubAiPromptInp").value = txt;
+      runAiAssistant("hub");
+    }
+
+    async function runAiAssistant(scope) {
+      const inpId = scope === "nutrition" ? "nutAiPromptInp" : "hubAiPromptInp";
+      const boxId = scope === "nutrition" ? "nutAiReplyBox" : "hubAiReplyBox";
+      const inp = document.getElementById(inpId);
+      const box = document.getElementById(boxId);
+      const q = (inp?.value || "").trim() || "حلل وضعي الحالي واقترح خطوة عملية";
+      const ctx = buildLiveAppContextSnapshot();
+
+      const localAnswer = generateLocalSmartResponse(q, ctx, scope);
+      box.textContent = localAnswer;
+
+      const cfg = state.aiConfig || {};
+      if (!cfg.apiKey) return;
+
+      box.textContent = localAnswer + "\n\n⏳ جاري جلب رد إضافي من Gemini...";
+      try {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${cfg.model || "gemini-2.5-flash"}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+        const sysPrompt = `أنت مساعد ذكي مدمج في تطبيق مُحكَم للتغذية والكيك بوكسينج والاشتراكات. أجب بالعربية بوضوح وإيجاز وعمليّة بناءً على بيانات المستخدم التالية: ${JSON.stringify(ctx)}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `${sysPrompt}\n\nطلب المستخدم: ${q}` }] }]
+          })
+        });
+        const data = await res.json();
+        const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (aiText) {
+          box.textContent = aiText;
+        }
+      } catch (e) {
+        box.textContent = localAnswer + "\n\n(تعذر الاتصال بـ Gemini الآن؛ تم عرض التحليل المدمج الفوري).";
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>
