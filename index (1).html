@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُحْكَم | The Wolf Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090c12;
+      --surface: #111622;
+      --surface-2: #182030;
+      --surface-3: #1f293d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --accent-soft: rgba(225, 29, 72, 0.14);
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+      --border: #253047;
+      --sidebar-w: 270px;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+    }
+    a { color: #fda4af; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Gate Overlay */
+    #gateOverlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #1b1322 0%, #090c12 70%);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .gate-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    .gate-logo {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #881337);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    /* Layout */
+    .layout { display: flex; min-height: 100vh; }
+    aside.sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      padding: 16px 12px;
+      position: fixed;
+      top: 0; bottom: 0; right: 0;
+      overflow-y: auto;
+      z-index: 900;
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .side-brand {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 6px;
+    }
+    .side-badge {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #881337);
+      display: grid; place-items: center; font-weight: 800; font-size: 19px; flex-shrink: 0;
+    }
+    .side-group {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 8px 10px 4px;
+    }
+    .nav-btn {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: #fff;
+      border-color: rgba(225, 29, 72, 0.45);
+    }
+    .nav-btn.captain-only { border-right: 3px solid var(--warn); }
+
+    .main-wrap {
+      flex: 1;
+      margin-right: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 800;
+      background: rgba(17, 22, 34, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .top-left { display: flex; align-items: center; gap: 10px; }
+    .menu-toggle {
+      display: none;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    main.content {
+      padding: 20px;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+    .card-header {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; flex-wrap: wrap; margin-bottom: 12px;
+    }
+    .card h2 { margin: 0; font-size: 17px; }
+    .card h3 { margin: 0 0 8px; font-size: 15px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .kpi .val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-3);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #fb7185);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    textarea { min-height: 92px; resize: vertical; }
+
+    button {
+      font-family: 'Cairo', system-ui, sans-serif;
+      cursor: pointer;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: 0.15s ease;
+    }
+    .btn-primary { background: var(--accent); color: #fff; border: none; padding: 10px 16px; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 9px 14px; }
+    .btn-secondary:hover { background: var(--surface-3); }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+    .btn-sm { padding: 6px 11px; font-size: 12px; }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .ok-txt { color: #86efac; }
+    .err-txt { color: #fca5a5; }
+    .warn-txt { color: #fcd34d; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    }
+    .badge.ok { background: rgba(34, 197, 94, 0.14); border-color: rgba(34, 197, 94, 0.35); color: #86efac; }
+    .badge.warn { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.35); color: #fcd34d; }
+    .badge.err { background: rgba(239, 68, 68, 0.15); border-color: rgba(239, 68, 68, 0.35); color: #fca5a5; }
+
+    .ai-box {
+      background: #0b0f18;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      min-height: 54px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: right; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--muted); font-weight: 700; background: var(--surface-2); }
+    .table-wrap { overflow-x: auto; }
+
+    .list-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 850;
+    }
+    .backdrop.show { display: block; }
+
+    @media (max-width: 900px) {
+      aside.sidebar { transform: translateX(100%); }
+      aside.sidebar.open { transform: translateX(0); }
+      .main-wrap { margin-right: 0; }
+      .menu-toggle { display: inline-flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Access Code Gate -->
+  <div id="gateOverlay">
+    <div class="gate-card">
+      <div class="gate-logo">م</div>
+      <h2 style="margin:0 0 6px;">أهلاً بك في مُحْكَم | The Wolf Academy</h2>
+      <p class="muted" style="margin:0 0 14px;">
+        أدخل كود التفعيل الخاص بالمشترك للدخول إلى المنظومة، أو استخدم كود الدخول التجريبي.
+      </p>
+      <label for="gateCodeInput">كود التفعيل</label>
+      <input id="gateCodeInput" placeholder="مثال: WOLF-2026" onkeydown="if(event.key==='Enter') verifyGateCode()" />
+      <div class="row">
+        <button class="btn-primary" style="flex:1;" onclick="verifyGateCode()">دخول التطبيق</button>
+        <button class="btn-secondary" onclick="demoAccess()">دخول تجريبي</button>
+      </div>
+      <div id="gateMsg" class="muted err-txt" style="margin-top:10px; min-height:20px;"></div>
+    </div>
+  </div>
+
+  <div class="backdrop" id="sideBackdrop" onclick="toggleSidebar(false)"></div>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <div class="side-badge">م</div>
+        <div>
+          <div style="font-weight:800; font-size:15px;">مُحْكَم</div>
+          <div class="muted">The Wolf Academy</div>
+        </div>
+      </div>
+
+      <div class="side-group">القائمة الرئيسية</div>
+      <button class="nav-btn active" data-view="dashboard" onclick="switchView('dashboard')">
+        <span>📊 الرئيسية والمتابعة</span>
+      </button>
+      <button class="nav-btn" data-view="workouts" onclick="switchView('workouts')">
+        <span>🥊 التمارين والفيديوهات</span>
+      </button>
+      <button class="nav-btn" data-view="nutrition" onclick="switchView('nutrition')">
+        <span>🥗 التغذية والسعرات</span>
+      </button>
+      <button class="nav-btn" data-view="ai-studio" onclick="switchView('ai-studio')">
+        <span>🤖 المساعد الذكي المتكامل</span>
+      </button>
+      <button class="nav-btn" data-view="announcements" onclick="switchView('announcements')">
+        <span>📢 التنبيهات والإعلانات</span>
+      </button>
+
+      <div class="side-group">إدارة الكابتن</div>
+      <button class="nav-btn captain-only" data-view="captain-auth" onclick="switchView('captain-auth')">
+        <span>🔐 دخول وضع الكابتن</span>
+        <span id="captainLockBadge" class="badge warn">مغلق</span>
+      </button>
+      <button class="nav-btn captain-only" data-view="subscribers" onclick="switchView('subscribers')">
+        <span>👥 المشتركون والأكواد</span>
+      </button>
+      <button class="nav-btn captain-only" data-view="captain-tools" onclick="switchView('captain-tools')">
+        <span>🛠️ أدوات الكابتن والمحتوى</span>
+      </button>
+
+      <div class="side-group">النظام</div>
+      <button class="nav-btn" data-view="settings" onclick="switchView('settings')">
+        <span>⚙️ إعدادات الووركر والحفظ</span>
+      </button>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+          <div>
+            <strong id="pageTitle">الرئيسية والمتابعة</strong>
+            <div class="muted" id="activeMemberLabel">المستخدم الحالي: غير مسجل</div>
+          </div>
+        </div>
+        <div class="top-actions">
+          <span id="workerStatusBadge" class="badge">جارٍ فحص الووركر...</span>
+          <button class="btn-secondary btn-sm" onclick="lockAppSession()">قفل الجلسة</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. Dashboard -->
+        <section id="view-dashboard" class="view active">
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="kpi">
+              <div class="lbl">السعرات المستهدفة اليومية</div>
+              <div class="val" id="kpiTargetCals">2250 kcal</div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">السعرات المسجلة اليوم</div>
+              <div class="val" id="kpiLoggedCals">0 kcal</div>
+              <div class="progress-track"><div id="kpiCalBar" class="progress-fill"></div></div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">عدد التمارين المتاحة</div>
+              <div class="val" id="kpiWorkoutsCount">0</div>
+            </div>
+            <div class="kpi">
+              <div class="lbl">المشتركون النشطون</div>
+              <div class="val" id="kpiSubsCount">0</div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <h2>آخر التنبيهات والإعلانات</h2>
+                <button class="btn-secondary btn-sm" onclick="switchView('announcements')">عرض الكل</button>
+              </div>
+              <div id="dashAnnouncements"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2>ملخص سريع بالذكاء الاصطناعي</h2>
+                <button class="btn-primary btn-sm" onclick="generateDailyAiBrief()">توليد ملخص اليوم</button>
+              </div>
+              <p class="muted">يعتمد على سعراتك اليومية، هدفك، والتمارين المضافة — ويعمل عبر Cloudflare Worker فقط.</p>
+              <div id="dashAiBrief" class="ai-box">اضغط "توليد ملخص اليوم" للحصول على توجيه فوري بناءً على بياناتك.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Workouts & Videos -->
+        <section id="view-workouts" class="view">
+          <div class="card">
+            <div class="card-header">
+              <h2 id="workoutFormTitle">إضافة تمرين يدوي</h2>
+              <span class="muted">إضافة وتعديل وحذف التمارين وروابط الفيديو بسهولة</span>
+            </div>
+            <div class="grid-3">
+              <div>
+                <label for="wTitle">اسم التمرين</label>
+                <input id="wTitle" placeholder="مثال: كومبو جاب + كروس + لو كيك" />
+              </div>
+              <div>
+                <label for="wSport">الرياضة / التصنيف</label>
+                <select id="wSport">
+                  <option value="كيك بوكسينج">كيك بوكسينج</option>
+                  <option value="بوكسينج">بوكسينج</option>
+                  <option value="لياقة ومقاومة">لياقة ومقاومة</option>
+                </select>
+              </div>
+              <div>
+                <label for="wRounds">الجولات / المدة</label>
+                <input id="wRounds" placeholder="مثال: 4 جولات × 3 دقائق" />
+              </div>
+            </div>
+            <div class="grid-2" style="margin-top:10px;">
+              <div>
+                <label for="wVideo">رابط الفيديو (https://...)</label>
+                <input id="wVideo" placeholder="https://youtube.com/..." />
+              </div>
+              <div>
+                <label for="wNotes">ملاحظات الأداء الفني</label>
+                <input id="wNotes" placeholder="مثال: الحفاظ على رفع الكوع والعودة السريعة للحراسة" />
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn-primary" id="saveWorkoutBtn" onclick="saveWorkout()">حفظ التمرين</button>
+              <button class="btn-secondary" onclick="clearWorkoutForm()">إلغاء / تفريغ</button>
+              <span id="workoutFormMsg" class="muted"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h2>قائمة التمارين والفيديوهات</h2>
+              <select id="filterSport" style="max-width:210px;" onchange="renderWorkouts()">
+                <option value="الكل">كل التصنيفات</option>
+                <option value="كيك بوكسينج">كيك بوكسينج</option>
+                <option value="بوكسينج">بوكسينج</option>
+                <option value="لياقة ومقاومة">لياقة ومقاومة</option>
+              </select>
+            </div>
+            <div id="workoutsList"></div>
+          </div>
+        </section>
+
+        <!-- 3. Nutrition & Calories -->
+        <section id="view-nutrition" class="view">
+          <div class="card">
+            <h2>إعداد الهدف والسعرات اليومية</h2>
+            <div class="grid-3">
+              <div>
+                <label for="nutDailyTarget">السعرات المستهدفة (kcal)</label>
+                <input id="nutDailyTarget" type="number" min="800" max="8000" value="2250" onchange="updateNutritionTargets()" />
+              </div>
+              <div>
+                <label for="nutGoalSelect">الهدف الحالي</label>
+                <select id="nutGoalSelect" onchange="updateNutritionTargets()">
+                  <option value="تنشيف مع الحفاظ على الكتلة العضلية">تنشيف مع الحفاظ على الكتلة العضلية</option>
+                  <option value="ثبات ولياقة قتالية">ثبات ولياقة قتالية</option>
+                  <option value="تضخيم نظيف">تضخيم نظيف</option>
+                </select>
+              </div>
+              <div>
+                <label for="nutProteinTarget">هدف البروتين اليومي (g)</label>
+                <input id="nutProteinTarget" type="number" min="20" max="500" value="165" onchange="updateNutritionTargets()" />
+              </div>
+            </div>
+            <div class="row">
+              <span class="badge" id="nutSummaryBadge">المتبقي: 2250 kcal • بروتين 0/165g</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>تسجيل وجبة يدوية</h2>
+            <div class="grid-4">
+              <div>
+                <label for="mealName">اسم الوجبة / الصنف</label>
+                <input id="mealName" placeholder="مثال: صدور دجاج + أرز بسمتي" />
+              </div>
+              <div>
+                <label for="mealCals">السعرات (kcal)</label>
+                <input id="mealCals" type="number" min="1" placeholder="550" />
+              </div>
+              <div>
+                <label for="mealProtein">البروتين (g)</label>
+                <input id="mealProtein" type="number" min="0" placeholder="45" />
+              </div>
+              <div>
+                <label for="mealTime">الوقت</label>
+                <input id="mealTime" placeholder="مثال: بعد التمرين" />
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn-primary" onclick="addMealEntry()">إضافة الوجبة</button>
+              <button class="btn-secondary" onclick="askAiMealReview()">تقييم وجباتي بالذكاء الاصطناعي</button>
+            </div>
+            <div id="aiMealReviewBox" class="ai-box" style="display:none;"></div>
+          </div>
+
+          <div class="card">
+            <h2>الوجبات المسجلة اليوم</h2>
+            <div id="mealsList"></div>
+          </div>
+
+          <div class="card">
+            <h2>مولّد خطة غذائية مخصصة بالذكاء الاصطناعي</h2>
+            <label for="nutCustomNotes">تفضيلات أو قيود غذائية (اختياري)</label>
+            <input id="nutCustomNotes" placeholder="مثال: بدون أكل بعد الساعة 8 مساءً، اعتماد على مصادر متوفرة" />
+            <div class="row">
+              <button class="btn-primary" onclick="generateAiNutritionPlan()">توليد خطة غذائية</button>
+              <span id="nutAiStatus" class="muted"></span>
+            </div>
+            <div id="nutAiOutput" class="ai-box">ستظهر خطة الوجبات المقترحة هنا...</div>
+          </div>
+        </section>
+
+        <!-- 4. Integrated AI Studio -->
+        <section id="view-ai-studio" class="view">
+          <div class="card">
+            <h2>المساعد الذكي المتكامل (مرتبط بتمارينك وتغذيتك)</h2>
+            <div class="grid-2">
+              <div>
+                <label for="aiModeSelect">نوع الاستشارة</label>
+                <select id="aiModeSelect">
+                  <option value="تخطيط حصة كيك بوكسينج وبوكسينج">تخطيط حصة كيك بوكسينج وبوكسينج</option>
+                  <option value="تحليل الاستشفاء والإرهاق والسبارينج">تحليل الاستشفاء والإرهاق والسبارينج</option>
+                  <option value="تعديل جدول الأكل والسعرات">تعديل جدول الأكل والسعرات</option>
+                </select>
+              </div>
+              <div>
+                <label style="display:flex; align-items:center; gap:8px; margin-top:24px; cursor:pointer;">
+                  <input type="checkbox" id="aiIncludeContext" checked style="width:auto;" />
+                  <span>إرفاق سياق تماريني ووجباتي الحالية تلقائياً</span>
+                </label>
+              </div>
+            </div>
+            <div style="margin-top:10px;">
+              <label for="aiStudioPrompt">اكتب سؤالك أو تفاصيل حالتك</label>
+              <textarea id="aiStudioPrompt" placeholder="مثال: رتّب لي تمرين بكرة بناءً على التمارين الموجودة عندي مع مراعاة سعراتي اليومية"></textarea>
+            </div>
+            <div class="row">
+              <button class="btn-primary" onclick="runAiStudio()">إرسال للمساعد الذكي</button>
+              <span id="aiStudioStatus" class="muted"></span>
+            </div>
+            <div id="aiStudioOutput" class="ai-box">الرد سيظهر هنا...</div>
+          </div>
+        </section>
+
+        <!-- 5. Announcements -->
+        <section id="view-announcements" class="view">
+          <div class="card">
+            <h2>التنبيهات والإعلانات وتأجيل الحصص</h2>
+            <div id="announcementsFeed"></div>
+          </div>
+        </section>
+
+        <!-- 6. Captain Auth -->
+        <section id="view-captain-auth" class="view">
+          <div class="card">
+            <h2>وضع الكابتن</h2>
+            <p class="muted">
+              وضع الكابتن يفصل أدوات الإدارة والمشتركين وتوليد الأكواد والإعلانات عن واجهة المتدرب العادية.
+            </p>
+            <div id="captainSessionBox"></div>
+          </div>
+        </section>
+
+        <!-- 7. Subscribers & Codes (Captain Only) -->
+        <section id="view-subscribers" class="view">
+          <div class="card" data-requires-captain="true">
+            <h2>إضافة مشترك وتوليد كود دخول</h2>
+            <div class="grid-4">
+              <div>
+                <label for="subName">اسم المشترك</label>
+                <input id="subName" placeholder="مثال: كريم حسن" />
+              </div>
+              <div>
+                <label for="subPlan">الباقة / الاشتراك</label>
+                <input id="subPlan" placeholder="مثال: كيك بوكس + تغذية (شهر)" />
+              </div>
+              <div>
+                <label for="subStart">تاريخ الاشتراك</label>
+                <input id="subStart" type="date" />
+              </div>
+              <div>
+                <label for="subEnd">تاريخ الانتهاء</label>
+                <input id="subEnd" type="date" />
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn-primary" onclick="addSubscriber()">إضافة مشترك وتوليد كود</button>
+              <span id="subFormMsg" class="muted"></span>
+            </div>
+          </div>
+
+          <div class="card" data-requires-captain="true">
+            <h2>سجل المشتركين وتواريخ الاشتراك</h2>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>الاسم</th>
+                    <th>الباقة</th>
+                    <th>تاريخ البدء</th>
+                    <th>تاريخ الانتهاء</th>
+                    <th>كود الدخول</th>
+                    <th>الحالة</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="subscribersTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. Captain Tools (Captain Only) -->
+        <section id="view-captain-tools" class="view">
+          <div class="card" data-requires-captain="true">
+            <h2>نشر إعلان أو تنبيه تأجيل حصة للمتدربين</h2>
+            <div class="grid-2">
+              <div>
+                <label for="annType">نوع التنبيه</label>
+                <select id="annType">
+                  <option value="إعلان أكاديمية">إعلان أكاديمية</option>
+                  <option value="تأجيل / تعديل موعد حصة">تأجيل / تعديل موعد حصة</option>
+                  <option value="تنبيه غذائي / تدريبي">تنبيه غذائي / تدريبي</option>
+                </select>
+              </div>
+              <div>
+                <label for="annTitle">عنوان التنبيه</label>
+                <input id="annTitle" placeholder="مثال: تأجيل حصة الكيك بوكسينج المسائية" />
+              </div>
+            </div>
+            <div style="margin-top:10px;">
+              <label for="annBody">تفاصيل التنبيه</label>
+              <textarea id="annBody" placeholder="اكتب التفاصيل التي ستظهر للمشتركين في التطبيق..."></textarea>
+            </div>
+            <div class="row">
+              <button class="btn-primary" onclick="publishAnnouncement()">نشر التنبيه</button>
+              <span id="annFormMsg" class="muted"></span>
+            </div>
+          </div>
+
+          <!-- AI Captain Analyzer & Generator -->
+          <div class="card" data-requires-captain="true">
+            <h2>مساعد الكابتن الذكي (توليد أنظمة + تحليل المشتركين)</h2>
+            <p class="muted">يولّد خطة تدريب وتغذية مخصصة أو يحلّل التزام وحالة المشتركين والتمارين باستخدام الذكاء الاصطناعي عبر الووركر.</p>
+            <div class="grid-2">
+              <div>
+                <label for="capAiTask">المهمة المطلوبة</label>
+                <select id="capAiTask">
+                  <option value="توليد نظام تدريب وتغذية كامل لمشترك">توليد نظام تدريب وتغذية كامل لمشترك</option>
+                  <option value="تحليل قائمة المشتركين وتنبيهات التجديد">تحليل قائمة المشتركين وتنبيهات التجديد</option>
+                  <option value="صياغة إعلان أو رسالة متابعة تحفيزية للمتدربين">صياغة إعلان أو رسالة متابعة تحفيزية للمتدربين</option>
+                </select>
+              </div>
+              <div>
+                <label for="capAiSubSelect">اختر مشتركاً (اختياري)</label>
+                <select id="capAiSubSelect"></select>
+              </div>
+            </div>
+            <div style="margin-top:10px;">
+              <label for="capAiNotes">تفاصيل إضافية (الوزن، الهدف، عدد الأيام، الإصابات...)</label>
+              <textarea id="capAiNotes" placeholder="مثال: وزن 78 كجم، يتمرن كيك بوكس 3 أيام وجيم يومين، الهدف تنشيف وتجهيز سبارينج"></textarea>
+            </div>
+            <div class="row">
+              <button class="btn-primary" onclick="runCaptainAi()">تشغيل الذكاء الاصطناعي للكابتن</button>
+              <span id="capAiStatus" class="muted"></span>
+            </div>
+            <div id="capAiOutput" class="ai-box">ستظهر النتيجة هنا...</div>
+          </div>
+
+          <div class="card" data-requires-captain="true">
+            <h2>تغيير كلمة مرور الكابتن</h2>
+            <div class="grid-2">
+              <div>
+                <label for="newCaptainPass">كلمة المرور الجديدة</label>
+                <input id="newCaptainPass" type="password" placeholder="أدخل كلمة مرور جديدة (6 أحرف فأكثر)" />
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn-secondary" onclick="updateCaptainPassword()">حفظ كلمة المرور الجديدة</button>
+              <span id="passChangeMsg" class="muted"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. Settings -->
+        <section id="view-settings" class="view">
+          <div class="card">
+            <h2>إعدادات Cloudflare Worker (بدون مفاتيح API في الواجهة)</h2>
+            <div class="grid-2">
+              <div>
+                <label for="cfgWorkerUrl">رابط Cloudflare Worker</label>
+                <input id="cfgWorkerUrl" value="https://shiny-bar-2f21.alihani8131.workers.dev" />
+              </div>
+              <div>
+                <label for="cfgModel">الموديل</label>
+                <select id="cfgModel">
+                  <option value="auto">تلقائي (Groq ← Gemini ← OpenRouter)</option>
+                  <option value="llama-3.3-70b-versatile">Groq — llama-3.3-70b-versatile</option>
+                  <option value="gemini-2.5-flash">Gemini — gemini-2.5-flash</option>
+                  <option value="openrouter/free">OpenRouter — openrouter/free</option>
+                </select>
+              </div>
+            </div>
+            <div class="row">
+              <button class="btn-primary" onclick="saveWorkerConfig()">حفظ إعدادات الووركر</button>
+              <button class="btn-secondary" onclick="checkWorkerHealth()">فحص اتصال الووركر</button>
+              <span id="cfgMsg" class="muted"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>النسخ الاحتياطي واستعادة البيانات (JSON)</h2>
+            <p class="muted">تصدير أو استيراد كافة التمارين، الوجبات، المشتركين، والإعلانات.</p>
+            <div class="row">
+              <button class="btn-secondary" onclick="exportBackup()">تصدير نسخة احتياطية</button>
+              <button class="btn-secondary" onclick="document.getElementById('importFileInput').click()">استيراد نسخة احتياطية</button>
+              <input type="file" id="importFileInput" accept=".json" style="display:none;" onchange="importBackup(event)" />
+              <button class="btn-danger" onclick="resetAllData()">إعادة ضبط المصنع</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_WORKER = "https://shiny-bar-2f21.alihani8131.workers.dev";
+    const STORAGE_KEY = "muhkam_wolf_full_v2";
+    const DEFAULT_CAPTAIN_PLAIN = "WOLF-CAPTAIN-2026";
+    // Precomputed SHA-256 hex for "WOLF-CAPTAIN-2026"
+    const DEFAULT_CAPTAIN_HASH = "6a235e905e3a42a9d16be732b36345d01b4a69bb219b8a1d782b778328335398";
+
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    const addDaysStr = (days) => {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.toISOString().slice(0, 10);
+    };
+
+    function escHtml(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(raw) {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      try {
+        const u = new URL(s);
+        if (u.protocol === "https:" || u.protocol === "http:") return u.href;
+      } catch (_) {}
+      return "";
+    }
+
+    async function sha256Hex(str) {
+      const buf = new TextEncoder().encode(String(str));
+      const hash = await crypto.subtle.digest("SHA-256", buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    const defaultState = () => ({
+      workerUrl: DEFAULT_WORKER,
+      model: "auto",
+      captainPassHash: DEFAULT_CAPTAIN_HASH,
+      isCaptain: false,
+      activeMemberCode: "",
+      nutrition: {
+        targetCals: 2250,
+        targetProtein: 165,
+        goal: "تنشيف مع الحفاظ على الكتلة العضلية",
+        meals: [
+          { id: 1, name: "فطور: بيض + شوفان", cals: 520, protein: 32, time: "الصباح" },
+          { id: 2, name: "غداء: دجاج مشوي + أرز + سلطة", cals: 740, protein: 58, time: "بعد الظهر" }
+        ]
+      },
+      workouts: [
+        {
+          id: 1,
+          title: "إحماء وحبل قفز + ظل الملاكمة",
+          sport: "بوكسينج",
+          rounds: "3 جولات × 3 دقائق",
+          video: "",
+          notes: "تركيز على حركة القدمين والاتزان"
+        },
+        {
+          id: 2,
+          title: "مجموعات لكمات + ركلة أمامية ودائرية",
+          sport: "كيك بوكسينج",
+          rounds: "5 جولات × 3 دقائق",
+          video: "",
+          notes: "إرجاع الرجل بسرعة بعد كل ركلة"
+        }
+      ],
+      subscribers: [
+        {
+          id: 1,
+          name: "مشترك تجريبي",
+          plan: "اشتراك شهري - كيك بوكس وتغذية",
+          startDate: todayStr(),
+          endDate: addDaysStr(30),
+          code: "WOLF-2026",
+          active: true
+        }
+      ],
+      announcements: [
+        {
+          id: 1,
+          type: "إعلان أكاديمية",
+          title: "مرحباً بكم في منصة مُحْكَم | The Wolf Academy",
+          body: "تابع تمارينك، سجل وجباتك اليومية، وتواصل مع المساعد الذكي المرتبط بخطتك.",
+          date: todayStr()
+        }
+      ]
+    });
+
+    let S = loadState();
+    let LAST_ERR = "";
+    let editingWorkoutId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          captainPassHash: parsed.captainPassHash || DEFAULT_CAPTAIN_HASH,
+          nutrition: { ...defaultState().nutrition, ...(parsed.nutrition || {}) }
+        };
+      } catch (_) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+      refreshAllUI();
+    }
+
+    // Gate & Session
+    function initGate() {
+      const overlay = document.getElementById("gateOverlay");
+      overlay.style.display = (S.activeMemberCode || S.isCaptain) ? "none" : "flex";
+    }
+
+    async function verifyGateCode() {
+      const rawInput = document.getElementById("gateCodeInput").value.trim();
+      const msg = document.getElementById("gateMsg");
+      if (!rawInput) {
+        msg.textContent = "يرجى إدخال كود التفعيل أولاً.";
+        return;
+      }
+      const h = await sha256Hex(rawInput);
+      if (h === S.captainPassHash) {
+        S.isCaptain = true;
+        S.activeMemberCode = "CAPTAIN";
+        msg.textContent = "";
+        saveState();
+        initGate();
+        switchView("subscribers");
+        return;
+      }
+      const code = rawInput.toUpperCase();
+      const sub = S.subscribers.find(x => String(x.code || "").toUpperCase() === code);
+      if (!sub || !sub.active) {
+        msg.textContent = "الكود غير صحيح أو غير مفعّل.";
+        return;
+      }
+      if (sub.endDate && sub.endDate < todayStr()) {
+        msg.textContent = "انتهت صلاحية هذا الكود بتاريخ " + sub.endDate + ".";
+        return;
+      }
+      S.activeMemberCode = sub.code;
+      msg.textContent = "";
+      saveState();
+      initGate();
+    }
+
+    function demoAccess() {
+      document.getElementById("gateCodeInput").value = "WOLF-2026";
+      verifyGateCode();
+    }
+
+    function lockAppSession() {
+      S.activeMemberCode = "";
+      S.isCaptain = false;
+      saveState();
+      initGate();
+    }
+
+    // Navigation & Sidebar
+    function toggleSidebar(force) {
+      const sb = document.getElementById("sidebar");
+      const bd = document.getElementById("sideBackdrop");
+      const open = typeof force === "boolean" ? force : !sb.classList.contains("open");
+      sb.classList.toggle("open", open);
+      bd.classList.toggle("show", open);
+    }
+
+    const VIEW_TITLES = {
+      dashboard: "الرئيسية والمتابعة",
+      workouts: "التمارين والفيديوهات",
+      nutrition: "التغذية والسعرات",
+      "ai-studio": "المساعد الذكي المتكامل",
+      announcements: "التنبيهات والإعلانات",
+      "captain-auth": "دخول وضع الكابتن",
+      subscribers: "المشتركون والأكواد",
+      "captain-tools": "أدوات الكابتن والمحتوى",
+      settings: "إعدادات الووركر والحفظ"
+    };
+
+    const CAPTAIN_VIEWS = new Set(["subscribers", "captain-tools"]);
+
+    function switchView(viewName) {
+      if (CAPTAIN_VIEWS.has(viewName) && !S.isCaptain) {
+        viewName = "captain-auth";
+      }
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
+
+      const el = document.getElementById("view-" + viewName);
+      if (el) el.classList.add("active");
+      document.getElementById("pageTitle").textContent = VIEW_TITLES[viewName] || "مُحْكَم";
+      toggleSidebar(false);
+    }
+
+    // Captain Auth
+    async function loginCaptain() {
+      const input = document.getElementById("captainPassInput");
+      const pass = input ? input.value.trim() : "";
+      const msg = document.getElementById("captainAuthMsg");
+      const h = await sha256Hex(pass);
+      if (h === S.captainPassHash) {
+        S.isCaptain = true;
+        S.activeMemberCode = S.activeMemberCode || "CAPTAIN";
+        saveState();
+        switchView("subscribers");
+      } else if (msg) {
+        msg.textContent = "كلمة مرور الكابتن غير صحيحة.";
+      }
+    }
+
+    function logoutCaptain() {
+      S.isCaptain = false;
+      saveState();
+      switchView("dashboard");
+    }
+
+    async function updateCaptainPassword() {
+      const np = document.getElementById("newCaptainPass").value.trim();
+      const msg = document.getElementById("passChangeMsg");
+      if (np.length < 6) {
+        msg.textContent = "اختر كلمة مرور لا تقل عن 6 أحرف/رموز.";
+        msg.className = "muted err-txt";
+        return;
+      }
+      S.captainPassHash = await sha256Hex(np);
+      document.getElementById("newCaptainPass").value = "";
+      saveState();
+      msg.textContent = "تم تحديث كلمة مرور الكابتن بنجاح.";
+      msg.className = "muted ok-txt";
+    }
+
+    // Worker-only AI caller
+    async function callWorkerAI(promptText, jsonMode = false) {
+      const url = String(S.workerUrl || DEFAULT_WORKER).trim();
+      const model = String(S.model || "gemini-2.5-flash").trim();
+      LAST_ERR = "";
+      if (!url) {
+        LAST_ERR = "رابط الـ Cloudflare Worker غير مضبوط";
+        return null;
+      }
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model,
+            jsonMode,
+            parts: [{ text: promptText }]
+          })
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data || data.ok === false) {
+          LAST_ERR = data?.error || `HTTP ${res.status}`;
+          return null;
+        }
+        return String(data.text || "").trim();
+      } catch (e) {
+        LAST_ERR = e.message;
+        return null;
+      }
+    }
+
+    async function checkWorkerHealth() {
+      const badge = document.getElementById("workerStatusBadge");
+      const url = String(S.workerUrl || DEFAULT_WORKER).trim();
+      badge.textContent = "جارٍ فحص الووركر...";
+      badge.className = "badge";
+      try {
+        const r = await fetch(url, { method: "GET" });
+        const d = await r.json();
+        if (r.ok && d.ok) {
+          const keys = d.configured || {};
+          const anyKey = keys.gemini || keys.openrouter || keys.groq;
+          badge.textContent = anyKey ? "الووركر متصل ✓" : "الووركر متصل (أضف مفاتيح API في Secrets)";
+          badge.className = anyKey ? "badge ok" : "badge warn";
+        } else {
+          badge.textContent = "الووركر غير جاهز";
+          badge.className = "badge err";
+        }
+      } catch (_) {
+        badge.textContent = "تعذر الوصول للووركر";
+        badge.className = "badge err";
+      }
+    }
+
+    // Workouts CRUD + Edit
+    function saveWorkout() {
+      const title = document.getElementById("wTitle").value.trim();
+      const sport = document.getElementById("wSport").value;
+      const rounds = document.getElementById("wRounds").value.trim();
+      const rawVideo = document.getElementById("wVideo").value.trim();
+      const notes = document.getElementById("wNotes").value.trim();
+      const msg = document.getElementById("workoutFormMsg");
+
+      if (!title) {
+        msg.textContent = "اكتب اسم التمرين أولاً.";
+        msg.className = "muted err-txt";
+        return;
+      }
+      const checkedUrl = rawVideo ? safeUrl(rawVideo) : "";
+      if (rawVideo && !checkedUrl) {
+        msg.textContent = "رابط الفيديو يجب أن يبدأ بـ https:// أو http://";
+        msg.className = "muted err-txt";
+        return;
+      }
+
+      if (editingWorkoutId !== null) {
+        const idx = S.workouts.findIndex(w => w.id === editingWorkoutId);
+        if (idx !== -1) {
+          S.workouts[idx] = { ...S.workouts[idx], title, sport, rounds, video: checkedUrl, notes };
+        }
+        msg.textContent = "تم تحديث التمرين ✓";
+      } else {
+        S.workouts.unshift({ id: Date.now(), title, sport, rounds, video: checkedUrl, notes });
+        msg.textContent = "تم حفظ التمرين ✓";
+      }
+      msg.className = "muted ok-txt";
+      clearWorkoutForm(false);
+      saveState();
+    }
+
+    function startEditWorkout(id) {
+      const w = S.workouts.find(x => x.id === id);
+      if (!w) return;
+      editingWorkoutId = w.id;
+      document.getElementById("wTitle").value = w.title || "";
+      document.getElementById("wSport").value = w.sport || "كيك بوكسينج";
+      document.getElementById("wRounds").value = w.rounds || "";
+      document.getElementById("wVideo").value = w.video || "";
+      document.getElementById("wNotes").value = w.notes || "";
+      document.getElementById("workoutFormTitle").textContent = "تعديل تمرين حالي";
+      document.getElementById("saveWorkoutBtn").textContent = "تحديث التمرين";
+      document.getElementById("wTitle").focus();
+    }
+
+    function clearWorkoutForm(clearMsg = true) {
+      editingWorkoutId = null;
+      document.getElementById("wTitle").value = "";
+      document.getElementById("wRounds").value = "";
+      document.getElementById("wVideo").value = "";
+      document.getElementById("wNotes").value = "";
+      document.getElementById("workoutFormTitle").textContent = "إضافة تمرين يدوي";
+      document.getElementById("saveWorkoutBtn").textContent = "حفظ التمرين";
+      if (clearMsg) document.getElementById("workoutFormMsg").textContent = "";
+    }
+
+    function deleteWorkout(id) {
+      if (editingWorkoutId === id) clearWorkoutForm();
+      S.workouts = S.workouts.filter(w => w.id !== id);
+      saveState();
+    }
+
+    function renderWorkouts() {
+      const filter = document.getElementById("filterSport").value;
+      const list = document.getElementById("workoutsList");
+      const items = filter === "الكل" ? S.workouts : S.workouts.filter(w => w.sport === filter);
+      if (!items.length) {
+        list.innerHTML = '<p class="muted">لا توجد تمارين مطابقة للتصنيف الحالي.</p>';
+        return;
+      }
+      list.innerHTML = items.map(w => {
+        const vid = safeUrl(w.video);
+        return `
+          <div class="list-item">
+            <div>
+              <strong>${escHtml(w.title)}</strong> <span class="badge">${escHtml(w.sport)}</span>
+              ${w.rounds ? `<div class="muted">الجولات/المدة: ${escHtml(w.rounds)}</div>` : ""}
+              ${w.notes ? `<div class="muted">ملاحظات: ${escHtml(w.notes)}</div>` : ""}
+              ${vid ? `<div style="margin-top:4px;"><a href="${escHtml(vid)}" target="_blank" rel="noopener noreferrer">▶ فتح رابط الفيديو</a></div>` : ""}
+            </div>
+            <div class="row" style="margin-top:0;">
+              <button class="btn-secondary btn-sm" onclick="startEditWorkout(${w.id})">تعديل</button>
+              <button class="btn-danger" onclick="deleteWorkout(${w.id})">حذف</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Nutrition CRUD & AI
+    function updateNutritionTargets() {
+      S.nutrition.targetCals = Math.max(500, Number(document.getElementById("nutDailyTarget").value) || 2250);
+      S.nutrition.targetProtein = Math.max(10, Number(document.getElementById("nutProteinTarget").value) || 165);
+      S.nutrition.goal = document.getElementById("nutGoalSelect").value;
+      saveState();
+    }
+
+    function addMealEntry() {
+      const name = document.getElementById("mealName").value.trim();
+      const cals = Number(document.getElementById("mealCals").value) || 0;
+      const protein = Number(document.getElementById("mealProtein").value) || 0;
+      const time = document.getElementById("mealTime").value.trim();
+      if (!name || cals <= 0) return;
+      S.nutrition.meals.unshift({ id: Date.now(), name, cals, protein, time });
+      document.getElementById("mealName").value = "";
+      document.getElementById("mealCals").value = "";
+      document.getElementById("mealProtein").value = "";
+      document.getElementById("mealTime").value = "";
+      saveState();
+    }
+
+    function deleteMeal(id) {
+      S.nutrition.meals = S.nutrition.meals.filter(m => m.id !== id);
+      saveState();
+    }
+
+    function renderMeals() {
+      const el = document.getElementById("mealsList");
+      if (!S.nutrition.meals.length) {
+        el.innerHTML = '<p class="muted">لم يتم تسجيل وجبات اليوم بعد.</p>';
+        return;
+      }
+      el.innerHTML = S.nutrition.meals.map(m => `
+        <div class="list-item">
+          <div>
+            <strong>${escHtml(m.name)}</strong>
+            <div class="muted">${Number(m.cals || 0)} kcal • ${Number(m.protein || 0)}g بروتين ${m.time ? `• ${escHtml(m.time)}` : ""}</div>
+          </div>
+          <button class="btn-danger" onclick="deleteMeal(${m.id})">حذف</button>
+        </div>
+      `).join("");
+    }
+
+    async function askAiMealReview() {
+      const box = document.getElementById("aiMealReviewBox");
+      box.style.display = "block";
+      box.textContent = "جارٍ تحليل وجباتك اليومية...";
+      const totalCals = S.nutrition.meals.reduce((a, b) => a + Number(b.cals || 0), 0);
+      const totalP = S.nutrition.meals.reduce((a, b) => a + Number(b.protein || 0), 0);
+      const prompt = `أنت أخصائي تغذية رياضية لرياضات القتال.
+الهدف: ${S.nutrition.goal}
+السعرات المستهدفة: ${S.nutrition.targetCals} kcal | المسجل: ${totalCals} kcal
+البروتين المستهدف: ${S.nutrition.targetProtein}g | المسجل: ${totalP}g
+الوجبات: ${JSON.stringify(S.nutrition.meals)}
+قيّم اليوم باختصار وقدم توصية عملية لباقي اليوم بالعربية.`;
+      const ans = await callWorkerAI(prompt, false);
+      box.textContent = ans || ("تعذر الحصول على رد: " + LAST_ERR);
+    }
+
+    async function generateAiNutritionPlan() {
+      const notes = document.getElementById("nutCustomNotes").value.trim();
+      const status = document.getElementById("nutAiStatus");
+      const out = document.getElementById("nutAiOutput");
+      status.textContent = "جارٍ التوليد...";
+      const prompt = `صمّم خطة وجبات يومية دقيقة ومرتبة بالجرامات:
+- السعرات: ${S.nutrition.targetCals} kcal
+- البروتين المستهدف: ${S.nutrition.targetProtein}g
+- الهدف: ${S.nutrition.goal}
+- ملاحظات إضافية: ${notes || "لا يوجد"}
+اكتب الرد بالعربية بشكل واضح ومباشر.`;
+      const ans = await callWorkerAI(prompt, false);
+      if (ans) {
+        out.textContent = ans;
+        status.textContent = "تم ✓";
+        status.className = "muted ok-txt";
+      } else {
+        out.textContent = "خطأ: " + LAST_ERR;
+        status.textContent = "فشل";
+        status.className = "muted err-txt";
+      }
+    }
+
+    // AI Studio
+    async function runAiStudio() {
+      const mode = document.getElementById("aiModeSelect").value;
+      const userPrompt = document.getElementById("aiStudioPrompt").value.trim();
+      const withCtx = document.getElementById("aiIncludeContext").checked;
+      const status = document.getElementById("aiStudioStatus");
+      const out = document.getElementById("aiStudioOutput");
+      if (!userPrompt) {
+        status.textContent = "اكتب سؤالك أولاً.";
+        return;
+      }
+      status.textContent = "جارٍ المعالجة...";
+      let fullPrompt = `المسار المطلوب: ${mode}
+سؤال المتدرب: ${userPrompt}`;
+      if (withCtx) {
+        fullPrompt += `
+
+[بيانات المتدرب الحالية]
+- التمارين المسجلة: ${JSON.stringify(S.workouts.slice(0, 8))}
+- هدف التغذية: ${S.nutrition.goal} (${S.nutrition.targetCals} kcal, بروتين ${S.nutrition.targetProtein}g)
+- وجبات اليوم: ${JSON.stringify(S.nutrition.meals)}`;
+      }
+      const ans = await callWorkerAI(fullPrompt, false);
+      if (ans) {
+        out.textContent = ans;
+        status.textContent = "تم ✓";
+        status.className = "muted ok-txt";
+      } else {
+        out.textContent = "خطأ: " + LAST_ERR;
+        status.textContent = "فشل";
+        status.className = "muted err-txt";
+      }
+    }
+
+    async function generateDailyAiBrief() {
+      const box = document.getElementById("dashAiBrief");
+      box.textContent = "جارٍ إعداد ملخص اليوم...";
+      const totalCals = S.nutrition.meals.reduce((a, b) => a + Number(b.cals || 0), 0);
+      const ans = await callWorkerAI(
+        `أعطِ ملخصاً قصيراً جداً (4-5 نقاط) لمتدرب كيك بوكسينج وبوكس:
+- سعرات اليوم: ${totalCals} من ${S.nutrition.targetCals} kcal
+- الهدف: ${S.nutrition.goal}
+- عدد التمارين المتاحة: ${S.workouts.length}
+اكتب بالعربية وبأسلوب محفز وعملي.`,
+        false
+      );
+      box.textContent = ans || ("تعذر التوليد: " + LAST_ERR);
+    }
+
+    // Subscribers & Codes
+    function addSubscriber() {
+      const name = document.getElementById("subName").value.trim();
+      const plan = document.getElementById("subPlan").value.trim() || "اشتراك تدريبي";
+      const startDate = document.getElementById("subStart").value || todayStr();
+      const endDate = document.getElementById("subEnd").value || addDaysStr(30);
+      const msg = document.getElementById("subFormMsg");
+      if (!name) {
+        msg.textContent = "أدخل اسم المشترك أولاً.";
+        msg.className = "muted err-txt";
+        return;
+      }
+      const code = "WOLF-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+      S.subscribers.unshift({ id: Date.now(), name, plan, startDate, endDate, code, active: true });
+      document.getElementById("subName").value = "";
+      document.getElementById("subPlan").value = "";
+      msg.textContent = "تمت إضافة المشترك وتوليد الكود: " + code;
+      msg.className = "muted ok-txt";
+      saveState();
+    }
+
+    function toggleSubActive(id) {
+      const s = S.subscribers.find(x => x.id === id);
+      if (s) {
+        s.active = !s.active;
+        saveState();
+      }
+    }
+
+    function deleteSubscriber(id) {
+      S.subscribers = S.subscribers.filter(x => x.id !== id);
+      saveState();
+    }
+
+    function renderSubscribers() {
+      const tbody = document.getElementById("subscribersTbody");
+      if (!S.subscribers.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="muted">لا يوجد مشتركون مسجلون.</td></tr>';
+        return;
+      }
+      const now = todayStr();
+      tbody.innerHTML = S.subscribers.map(s => {
+        const expired = s.endDate && s.endDate < now;
+        const statusBadge = !s.active
+          ? '<span class="badge err">موقوف</span>'
+          : expired
+            ? '<span class="badge warn">منتهي</span>'
+            : '<span class="badge ok">نشط</span>';
+        return `
+          <tr>
+            <td><strong>${escHtml(s.name)}</strong></td>
+            <td>${escHtml(s.plan)}</td>
+            <td>${escHtml(s.startDate || "-")}</td>
+            <td>${escHtml(s.endDate || "-")}</td>
+            <td><code>${escHtml(s.code)}</code></td>
+            <td>${statusBadge}</td>
+            <td>
+              <button class="btn-secondary btn-sm" onclick="toggleSubActive(${s.id})">${s.active ? "إيقاف" : "تفعيل"}</button>
+              <button class="btn-danger btn-sm" onclick="deleteSubscriber(${s.id})">حذف</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // Announcements
+    function publishAnnouncement() {
+      const type = document.getElementById("annType").value;
+      const title = document.getElementById("annTitle").value.trim();
+      const body = document.getElementById("annBody").value.trim();
+      const msg = document.getElementById("annFormMsg");
+      if (!title || !body) {
+        msg.textContent = "اكتب عنوان التنبيه وتفاصيله.";
+        msg.className = "muted err-txt";
+        return;
+      }
+      S.announcements.unshift({ id: Date.now(), type, title, body, date: todayStr() });
+      document.getElementById("annTitle").value = "";
+      document.getElementById("annBody").value = "";
+      msg.textContent = "";
+      saveState();
+      switchView("announcements");
+    }
+
+    function deleteAnnouncement(id) {
+      S.announcements = S.announcements.filter(a => a.id !== id);
+      saveState();
+    }
+
+    function renderAnnouncements() {
+      const feed = document.getElementById("announcementsFeed");
+      const dash = document.getElementById("dashAnnouncements");
+      if (!S.announcements.length) {
+        feed.innerHTML = '<p class="muted">لا توجد تنبيهات حالياً.</p>';
+        dash.innerHTML = '<p class="muted">لا توجد تنبيهات حالياً.</p>';
+        return;
+      }
+      feed.innerHTML = S.announcements.map(a => `
+        <div class="list-item">
+          <div>
+            <span class="badge warn">${escHtml(a.type)}</span> <span class="muted">${escHtml(a.date)}</span>
+            <h3 style="margin-top:6px;">${escHtml(a.title)}</h3>
+            <div>${escHtml(a.body)}</div>
+          </div>
+          ${S.isCaptain ? `<button class="btn-danger btn-sm" onclick="deleteAnnouncement(${a.id})">حذف</button>` : ""}
+        </div>
+      `).join("");
+
+      dash.innerHTML = S.announcements.slice(0, 3).map(a => `
+        <div class="list-item">
+          <div>
+            <span class="badge warn">${escHtml(a.type)}</span>
+            <div style="font-weight:700; margin-top:4px;">${escHtml(a.title)}</div>
+            <div class="muted">${escHtml(a.body)}</div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Settings & Backup
+    function saveWorkerConfig() {
+      S.workerUrl = document.getElementById("cfgWorkerUrl").value.trim() || DEFAULT_WORKER;
+      S.model = document.getElementById("cfgModel").value;
+      saveState();
+      document.getElementById("cfgMsg").textContent = "تم حفظ إعدادات الووركر ✓";
+      document.getElementById("cfgMsg").className = "muted ok-txt";
+      checkWorkerHealth();
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `muhkam-backup-${todayStr()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || "{}"));
+          S = {
+            ...defaultState(),
+            ...data,
+            captainPassHash: data.captainPassHash || S.captainPassHash || DEFAULT_CAPTAIN_HASH,
+            nutrition: { ...defaultState().nutrition, ...(data.nutrition || {}) }
+          };
+          saveState();
+          initGate();
+          alert("تم استيراد النسخة الاحتياطية بنجاح.");
+        } catch (_) {
+          alert("تعذر قراءة ملف النسخة الاحتياطية.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllData() {
+      if (!confirm("هل أنت متأكد من إعادة ضبط كافة البيانات إلى الإعدادات الافتراضية؟")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      S = defaultState();
+      editingWorkoutId = null;
+      saveState();
+      initGate();
+    }
+
+    async function runCaptainAi() {
+      const task = document.getElementById("capAiTask").value;
+      const subId = document.getElementById("capAiSubSelect").value;
+      const notes = document.getElementById("capAiNotes").value.trim();
+      const status = document.getElementById("capAiStatus");
+      const out = document.getElementById("capAiOutput");
+      const selectedSub = S.subscribers.find(s => String(s.id) === String(subId));
+      status.textContent = "جارٍ المعالجة...";
+      const prompt = `أنت مساعد ذكي لكابتن أكاديمية بوكس وكيك بوكسينج (The Wolf Academy).
+المهمة: ${task}
+المشترك المحدد: ${selectedSub ? JSON.stringify(selectedSub) : "عام / جميع المشتركين"}
+عدد المشتركين الحاليين: ${S.subscribers.length}
+ملخص التمارين المتاحة: ${JSON.stringify(S.workouts.slice(0, 6))}
+ملاحظات الكابتن: ${notes || "لا يوجد"}
+اكتب رداً عملياً ومنظماً بالعربية.`;
+      const ans = await callWorkerAI(prompt, false);
+      if (ans) {
+        out.textContent = ans;
+        status.textContent = "تم ✓";
+        status.className = "muted ok-txt";
+      } else {
+        out.textContent = "خطأ: " + LAST_ERR;
+        status.textContent = "فشل";
+        status.className = "muted err-txt";
+      }
+    }
+
+    function syncCapAiSubs() {
+      const sel = document.getElementById("capAiSubSelect");
+      if (!sel) return;
+      const cur = sel.value;
+      sel.innerHTML = '<option value="">عام (بدون مشترك محدد)</option>' +
+        S.subscribers.map(s => `<option value="${s.id}">${escHtml(s.name)} — ${escHtml(s.plan)}</option>`).join("");
+      sel.value = cur;
+    }
+
+    let lastCaptainRender = null;
+    function renderCaptainSessionBox() {
+      if (lastCaptainRender === S.isCaptain) return;
+      lastCaptainRender = S.isCaptain;
+      const capSessionBox = document.getElementById("captainSessionBox");
+      if (S.isCaptain) {
+        capSessionBox.innerHTML = `
+          <div class="badge ok" style="margin-bottom:10px;">أنت الآن داخل وضع الكابتن ✓</div>
+          <div class="row">
+            <button class="btn-primary" onclick="switchView('subscribers')">إدارة المشتركين والأكواد</button>
+            <button class="btn-secondary" onclick="switchView('captain-tools')">نشر إعلان / تغيير كلمة المرور</button>
+            <button class="btn-danger" onclick="logoutCaptain()">الخروج من وضع الكابتن</button>
+          </div>
+        `;
+      } else {
+        capSessionBox.innerHTML = `
+          <div class="grid-2">
+            <div>
+              <label for="captainPassInput">كلمة مرور الكابتن</label>
+              <input id="captainPassInput" type="password" placeholder="أدخل كلمة مرور الكابتن" onkeydown="if(event.key==='Enter') loginCaptain()" />
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn-primary" onclick="loginCaptain()">تفعيل وضع الكابتن</button>
+            <span id="captainAuthMsg" class="muted err-txt"></span>
+          </div>
+        `;
+      }
+    }
+
+    function refreshAllUI() {
+      const lockBadge = document.getElementById("captainLockBadge");
+      lockBadge.textContent = S.isCaptain ? "مفعّل" : "مغلق";
+      lockBadge.className = S.isCaptain ? "badge ok" : "badge warn";
+      renderCaptainSessionBox();
+
+      document.querySelectorAll("[data-requires-captain='true']").forEach(card => {
+        card.style.display = S.isCaptain ? "block" : "none";
+      });
+
+      const activeView = document.querySelector(".view.active");
+      if (activeView && CAPTAIN_VIEWS.has(activeView.id.replace("view-", "")) && !S.isCaptain) {
+        switchView("captain-auth");
+      }
+
+      const memberLabel = document.getElementById("activeMemberLabel");
+      if (S.isCaptain) {
+        memberLabel.textContent = "الوضع الحالي: الكابتن (إدارة كاملة)";
+      } else if (S.activeMemberCode) {
+        const sub = S.subscribers.find(x => x.code === S.activeMemberCode);
+        memberLabel.textContent = `المشترك: ${sub ? sub.name : "مشترك نشط"} (${S.activeMemberCode})`;
+      } else {
+        memberLabel.textContent = "غير مسجل الدخول";
+      }
+
+      const loggedCals = S.nutrition.meals.reduce((a, b) => a + Number(b.cals || 0), 0);
+      const loggedProtein = S.nutrition.meals.reduce((a, b) => a + Number(b.protein || 0), 0);
+      const activeSubs = S.subscribers.filter(s => s.active && (!s.endDate || s.endDate >= todayStr())).length;
+      const pct = Math.min(100, Math.round((loggedCals / Math.max(1, S.nutrition.targetCals)) * 100));
+      const remCals = S.nutrition.targetCals - loggedCals;
+
+      document.getElementById("kpiTargetCals").textContent = `${S.nutrition.targetCals} kcal`;
+      document.getElementById("kpiLoggedCals").textContent = `${loggedCals} kcal`;
+      document.getElementById("kpiCalBar").style.width = `${pct}%`;
+      document.getElementById("kpiWorkoutsCount").textContent = String(S.workouts.length);
+      document.getElementById("kpiSubsCount").textContent = String(activeSubs);
+      document.getElementById("nutSummaryBadge").textContent =
+        `المتبقي: ${remCals} kcal • بروتين ${loggedProtein}/${S.nutrition.targetProtein}g`;
+
+      document.getElementById("nutDailyTarget").value = S.nutrition.targetCals;
+      document.getElementById("nutProteinTarget").value = S.nutrition.targetProtein;
+      document.getElementById("nutGoalSelect").value = S.nutrition.goal;
+      document.getElementById("cfgWorkerUrl").value = S.workerUrl;
+      document.getElementById("cfgModel").value = S.model;
+
+      renderWorkouts();
+      renderMeals();
+      renderSubscribers();
+      renderAnnouncements();
+      syncCapAiSubs();
+    }
+
+    initGate();
+    refreshAllUI();
+    checkWorkerHealth();
+  </script>
+</body>
+</html>
