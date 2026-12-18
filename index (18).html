@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="مُحكَم | THE WOLF" />
+  <title>مُحكَم — أكاديمية الذئب (The Wolf Academy)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-2: #101520;
+      --card: #141a26;
+      --card-2: #1c2434;
+      --border: #2a354b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --cyan: #06b6d4;
+      --radius: 16px;
+      --radius-sm: 11px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.65; padding-bottom: 92px; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(11, 14, 20, 0.94); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      display: grid; place-items: center; font-weight: 900; font-size: 18px; color: #fff;
+      box-shadow: 0 4px 16px rgba(225, 29, 72, 0.35);
+    }
+    .brand h1 { font-size: 16px; font-weight: 900; line-height: 1.15; }
+    .brand small { color: var(--muted); font-size: 11px; display: block; }
+    .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+    }
+    .badge.green { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.45); color: #34d399; }
+    .badge.gold { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.45); color: #fbbf24; }
+    .badge.red { background: rgba(225, 29, 72, 0.14); border-color: rgba(225, 29, 72, 0.45); color: #fb7185; }
+    .badge.cyan { background: rgba(6, 182, 212, 0.14); border-color: rgba(6, 182, 212, 0.45); color: #22d3ee; }
+    .badge.purple { background: rgba(139, 92, 246, 0.14); border-color: rgba(139, 92, 246, 0.45); color: #c4b5fd; }
+
+    /* Broadcast Banner */
+    #broadcastBanner {
+      display: none;
+      margin: 10px 16px 0;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(90deg, rgba(225,29,72,0.22), rgba(245,158,11,0.18));
+      border: 1px solid rgba(245,158,11,0.55);
+      align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      animation: fadeIn 0.3s ease;
+    }
+
+    /* Layout */
+    .layout { display: grid; grid-template-columns: 265px 1fr; gap: 16px; max-width: 1460px; margin: 14px auto; padding: 0 14px; }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed; inset: 0 0 0 auto; width: 280px; z-index: 90;
+        transform: translateX(100%); transition: transform 0.25s ease;
+        border-radius: 0 !important; max-height: 100vh !important;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .menu-btn { display: inline-flex !important; }
+    }
+    .menu-btn { display: none; }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px; position: sticky; top: 76px; max-height: calc(100vh - 96px); overflow-y: auto;
+    }
+    .nav-group { font-size: 11px; font-weight: 800; color: var(--muted); padding: 10px 8px 4px; letter-spacing: 0.4px; }
+    .nav-btn {
+      width: 100%; border: none; background: transparent; color: var(--text);
+      padding: 9px 11px; border-radius: 10px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; font-weight: 700; transition: 0.15s; text-align: right;
+    }
+    .nav-btn:hover { background: var(--card-2); }
+    .nav-btn.active { background: linear-gradient(135deg, rgba(225,29,72,0.22), rgba(245,158,11,0.14)); border: 1px solid rgba(225,29,72,0.45); color: #fff; }
+    .nav-btn .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+
+    /* Panels & Cards */
+    .panel { display: none; animation: fadeIn 0.22s ease; }
+    .panel.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 14px;
+    }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .card-title { font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+    .sub { color: var(--muted); font-size: 12.5px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 780px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+    /* KPI */
+    .kpi { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 13px; }
+    .kpi .label { color: var(--muted); font-size: 11.5px; font-weight: 700; }
+    .kpi .val { font-size: 22px; font-weight: 900; margin-top: 2px; }
+    .progress { height: 9px; background: #0f172a; border-radius: 999px; overflow: hidden; margin-top: 8px; border: 1px solid var(--border); }
+    .progress > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--gold)); border-radius: 999px; transition: width 0.3s ease; }
+
+    /* Forms & Buttons */
+    label { display: block; font-size: 12px; font-weight: 700; color: #cbd5e1; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; background: var(--bg-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 9px 11px; font-size: 13px; outline: none; transition: 0.15s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); box-shadow: 0 0 0 2px rgba(6,182,212,0.18); }
+    textarea { min-height: 78px; resize: vertical; }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 9px 14px; font-size: 12.5px; font-weight: 800;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: 0.15s; color: #fff; background: var(--card-2); border: 1px solid var(--border);
+    }
+    .btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
+    .btn.primary { background: linear-gradient(135deg, var(--accent), #be123c); border-color: transparent; }
+    .btn.gold { background: linear-gradient(135deg, #d97706, var(--gold)); color: #0b0e14; border-color: transparent; }
+    .btn.green { background: linear-gradient(135deg, #059669, var(--green)); border-color: transparent; }
+    .btn.blue { background: linear-gradient(135deg, #2563eb, var(--blue)); border-color: transparent; }
+    .btn.purple { background: linear-gradient(135deg, #7c3aed, var(--purple)); border-color: transparent; }
+    .btn.cyan { background: linear-gradient(135deg, #0891b2, var(--cyan)); color: #06131a; border-color: transparent; }
+    .btn.danger { background: rgba(225,29,72,0.18); border-color: rgba(225,29,72,0.5); color: #fda4af; }
+    .btn.sm { padding: 6px 10px; font-size: 11.5px; }
+
+    /* List items */
+    .item {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 9px;
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    /* Video Library */
+    .video-card {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .video-thumb {
+      height: 148px; background: linear-gradient(135deg, #1e1b4b, #3f1d2e);
+      display: flex; align-items: center; justify-content: center; position: relative;
+      cursor: pointer;
+    }
+    .video-thumb .play {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: rgba(225,29,72,0.92); display: grid; place-items: center;
+      font-size: 20px; box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+    }
+    .video-body { padding: 12px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: #0f172a; color: var(--gold); font-weight: 800; }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(5px);
+      z-index: 120; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: min(560px, 100%); max-height: 90vh; overflow-y: auto;
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 18px;
+    }
+
+    /* Toast */
+    #toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: #0f172a; color: #fff; border: 1px solid var(--gold);
+      padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      z-index: 150; transition: 0.25s ease; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      pointer-events: none; max-width: 92vw; text-align: center;
+    }
+    #toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* Note box */
+    .note {
+      padding: 10px 12px; border-radius: 10px; font-size: 12px;
+      background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.35); color: #cffafe;
+    }
+    .note.warn {
+      background: rgba(245,158,11,0.12); border-color: rgba(245,158,11,0.4); color: #fde68a;
+    }
+    .divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; direction: ltr; display: inline-block; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <button class="btn sm menu-btn" onclick="toggleSidebar()" aria-label="القائمة">☰</button>
+      <div class="brand-logo">W</div>
+      <div>
+        <h1>مُحكَم — أكاديمية الذئب</h1>
+        <small>THE WOLF ACADEMY · تغذية ذكية، بث النادي، وإدارة الصلاحيات</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="fbStatusBadge" class="badge">☁️ وضع محلي</span>
+      <span id="roleBadge" class="badge cyan">👤 وضع المتدرب</span>
+      <button class="btn sm purple" onclick="openModal('dietitianModal')">🥗 بوابة التغذية</button>
+      <button id="authTopBtn" class="btn sm gold" onclick="openModal('ownerModal')">🔑 دخول الكباتن / الإدارة</button>
+      <button id="logoutTopBtn" class="btn sm danger" style="display:none" onclick="staffLogout()">خروج</button>
+    </div>
+  </header>
+
+  <!-- In-app Broadcast Banner -->
+  <div id="broadcastBanner">
+    <div>
+      <strong style="color:#fbbf24">📢 بث مباشر / فيديو جديد للنادي:</strong>
+      <span id="broadcastText"></span>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn sm primary" onclick="goPanel('videos');dismissBroadcast()">مشاهدة الآن</button>
+      <button class="btn sm" onclick="dismissBroadcast()">إخفاء</button>
+    </div>
+  </div>
+
+  <!-- Main Layout -->
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-group">التغذية والذكاء الاصطناعي</div>
+      <button class="nav-btn active" data-panel="dashboard" onclick="goPanel('dashboard')"><span>🏠 اليوم والدايت</span></button>
+      <button class="nav-btn" data-panel="mealai" onclick="goPanel('mealai')"><span>📸 تقدير الوجبة بالصورة (AI)</span><span class="dot"></span></button>
+      <button class="nav-btn" data-panel="plans" onclick="goPanel('plans')"><span>🥗 أنظمة مخصصة (15/30 يوم)</span></button>
+      <button class="nav-btn" data-panel="reminders" onclick="goPanel('reminders')"><span>⏰ تذكيرات المياه والمكملات</span></button>
+
+      <div class="nav-group">النادي وبث الفيديوهات</div>
+      <button class="nav-btn" data-panel="videos" onclick="goPanel('videos')"><span>🎬 مركز بث ومكتبة الفيديوهات</span><span id="newVideoDot" class="dot" style="display:none"></span></button>
+      <button class="nav-btn" data-panel="training" onclick="goPanel('training')"><span>🥊 الكيك بوكسينج والملاكمة</span></button>
+
+      <div class="nav-group">الإدارة والصلاحيات</div>
+      <button class="nav-btn" data-panel="dietitians" onclick="goPanel('dietitians')"><span>🩺 أخصائيو التغذية والاعتماد</span></button>
+      <button class="nav-btn" data-panel="admin" onclick="goPanel('admin')"><span>🛡️ لوحة الإدارة والأكواد</span></button>
+      <button class="nav-btn" data-panel="settings" onclick="goPanel('settings')"><span>⚙️ الإعدادات والمزامنة</span></button>
+    </aside>
+
+    <!-- Content -->
+    <main>
+      <!-- PANEL 1: DASHBOARD -->
+      <section class="panel active" id="panel-dashboard">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🏠 ملخص اليوم الغذائي والرياضي</div>
+              <div class="sub">البيانات تُحفظ محلياً في <span class="mono">localStorage</span> وتُزامن تلقائياً مع Firebase عند تسجيل الدخول.</div>
+            </div>
+            <button class="btn sm cyan" onclick="syncAll()">🔄 مزامنة الآن</button>
+          </div>
+          <div class="grid-4">
+            <div class="kpi">
+              <div class="label">السعرات المسجلة اليوم</div>
+              <div class="val" id="kpiCals">0</div>
+              <div class="sub">الهدف: <span id="kpiCalsGoal">2250</span> سعرة</div>
+              <div class="progress"><div id="barCals" style="width:0%"></div></div>
+            </div>
+            <div class="kpi">
+              <div class="label">البروتين اليوم</div>
+              <div class="val" id="kpiProt">0 جم</div>
+              <div class="sub">الهدف: <span id="kpiProtGoal">160</span> جم</div>
+              <div class="progress"><div id="barProt" style="width:0%;background:linear-gradient(90deg,var(--cyan),var(--green))"></div></div>
+            </div>
+            <div class="kpi">
+              <div class="label">شرب المياه</div>
+              <div class="val" id="kpiWater">0 / 3000 مل</div>
+              <div style="margin-top:6px;display:flex;gap:6px">
+                <button class="btn sm blue" onclick="addWater(250)">+250 مل</button>
+                <button class="btn sm blue" onclick="addWater(500)">+500 مل</button>
+              </div>
+            </div>
+            <div class="kpi">
+              <div class="label">نقاط الالتزام (TP)</div>
+              <div class="val" id="kpiPoints">0</div>
+              <div class="sub">إجمالي وجبات اليوم: <span id="kpiMealsCount">0</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🍽️ وجبات اليوم المسجلة</div>
+            <button class="btn sm primary" onclick="goPanel('mealai')">+ تقدير وإضافة وجبة</button>
+          </div>
+          <div id="todayMealsList"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 2: AI MEAL PHOTO ESTIMATOR -->
+      <section class="panel" id="panel-mealai">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">📸 تقدير سريع للوجبة بالصورة (AI + بديل محلي)</div>
+              <div class="sub">ارفع صورة وجبة أو اختر قالباً سريعاً (نطاق 2,100–2,400 سعرة)، ثم راجع وعدّل القيم يدوياً قبل الحفظ.</div>
+            </div>
+            <span class="badge gold">⚠️ تقدير تقريبي وليس تشخيصاً طبياً</span>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label>ارفع صورة الوجبة (تُرسل عبر Cloudflare Worker Proxy فقط إن كان متاحاً)</label>
+              <input type="file" id="mealImgInput" accept="image/*" onchange="previewMealImage(event)" />
+              <div id="mealImgPreviewWrap" style="margin-top:10px;display:none">
+                <img id="mealImgPreview" style="max-width:100%;max-height:210px;border-radius:12px;border:1px solid var(--border)" alt="معاينة الوجبة" />
+              </div>
+
+              <label style="margin-top:10px">أو اكتب وصف الوجبة</label>
+              <textarea id="mealDescInput" placeholder="مثال: 200 جم صدور فراخ إير فراير + 200 جم بطاطس مسلوقة + رغيف عيش بلدي بدون خضروات"></textarea>
+
+              <div style="margin-top:10px">
+                <label>قوالب سريعة جاهزة (بدون خضروات / تناسب هدف 2,100–2,400 سعرة):</label>
+                <div class="chip-row" style="margin-top:6px">
+                  <button class="chip" onclick="applyMealTemplate('chicken_potato')">🍗 فراخ إير فراير + بطاطس + عيش بلدي</button>
+                  <button class="chip" onclick="applyMealTemplate('oats_whey')">🥣 شوفان + لبن + سكوب بروتين</button>
+                  <button class="chip" onclick="applyMealTemplate('eggs_toast')">🍳 4 بيض + عيش بلدي + جبنة قريش</button>
+                  <button class="chip" onclick="applyMealTemplate('meat_rice')">🥩 لحمة مشوية + أرز بسمتي</button>
+                </div>
+              </div>
+
+              <button class="btn primary" style="width:100%;margin-top:6px" onclick="estimateMealAI()">✨ تقدير السعرات والماكروز الآن</button>
+              <div id="aiEstimateStatus" class="note" style="margin-top:8px;display:none"></div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;background:var(--bg-2)">
+              <div class="card-title" style="font-size:14.5px;margin-bottom:10px">✏️ التعديل اليدوي الإلزامي قبل الحفظ</div>
+              <div class="note warn" style="margin-bottom:10px">
+                هذا تقدير مبدئي تقريبي وليس تشخيصاً طبياً. راجع القيم وعدّلها يدوياً ثم ضع علامة التأكيد للحفظ.
+              </div>
+              <label>اسم الوجبة</label>
+              <input id="estName" placeholder="اسم الوجبة" />
+              <div class="grid-2" style="margin-top:8px">
+                <div>
+                  <label>السعرات (kcal)</label>
+                  <input id="estCals" type="number" min="0" value="0" />
+                </div>
+                <div>
+                  <label>البروتين (جم)</label>
+                  <input id="estProt" type="number" min="0" value="0" />
+                </div>
+                <div>
+                  <label>الكارب (جم)</label>
+                  <input id="estCarb" type="number" min="0" value="0" />
+                </div>
+                <div>
+                  <label>الدهون (جم)</label>
+                  <input id="estFat" type="number" min="0" value="0" />
+                </div>
+              </div>
+              <label style="margin-top:8px">ملاحظة للكابتن / أخصائي التغذية (اختياري)</label>
+              <input id="estNote" placeholder="مثال: بدّلت الزيت برشّة خفيفة في الإير فراير" />
+              <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
+                <input type="checkbox" id="estConfirmCheck" style="width:auto" />
+                <span>راجعتُ القيم يدوياً وأعلم أنها تقديرية.</span>
+              </label>
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+                <button class="btn green" style="flex:1" onclick="saveEstimatedMeal(false)">💾 حفظ الوجبة</button>
+                <button class="btn gold" style="flex:1" onclick="saveEstimatedMeal(true)">📩 حفظ + إرسال لاعتماد الكابتن</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: CUSTOM AI PLANS (15 / 30 DAYS) -->
+      <section class="panel" id="panel-plans">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🥗 مولّد الأنظمة الغذائية المخصصة (15 يوم / 30 يوم)</div>
+              <div class="sub">يدعم التخصيص الكامل مثل: بدون فواكه، بدون خضروات، بدون لاكتوز، عالي البروتين، واقتصادي.</div>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label>مدة النظام</label>
+              <select id="planDays">
+                <option value="15">15 يوم</option>
+                <option value="30" selected>30 يوم</option>
+              </select>
+            </div>
+            <div>
+              <label>الهدف اليومي (سعرة)</label>
+              <input id="planCals" type="number" value="2250" min="1200" max="4500" />
+            </div>
+            <div>
+              <label>استبعادات / تفضيلات (اختيار متعدد)</label>
+              <select id="planGoal">
+                <option value="cut">تنشيف وخسارة دهون</option>
+                <option value="recomp" selected>ثبات وبناء عضلي</option>
+                <option value="bulk">تضخيم نظيف</option>
+              </select>
+            </div>
+          </div>
+          <div class="chip-row" style="margin-top:10px" id="planExclusions">
+            <label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" value="no_fruit" checked style="width:auto" /> بدون فواكه</label>
+            <label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" value="no_veg" style="width:auto" /> بدون خضروات</label>
+            <label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" value="no_dairy" style="width:auto" /> بدون ألبان/لاكتوز</label>
+            <label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" value="budget" style="width:auto" /> اقتصادي مصري</label>
+            <label class="chip" style="display:inline-flex;align-items:center;gap:6px"><input type="checkbox" value="high_protein" checked style="width:auto" /> بروتين عالي</label>
+          </div>
+          <button class="btn primary" onclick="generateCustomPlan()">✨ إنشاء وحفظ الخطة</button>
+        </div>
+        <div id="generatedPlanWrap"></div>
+      </section>
+
+      <!-- PANEL 4: REMINDERS (WATER & SUPPLEMENTS) -->
+      <section class="panel" id="panel-reminders">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">⏰ تذكيرات شرب المياه والمكملات (إشعارات الموبايل)</div>
+              <div class="sub">تعمل عبر إشعارات المتصفح المحلية (<span class="mono">Notification API</span>) وتنبيهات داخل التطبيق.</div>
+            </div>
+            <button class="btn sm cyan" onclick="requestNotifPermission()">🔔 تفعيل إشعارات الموبايل</button>
+          </div>
+          <div id="notifPermStatus" class="note" style="margin-bottom:12px">حالة الإشعارات: جارٍ الفحص...</div>
+
+          <div class="grid-2">
+            <div class="card" style="background:var(--bg-2);margin-bottom:0">
+              <div class="card-title" style="font-size:14.5px;margin-bottom:10px">💧 تذكير شرب المياه</div>
+              <label>التكرار (كل كم دقيقة؟)</label>
+              <select id="waterInterval">
+                <option value="30">كل 30 دقيقة</option>
+                <option value="60" selected>كل ساعة</option>
+                <option value="90">كل ساعة ونصف</option>
+                <option value="120">كل ساعتين</option>
+              </select>
+              <label style="margin-top:8px">هدف المياه اليومي (مل)</label>
+              <input id="waterGoalInput" type="number" value="3000" min="1000" step="250" />
+              <div style="display:flex;gap:8px;margin-top:10px">
+                <button class="btn blue" onclick="saveWaterReminder(true)">✅ تفعيل التذكير</button>
+                <button class="btn danger" onclick="saveWaterReminder(false)">إيقاف</button>
+              </div>
+            </div>
+
+            <div class="card" style="background:var(--bg-2);margin-bottom:0">
+              <div class="card-title" style="font-size:14.5px;margin-bottom:10px">💊 إضافة تذكير مكمل غذائي</div>
+              <label>اسم المكمل</label>
+              <input id="suppName" placeholder="مثال: كرياتين مونوهيدرات 5 جم" />
+              <label style="margin-top:8px">وقت التذكير اليومي</label>
+              <input id="suppTime" type="time" value="18:00" />
+              <button class="btn green" style="margin-top:10px" onclick="addSuppReminder()">+ إضافة تذكير مكمل</button>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div id="suppRemindersList"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 5: CLUB VIDEO BROADCAST & LIBRARY -->
+      <section class="panel" id="panel-videos">
+        <div class="card" id="videoPublishCard" style="display:none;border-color:rgba(245,158,11,0.5)">
+          <div class="card-header">
+            <div class="card-title">📡 لوحة بث ونشر فيديوهات النادي (للكابتن والإدارة فقط)</div>
+            <span class="badge gold">صلاحية نشر مفعّلة</span>
+          </div>
+          <div class="grid-3">
+            <div>
+              <label>عنوان الفيديو</label>
+              <input id="vidTitle" placeholder="مثال: كومبو كيك بوكسينج للجولة الأولى" />
+            </div>
+            <div>
+              <label>القسم</label>
+              <select id="vidCat">
+                <option value="كيك بوكسينج">كيك بوكسينج</option>
+                <option value="ملاكمة">ملاكمة</option>
+                <option value="إطالات">إطالات</option>
+                <option value="إصابات">إصابات واستشفاء</option>
+              </select>
+            </div>
+            <div>
+              <label>المستوى</label>
+              <select id="vidLevel">
+                <option value="مبتدئ">مبتدئ</option>
+                <option value="متوسط">متوسط</option>
+                <option value="متقدم">متقدم</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:8px">
+            <div>
+              <label>رابط الفيديو (HTTPS — YouTube / MP4 مباشر)</label>
+              <input id="vidUrl" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+            <div>
+              <label>تاريخ النشر</label>
+              <input id="vidDate" type="date" />
+            </div>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
+            <input type="checkbox" id="vidLive" style="width:auto" />
+            <span>وسم كـ <strong>«بث مباشر / إعلان للنادي»</strong> (يُظهر بانر تنبيه للمتدربين)</span>
+          </label>
+          <button class="btn primary" style="margin-top:10px" onclick="publishClubVideo()">🚀 نشر الفيديو الآن</button>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🎬 مكتبة فيديوهات أكاديمية الذئب</div>
+              <div class="sub">تُحفظ حالة المشاهدة لكل متدرب محلياً وتُزامن مع Firebase عند التوفر.</div>
+            </div>
+            <input id="vidSearch" placeholder="🔍 ابحث في الفيديوهات..." style="width:220px" oninput="renderVideos()" />
+          </div>
+          <div class="chip-row" id="vidFilterChips">
+            <button class="chip active" onclick="setVidFilter('الكل', this)">الكل</button>
+            <button class="chip" onclick="setVidFilter('كيك بوكسينج', this)">كيك بوكسينج</button>
+            <button class="chip" onclick="setVidFilter('ملاكمة', this)">ملاكمة</button>
+            <button class="chip" onclick="setVidFilter('إطالات', this)">إطالات</button>
+            <button class="chip" onclick="setVidFilter('إصابات', this)">إصابات</button>
+          </div>
+          <div class="grid-3" id="videosGrid"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 6: TRAINING -->
+      <section class="panel" id="panel-training">
+        <div class="card">
+          <div class="card-title">🥊 الكيك بوكسينج والملاكمة — تسجيل جلسة</div>
+          <div class="sub" style="margin-bottom:10px">سجّل جولتك التدريبية واكسب نقاط التزام (TP) تُزامن مع النادي.</div>
+          <div class="grid-3">
+            <div>
+              <label>نوع التمرين</label>
+              <select id="trType">
+                <option value="كيك بوكسينج">كيك بوكسينج (300 نقطة)</option>
+                <option value="ملاكمة">ملاكمة (250 نقطة)</option>
+                <option value="سبارينج">سبارينج (400 نقطة)</option>
+                <option value="لياقة وإطالات">لياقة وإطالات (150 نقطة)</option>
+              </select>
+            </div>
+            <div>
+              <label>المدة (دقيقة)</label>
+              <input id="trMins" type="number" value="60" min="10" max="240" />
+            </div>
+            <div style="display:flex;align-items:end">
+              <button class="btn primary" style="width:100%" onclick="logTraining()">✅ تسجيل التمرين</button>
+            </div>
+          </div>
+          <div id="trainingLogList" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 7: DIETITIANS -->
+      <section class="panel" id="panel-dietitians">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">🩺 سجل أخصائيي التغذية واعتماد الوجبات</div>
+              <div class="sub">يتسجل هنا كل الوجبات المرسلة للاعتماد وملاحظات الأخصائي أو الكابتن.</div>
+            </div>
+          </div>
+          <div id="pendingApprovalsList"></div>
+        </div>
+      </section>
+
+      <!-- PANEL 8: ADMIN & INVITE CODES -->
+      <section class="panel" id="panel-admin">
+        <div class="card" id="adminLockedNote">
+          <div class="note warn">🔒 هذه اللوحة مخصصة لمدير التطبيق والكباتن المعتمدين فقط. اضغط <strong>دخول الكباتن / الإدارة</strong> بالأعلى.</div>
+        </div>
+        <div id="adminContent" style="display:none">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🔑 توليد أكواد دخول حصرية للمتدربين (أنت فقط)</div>
+            </div>
+            <div class="grid-3">
+              <div>
+                <label>اسم المتدرب / الملاحظة</label>
+                <input id="codeLabel" placeholder="مثال: أحمد علي - اشتراك شهر" />
+              </div>
+              <div>
+                <label>مدة الصلاحية (يوم)</label>
+                <input id="codeDays" type="number" value="30" min="1" max="365" />
+              </div>
+              <div style="display:flex;align-items:end">
+                <button class="btn gold" style="width:100%" onclick="generateUserCode()">+ إنشاء كود جديد</button>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top:12px">
+              <table>
+                <thead><tr><th>الكود</th><th>الاسم</th><th>الصلاحية</th><th>الحالة</th><th>إجراء</th></tr></thead>
+                <tbody id="codesTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🩺 إنشاء حسابات / ملفات أخصائيي التغذية</div>
+            </div>
+            <div class="grid-3">
+              <div>
+                <label>اسم الأخصائي</label>
+                <input id="dietName" placeholder="د. سارة محمد" />
+              </div>
+              <div>
+                <label>الإيميل المعتمد</label>
+                <input id="dietEmail" placeholder="nutrition@wolf-club.app" />
+              </div>
+              <div style="display:flex;align-items:end">
+                <button class="btn purple" style="width:100%" onclick="addDietitianProfile()">+ إضافة أخصائي</button>
+              </div>
+            </div>
+            <div id="dietitiansList" style="margin-top:12px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 9: SETTINGS & SYNC -->
+      <section class="panel" id="panel-settings">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px">☁️ Firebase Auth & RTDB</div>
+            <label>رابط قاعدة البيانات</label>
+            <input id="cfgDbUrl" value="https://diet-86332-default-rtdb.europe-west1.firebasedatabase.app" />
+            <label style="margin-top:8px">المسار الموحد</label>
+            <select id="cfgPath">
+              <option value="muhkam_rooms">muhkam_rooms</option>
+              <option value="mk_prog">mk_prog</option>
+              <option value="rooms">rooms</option>
+            </select>
+            <label style="margin-top:8px">كود الغرفة</label>
+            <input id="cfgRoom" value="wolf-academy-room" />
+            <label style="margin-top:8px">Firebase Web API Key (للـ Auth فقط)</label>
+            <input id="cfgApiKey" type="password" placeholder="أدخل Web API Key من Firebase Console" />
+            <label style="margin-top:8px">رابط Cloudflare Worker للذكاء الاصطناعي (اختياري)</label>
+            <input id="cfgWorkerUrl" placeholder="https://your-worker.workers.dev" />
+            <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer">
+              <input id="cfgAutoSync" type="checkbox" checked style="width:auto" />
+              <span>تفعيل المزامنة التلقائية</span>
+            </label>
+            <button class="btn green" style="margin-top:12px;width:100%" onclick="saveSettings()">💾 حفظ ومزامنة</button>
+            <div class="note warn" style="margin-top:10px">
+              عند أخطاء 401/403 يتحول التطبيق تلقائياً للوضع المحلي بأناقة دون تعطل الواجهة. تأكد من تسجيل الدخول أو تفعيل Anonymous في Firebase Auth.
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px">💾 النسخ الاحتياطي (JSON)</div>
+            <div class="sub" style="margin-bottom:12px">يتم الحفظ تلقائياً في localStorage. يمكنك تصدير أو استيراد نسخة احتياطية JSON في أي وقت.</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn blue" onclick="exportJSON()">⬇️ تصدير JSON</button>
+              <label class="btn green" style="margin:0;cursor:pointer">
+                ⬆️ استيراد JSON
+                <input type="file" accept="application/json" style="display:none" onchange="importJSON(event)" />
+              </label>
+              <button class="btn danger" onclick="resetLocalData()">🗑️ إعادة ضبط</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Firebase Auth Modal -->
+  <div class="modal-bg" id="ownerModal">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title">🔑 دخول الكباتن / الإدارة (Firebase Auth)</div>
+        <button class="btn sm" onclick="closeModal('ownerModal')">✕</button>
+      </div>
+      <div class="note" style="margin-bottom:10px">
+        الإيميلات المعتمدة: <span class="mono">manager@wolf-club.app</span> · <span class="mono">youssef@wolf-club.app</span> · <span class="mono">ahmed@wolf-club.app</span> · <span class="mono">nutrition@wolf-club.app</span>
+      </div>
+      <label>البريد الإلكتروني</label>
+      <input id="loginEmail" type="email" placeholder="manager@wolf-club.app" />
+      <label style="margin-top:8px">كلمة المرور</label>
+      <input id="loginPass" type="password" placeholder="••••••••" />
+      <button class="btn gold" style="width:100%;margin-top:12px" onclick="staffLogin()">تسجيل الدخول</button>
+    </div>
+  </div>
+
+  <!-- Dietitian Portal Modal -->
+  <div class="modal-bg" id="dietitianModal">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title">🥗 بوابة أخصائي التغذية</div>
+        <button class="btn sm" onclick="closeModal('dietitianModal')">✕</button>
+      </div>
+      <p class="sub" style="margin-bottom:10px">للانتقال إلى سجل الاعتمادات ومراجعة وجبات المتدربين، يمكنك تسجيل الدخول بحساب <span class="mono">nutrition@wolf-club.app</span> أو فتح تبويب الأخصائيين.</p>
+      <button class="btn purple" style="width:100%" onclick="closeModal('dietitianModal');goPanel('dietitians')">فتح سجل أخصائيي التغذية</button>
+    </div>
+  </div>
+
+  <!-- Video Player Modal -->
+  <div class="modal-bg" id="videoModal">
+    <div class="modal" style="width:min(760px,100%)">
+      <div class="card-header">
+        <div class="card-title" id="vModalTitle">مشاهدة الفيديو</div>
+        <button class="btn sm" onclick="closeVideoModal()">✕</button>
+      </div>
+      <div id="vModalBody" style="background:#000;border-radius:12px;overflow:hidden;min-height:280px;display:grid;place-items:center"></div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script>
+    const STAFF_EMAILS = ['manager@wolf-club.app', 'youssef@wolf-club.app', 'ahmed@wolf-club.app'];
+    const ALL_STAFF_EMAILS = [...STAFF_EMAILS, 'nutrition@wolf-club.app'];
+    const STORE_KEY = 'muhkam_wolf_v2_state';
+
+    const DEFAULT_STATE = {
+      profile: { name: 'بطل الذئب', calsGoal: 2250, protGoal: 160, waterGoal: 3000, points: 0 },
+      today: { date: new Date().toISOString().slice(0,10), water: 0, meals: [], trainings: [] },
+      reminders: { waterEnabled: false, waterInterval: 60, supps: [] },
+      customPlan: null,
+      videos: [
+        {
+          id: 'vid_seed_1',
+          title: 'أساسيات الجاب والكروس في الملاكمة',
+          cat: 'ملاكمة',
+          level: 'مبتدئ',
+          url: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+          date: new Date().toISOString().slice(0,10),
+          isLive: false,
+          by: 'كابتن أحمد'
+        }
+      ],
+      watchedVideos: [],
+      approvals: [],
+      codes: [],
+      dietitians: [
+        { name: 'أخصائي التغذية الرسمي', email: 'nutrition@wolf-club.app', createdAt: new Date().toISOString().slice(0,10) }
+      ],
+      fb: {
+        dbUrl: 'https://diet-86332-default-rtdb.europe-west1.firebasedatabase.app',
+        path: 'muhkam_rooms',
+        room: 'wolf-academy-room',
+        apiKey: '',
+        workerUrl: '',
+        autoSync: true
+      },
+      auth: { email: '', uid: '', idToken: '', role: 'member' }
+    };
+
+    let S = loadState();
+    let vidFilter = 'الكل';
+    let lastBroadcastId = '';
+    let waterTimer = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return { ...structuredClone(DEFAULT_STATE), ...parsed, fb: { ...DEFAULT_STATE.fb, ...(parsed.fb||{}) }, auth: { ...DEFAULT_STATE.auth, ...(parsed.auth||{}) }, profile: { ...DEFAULT_STATE.profile, ...(parsed.profile||{}) }, today: { ...DEFAULT_STATE.today, ...(parsed.today||{}) }, reminders: { ...DEFAULT_STATE.reminders, ...(parsed.reminders||{}) } };
+      } catch {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      if (S.today.date !== new Date().toISOString().slice(0,10)) {
+        S.today = { date: new Date().toISOString().slice(0,10), water: 0, meals: [], trainings: [] };
+      }
+      localStorage.setItem(STORE_KEY, JSON.stringify(S));
+    }
+
+    function toast(msg, ms = 3200) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), ms);
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function goPanel(id) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      const p = document.getElementById('panel-' + id);
+      const b = document.querySelector(`.nav-btn[data-panel="${id}"]`);
+      if (p) p.classList.add('active');
+      if (b) b.classList.add('active');
+      document.getElementById('sidebar').classList.remove('open');
+      if (id === 'videos') { renderVideos(); }
+      if (id === 'reminders') updateNotifStatus();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function isPublisher() {
+      return S.auth && STAFF_EMAILS.includes((S.auth.email || '').toLowerCase());
+    }
+    function isDietitianOrStaff() {
+      return S.auth && ALL_STAFF_EMAILS.includes((S.auth.email || '').toLowerCase());
+    }
+
+    function updateAuthUI() {
+      const rb = document.getElementById('roleBadge');
+      const authBtn = document.getElementById('authTopBtn');
+      const logoutBtn = document.getElementById('logoutTopBtn');
+      const pubCard = document.getElementById('videoPublishCard');
+      const adminLocked = document.getElementById('adminLockedNote');
+      const adminContent = document.getElementById('adminContent');
+
+      if (S.auth && S.auth.email) {
+        rb.className = 'badge gold';
+        rb.textContent = (isPublisher() ? '👑 إدارة: ' : '🩺 أخصائي: ') + S.auth.email;
+        authBtn.style.display = 'none';
+        logoutBtn.style.display = 'inline-flex';
+      } else {
+        rb.className = 'badge cyan';
+        rb.textContent = '👤 وضع المتدرب';
+        authBtn.style.display = 'inline-flex';
+        logoutBtn.style.display = 'none';
+      }
+
+      pubCard.style.display = isPublisher() ? 'block' : 'none';
+      adminLocked.style.display = isPublisher() ? 'none' : 'block';
+      adminContent.style.display = isPublisher() ? 'block' : 'none';
+    }
+
+    /* Firebase Auth & RTDB */
+    async function staffLogin() {
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPass').value;
+      if (!email || !password) return toast('أدخل البريد الإلكتروني وكلمة المرور');
+      if (!S.fb.apiKey) return toast('أدخل Firebase Web API Key في صفحة الإعدادات أولاً');
+
+      try {
+        const res = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(S.fb.apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, returnSecureToken: true })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          return toast('فشل الدخول: ' + (data?.error?.message || res.status));
+        }
+        S.auth = { email: data.email, uid: data.localId, idToken: data.idToken, role: STAFF_EMAILS.includes(data.email) ? 'admin' : 'dietitian' };
+        saveState();
+        updateAuthUI();
+        closeModal('ownerModal');
+        toast('مرحباً بك! تم تسجيل الدخول بنجاح');
+        syncAll();
+      } catch (e) {
+        toast('تعذر الاتصال بـ Firebase Auth — يمكنك المتابعة محلياً');
+      }
+    }
+
+    function staffLogout() {
+      S.auth = { email: '', uid: '', idToken: '', role: 'member' };
+      saveState();
+      updateAuthUI();
+      toast('تم تسجيل الخروج بنجاح');
+    }
+
+    function setFbBadge(text, cls = '') {
+      const b = document.getElementById('fbStatusBadge');
+      b.className = 'badge ' + cls;
+      b.textContent = text;
+    }
+
+    function fbMemberKey() {
+      return S.auth?.uid || 'local_guest';
+    }
+
+    async function fbFetch(url, options = {}) {
+      try {
+        const res = await fetch(url, options);
+        if (res.status === 401 || res.status === 403) {
+          setFbBadge(`☁️ وضع محلي (${res.status})`, 'gold');
+          return { ok: false, status: res.status, fallback: true };
+        }
+        if (!res.ok) return { ok: false, status: res.status };
+        const data = await res.json().catch(() => null);
+        return { ok: true, data };
+      } catch {
+        setFbBadge('☁️ وضع محلي (غير متصل)', '');
+        return { ok: false, offline: true };
+      }
+    }
+
+    async function syncAll() {
+      if (!S.fb.dbUrl) return;
+      const base = S.fb.dbUrl.replace(/\/+$/, '');
+      const tok = S.auth?.idToken ? `?auth=${encodeURIComponent(S.auth.idToken)}` : '';
+      if (!S.auth?.idToken) {
+        setFbBadge('☁️ وضع محلي (بدون جلسة)', '');
+        return;
+      }
+
+      // Sync member progress to muhkam_rooms
+      const payload = {
+        n: (S.profile.name || 'بطل الذئب').slice(0, 80),
+        did: 'web-' + fbMemberKey().slice(0, 20),
+        tp: Math.min(5000000, Math.max(0, Number(S.profile.points || 0))),
+        t: Date.now()
+      };
+      const putRes = await fbFetch(`${base}/${S.fb.path}/${S.fb.room}/${fbMemberKey()}.json${tok}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      // Pull club videos from mk_pub
+      const vidRes = await fbFetch(`${base}/mk_pub/${S.fb.room}/videos.json${tok}`);
+      if (vidRes.ok && vidRes.data) {
+        const list = Array.isArray(vidRes.data) ? vidRes.data.filter(Boolean) : Object.values(vidRes.data);
+        if (list.length) {
+          S.videos = list;
+          checkBroadcastBanner();
+          renderVideos();
+        }
+      }
+
+      if (putRes.ok) {
+        setFbBadge('🟢 متصل ومُزامَن', 'green');
+        saveState();
+      }
+    }
+
+    /* Dashboard */
+    function renderDashboard() {
+      const cals = S.today.meals.reduce((a, m) => a + Number(m.cals || 0), 0);
+      const prot = S.today.meals.reduce((a, m) => a + Number(m.prot || 0), 0);
+      document.getElementById('kpiCals').textContent = cals;
+      document.getElementById('kpiCalsGoal').textContent = S.profile.calsGoal;
+      document.getElementById('barCals').style.width = Math.min(100, (cals / S.profile.calsGoal) * 100) + '%';
+
+      document.getElementById('kpiProt').textContent = prot + ' جم';
+      document.getElementById('kpiProtGoal').textContent = S.profile.protGoal;
+      document.getElementById('barProt').style.width = Math.min(100, (prot / S.profile.protGoal) * 100) + '%';
+
+      document.getElementById('kpiWater').textContent = `${S.today.water} / ${S.profile.waterGoal} مل`;
+      document.getElementById('kpiPoints').textContent = S.profile.points;
+      document.getElementById('kpiMealsCount').textContent = S.today.meals.length;
+
+      const wrap = document.getElementById('todayMealsList');
+      if (!S.today.meals.length) {
+        wrap.innerHTML = `<div class="sub">لا توجد وجبات مسجلة اليوم بعد. جرّب أداة <strong>تقدير الوجبة بالصورة (AI)</strong>.</div>`;
+        return;
+      }
+      wrap.innerHTML = S.today.meals.map((m, i) => `
+        <div class="item">
+          <div>
+            <strong>${esc(m.name)}</strong>
+            <div class="sub">${m.cals} سعرة · بروتين ${m.prot} جم · كارب ${m.carb} جم · دهون ${m.fat} جم</div>
+            ${m.note ? `<div class="sub" style="color:#fde68a">ملاحظة: ${esc(m.note)}</div>` : ''}
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            ${m.status === 'approved' ? '<span class="badge green">✅ معتمدة</span>' : (m.status === 'pending' ? '<span class="badge gold">⏳ بانتظار الاعتماد</span>' : '')}
+            <button class="btn sm danger" onclick="deleteMeal(${i})">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addWater(ml) {
+      S.today.water += ml;
+      S.profile.points += 10;
+      saveState();
+      renderDashboard();
+      toast(`💧 تمت إضافة ${ml} مل (+10 نقاط)`);
+    }
+
+    function deleteMeal(idx) {
+      S.today.meals.splice(idx, 1);
+      saveState();
+      renderDashboard();
+    }
+
+    /* Meal AI Estimator */
+    const MEAL_TEMPLATES = {
+      chicken_potato: { name: 'فراخ إير فراير + بطاطس + عيش بلدي (بدون خضروات)', cals: 740, prot: 56, carb: 88, fat: 14 },
+      oats_whey: { name: 'شوفان + لبن + سكوب بروتين', cals: 520, prot: 42, carb: 60, fat: 10 },
+      eggs_toast: { name: '4 بيض + عيش بلدي + جبنة قريش', cals: 540, prot: 38, carb: 36, fat: 24 },
+      meat_rice: { name: 'لحمة مشوية + أرز بسمتي', cals: 680, prot: 48, carb: 70, fat: 20 }
+    };
+
+    function applyMealTemplate(key) {
+      const t = MEAL_TEMPLATES[key];
+      if (!t) return;
+      document.getElementById('mealDescInput').value = t.name;
+      document.getElementById('estName').value = t.name;
+      document.getElementById('estCals').value = t.cals;
+      document.getElementById('estProt').value = t.prot;
+      document.getElementById('estCarb').value = t.carb;
+      document.getElementById('estFat').value = t.fat;
+      showAiStatus('تم تحميل القالب السريع (بديل محلي فوري). عدّل القيم يدوياً ثم احفظ.');
+    }
+
+    function previewMealImage(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        document.getElementById('mealImgPreview').src = e.target.result;
+        document.getElementById('mealImgPreviewWrap').style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function showAiStatus(msg) {
+      const el = document.getElementById('aiEstimateStatus');
+      el.style.display = 'block';
+      el.textContent = msg;
+    }
+
+    async function estimateMealAI() {
+      const desc = document.getElementById('mealDescInput').value.trim();
+      const worker = (S.fb.workerUrl || '').trim();
+      if (worker) {
+        try {
+          showAiStatus('⏳ جارٍ التقدير عبر Cloudflare Worker Proxy...');
+          const res = await fetch(worker, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ task: 'estimate_meal', description: desc })
+          });
+          if (res.ok) {
+            const d = await res.json();
+            document.getElementById('estName').value = d.name || desc || 'وجبة مُقدّرة بالذكاء الاصطناعي';
+            document.getElementById('estCals').value = Number(d.cals || 600);
+            document.getElementById('estProt').value = Number(d.prot || 40);
+            document.getElementById('estCarb').value = Number(d.carb || 60);
+            document.getElementById('estFat').value = Number(d.fat || 16);
+            showAiStatus('✅ تم التقدير! راجع القيم وعدّلها يدوياً قبل الحفظ (تقدير تقريبي وليس تشخيصاً طبياً).');
+            return;
+          }
+        } catch {}
+      }
+      // Local Fallback
+      const lower = desc.toLowerCase();
+      let pick = MEAL_TEMPLATES.chicken_potato;
+      if (lower.includes('شوفان')) pick = MEAL_TEMPLATES.oats_whey;
+      else if (lower.includes('بيض')) pick = MEAL_TEMPLATES.eggs_toast;
+      else if (lower.includes('لحم') || lower.includes('ارز') || lower.includes('أرز')) pick = MEAL_TEMPLATES.meat_rice;
+      document.getElementById('estName').value = desc || pick.name;
+      document.getElementById('estCals').value = pick.cals;
+      document.getElementById('estProt').value = pick.prot;
+      document.getElementById('estCarb').value = pick.carb;
+      document.getElementById('estFat').value = pick.fat;
+      showAiStatus('⚡ تم استخدام البديل المحلي الفوري (لا يوجد اتصال بـ Worker). عدّل القيم يدوياً قبل الحفظ.');
+    }
+
+    function saveEstimatedMeal(sendForApproval) {
+      if (!document.getElementById('estConfirmCheck').checked) {
+        return toast('يجب تأكيد مراجعة القيم يدوياً قبل الحفظ');
+      }
+      const meal = {
+        id: 'm_' + Date.now(),
+        name: document.getElementById('estName').value.trim() || 'وجبة',
+        cals: Number(document.getElementById('estCals').value || 0),
+        prot: Number(document.getElementById('estProt').value || 0),
+        carb: Number(document.getElementById('estCarb').value || 0),
+        fat: Number(document.getElementById('estFat').value || 0),
+        note: document.getElementById('estNote').value.trim(),
+        status: sendForApproval ? 'pending' : 'saved',
+        date: S.today.date
+      };
+      S.today.meals.push(meal);
+      S.profile.points += 25;
+      if (sendForApproval) {
+        S.approvals.unshift({ ...meal, member: S.profile.name, reply: '' });
+      }
+      document.getElementById('estConfirmCheck').checked = false;
+      saveState();
+      renderDashboard();
+      renderApprovals();
+      toast(sendForApproval ? '✅ تم الحفظ والإرسال لاعتماد الكابتن/الأخصائي' : '✅ تم حفظ الوجبة (+25 نقطة)');
+      if (S.fb.autoSync) syncAll();
+    }
+
+    /* Custom 15/30 Day Plans */
+    function generateCustomPlan() {
+      const days = Number(document.getElementById('planDays').value);
+      const cals = Number(document.getElementById('planCals').value || 2250);
+      const ex = [...document.querySelectorAll('#planExclusions input:checked')].map(i => i.value);
+      const noFruit = ex.includes('no_fruit');
+      const noVeg = ex.includes('no_veg');
+      const meals = [
+        { title: 'الإفطار', food: noFruit ? 'شوفان + لبن/ماء + 4 بيض أو سكوب بروتين' : 'شوفان + ثمرة فاكهة + سكوب بروتين', share: 0.25 },
+        { title: 'الغداء', food: noVeg ? 'صدور فراخ إير فراير + بطاطس مسلوقة + عيش بلدي' : 'صدور فراخ مشوية + أرز بسمتي + سلطة خضراء', share: 0.40 },
+        { title: 'العشاء', food: noVeg ? 'تونة أو جبنة قريش + عيش بلدي' : 'تونة أو جبنة قريش + خيار + عيش بلدي', share: 0.25 },
+        { title: 'سناك التمرين', food: noFruit ? 'حفنة مكسرات أو زبادي يوناني/بروتين' : 'موزة + حفنة مكسرات', share: 0.10 }
+      ];
+      S.customPlan = { days, cals, ex, meals, createdAt: new Date().toISOString().slice(0,10) };
+      saveState();
+      renderCustomPlan();
+      toast(`✨ تم إنشاء خطة ${days} يوم بنجاح`);
+    }
+
+    function renderCustomPlan() {
+      const wrap = document.getElementById('generatedPlanWrap');
+      if (!S.customPlan) { wrap.innerHTML = ''; return; }
+      const p = S.customPlan;
+      wrap.innerHTML = `
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📋 خطتك الحالية (${p.days} يوم — ${p.cals} سعرة/يوم)</div>
+            <span class="badge green">محفوظة</span>
+          </div>
+          <div class="grid-2">
+            ${p.meals.map(m => `
+              <div class="item">
+                <div>
+                  <strong>${m.title}</strong>
+                  <div class="sub">${m.food}</div>
+                </div>
+                <span class="badge gold">${Math.round(p.cals * m.share)} سعرة</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>`;
+    }
+
+    /* Reminders */
+    function updateNotifStatus() {
+      const el = document.getElementById('notifPermStatus');
+      if (!('Notification' in window)) {
+        el.textContent = 'المتصفح لا يدعم إشعارات النظام — ستعمل التنبيهات داخل التطبيق.';
+        return;
+      }
+      el.textContent = 'حالة إشعارات الموبايل/المتصفح: ' + Notification.permission;
+    }
+
+    async function requestNotifPermission() {
+      if (!('Notification' in window)) return toast('المتصفح لا يدعم الإشعارات');
+      const res = await Notification.requestPermission();
+      updateNotifStatus();
+      toast(res === 'granted' ? '✅ تم تفعيل الإشعارات بنجاح' : 'تم رفض الإذن — ستعمل التنبيهات داخل التطبيق');
+    }
+
+    function sendNotification(title, body) {
+      toast(`${title}: ${body}`, 5000);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(title, { body });
+      }
+    }
+
+    function saveWaterReminder(enabled) {
+      S.reminders.waterEnabled = enabled;
+      S.reminders.waterInterval = Number(document.getElementById('waterInterval').value || 60);
+      S.profile.waterGoal = Number(document.getElementById('waterGoalInput').value || 3000);
+      saveState();
+      setupWaterTimer();
+      renderDashboard();
+      toast(enabled ? '💧 تم تفعيل تذكير شرب المياه' : 'تم إيقاف تذكير المياه');
+    }
+
+    function setupWaterTimer() {
+      clearInterval(waterTimer);
+      if (!S.reminders.waterEnabled) return;
+      waterTimer = setInterval(() => {
+        sendNotification('💧 وقت شرب المياه', 'اشرب كوب ماء (250–300 مل) الآن للحفاظ على أدائك!');
+      }, S.reminders.waterInterval * 60 * 1000);
+    }
+
+    function addSuppReminder() {
+      const name = document.getElementById('suppName').value.trim();
+      const time = document.getElementById('suppTime').value;
+      if (!name || !time) return toast('أدخل اسم المكمل والوقت');
+      S.reminders.supps.push({ id: 's_' + Date.now(), name, time });
+      document.getElementById('suppName').value = '';
+      saveState();
+      renderSuppReminders();
+      toast('💊 تم حفظ تذكير المكمل');
+    }
+
+    function renderSuppReminders() {
+      const wrap = document.getElementById('suppRemindersList');
+      if (!S.reminders.supps.length) {
+        wrap.innerHTML = `<div class="sub">لا توجد تذكيرات مكملات مضافة بعد.</div>`;
+        return;
+      }
+      wrap.innerHTML = S.reminders.supps.map((s, i) => `
+        <div class="item">
+          <div><strong>💊 ${esc(s.name)}</strong><div class="sub">يومياً الساعة ${esc(s.time)}</div></div>
+          <button class="btn sm danger" onclick="S.reminders.supps.splice(${i},1);saveState();renderSuppReminders()">حذف</button>
+        </div>
+      `).join('');
+    }
+
+    /* Club Video Broadcast & Library */
+    function setVidFilter(cat, btn) {
+      vidFilter = cat;
+      document.querySelectorAll('#vidFilterChips .chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      renderVideos();
+    }
+
+    async function publishClubVideo() {
+      if (!isPublisher()) return toast('النشر متاح للإدارة والكباتن فقط');
+      const title = document.getElementById('vidTitle').value.trim();
+      const url = document.getElementById('vidUrl').value.trim();
+      if (!title || !url.startsWith('https://')) return toast('أدخل عنواناً ورابط فيديو يبدأ بـ https://');
+      const v = {
+        id: 'vid_' + Date.now(),
+        title,
+        cat: document.getElementById('vidCat').value,
+        level: document.getElementById('vidLevel').value,
+        url,
+        date: document.getElementById('vidDate').value || new Date().toISOString().slice(0,10),
+        isLive: document.getElementById('vidLive').checked,
+        by: S.auth.email
+      };
+      S.videos.unshift(v);
+      document.getElementById('vidTitle').value = '';
+      document.getElementById('vidUrl').value = '';
+      saveState();
+      renderVideos();
+      checkBroadcastBanner();
+
+      // Push to mk_pub if authenticated
+      if (S.auth?.idToken) {
+        const base = S.fb.dbUrl.replace(/\/+$/, '');
+        await fbFetch(`${base}/mk_pub/${S.fb.room}/videos.json?auth=${encodeURIComponent(S.auth.idToken)}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(S.videos)
+        });
+      }
+      toast('🚀 تم نشر الفيديو وتحديث مكتبة النادي');
+    }
+
+    function renderVideos() {
+      const q = (document.getElementById('vidSearch')?.value || '').trim().toLowerCase();
+      const list = S.videos.filter(v => (vidFilter === 'الكل' || v.cat === vidFilter) && (!q || v.title.toLowerCase().includes(q)));
+      const grid = document.getElementById('videosGrid');
+      if (!list.length) {
+        grid.innerHTML = `<div class="sub">لا توجد فيديوهات مطابقة حالياً.</div>`;
+        return;
+      }
+      grid.innerHTML = list.map(v => {
+        const watched = S.watchedVideos.includes(v.id);
+        return `
+        <div class="video-card">
+          <div class="video-thumb" onclick="openVideo('${v.id}')">
+            <div class="play">▶</div>
+            <div style="position:absolute;top:8px;right:8px;display:flex;gap:5px">
+              ${v.isLive ? '<span class="badge red">📡 بث/إعلان</span>' : ''}
+              ${!watched ? '<span class="badge gold">جديد</span>' : '<span class="badge green">✓ تمت المشاهدة</span>'}
+            </div>
+          </div>
+          <div class="video-body">
+            <strong>${esc(v.title)}</strong>
+            <div class="sub">${esc(v.cat)} · ${esc(v.level)} · ${esc(v.date || '')}</div>
+            <button class="btn sm ${watched ? '' : 'primary'}" onclick="openVideo('${v.id}')">${watched ? 'إعادة المشاهدة' : 'مشاهدة الفيديو'}</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function openVideo(id) {
+      const v = S.videos.find(x => x.id === id);
+      if (!v) return;
+      if (!S.watchedVideos.includes(id)) {
+        S.watchedVideos.push(id);
+        S.profile.points += 15;
+        saveState();
+        renderVideos();
+        renderDashboard();
+      }
+      document.getElementById('vModalTitle').textContent = v.title;
+      const body = document.getElementById('vModalBody');
+      if (v.url.includes('youtube.com/watch?v=') || v.url.includes('youtu.be/')) {
+        const vid = v.url.includes('youtu.be/') ? v.url.split('youtu.be/')[1].split('?')[0] : new URL(v.url).searchParams.get('v');
+        body.innerHTML = `<iframe width="100%" height="360" src="https://www.youtube.com/embed/${vid}" frameborder="0" allowfullscreen></iframe>`;
+      } else {
+        body.innerHTML = `<video src="${esc(v.url)}" controls style="width:100%;max-height:380px"></video>`;
+      }
+      openModal('videoModal');
+    }
+
+    function closeVideoModal() {
+      document.getElementById('vModalBody').innerHTML = '';
+      closeModal('videoModal');
+    }
+
+    function checkBroadcastBanner() {
+      const latest = S.videos.find(v => v.isLive && !S.watchedVideos.includes(v.id));
+      const dot = document.getElementById('newVideoDot');
+      if (latest && latest.id !== lastBroadcastId) {
+        document.getElementById('broadcastText').textContent = ' ' + latest.title;
+        document.getElementById('broadcastBanner').style.display = 'flex';
+        dot.style.display = 'inline-block';
+      } else {
+        dot.style.display = 'none';
+      }
+    }
+
+    function dismissBroadcast() {
+      const latest = S.videos.find(v => v.isLive);
+      if (latest) lastBroadcastId = latest.id;
+      document.getElementById('broadcastBanner').style.display = 'none';
+    }
+
+    /* Training */
+    function logTraining() {
+      const type = document.getElementById('trType').value;
+      const mins = Number(document.getElementById('trMins').value || 60);
+      const pts = type === 'سبارينج' ? 400 : type === 'كيك بوكسينج' ? 300 : type === 'ملاكمة' ? 250 : 150;
+      S.today.trainings.push({ type, mins, pts, time: new Date().toLocaleTimeString('ar-EG') });
+      S.profile.points += pts;
+      saveState();
+      renderTraining();
+      renderDashboard();
+      toast(`🔥 عاش يا بطل! +${pts} نقطة التزام`);
+      if (S.fb.autoSync) syncAll();
+    }
+
+    function renderTraining() {
+      const wrap = document.getElementById('trainingLogList');
+      if (!S.today.trainings.length) { wrap.innerHTML = `<div class="sub">لم تسجل تمارين اليوم بعد.</div>`; return; }
+      wrap.innerHTML = S.today.trainings.map(t => `<div class="item"><div><strong>${esc(t.type)}</strong><div class="sub">${t.mins} دقيقة · ${t.time}</div></div><span class="badge gold">+${t.pts} TP</span></div>`).join('');
+    }
+
+    /* Approvals & Dietitians */
+    function renderApprovals() {
+      const wrap = document.getElementById('pendingApprovalsList');
+      if (!S.approvals.length) { wrap.innerHTML = `<div class="sub">لا توجد وجبات مرسلة للاعتماد حالياً.</div>`; return; }
+      wrap.innerHTML = S.approvals.map((a, i) => `
+        <div class="item">
+          <div>
+            <strong>${esc(a.name)}</strong>
+            <div class="sub">${a.cals} سعرة · بروتين ${a.prot} جم · ملاحظة: ${esc(a.note || '—')}</div>
+            ${a.reply ? `<div class="sub" style="color:#34d399">رد الإدارة/الأخصائي: ${esc(a.reply)}</div>` : ''}
+          </div>
+          <div style="display:flex;gap:6px;align-items:center">
+            ${a.status === 'approved' ? '<span class="badge green">معتمدة ✅</span>' : '<span class="badge gold">بانتظار الاعتماد</span>'}
+            ${isDietitianOrStaff() && a.status !== 'approved' ? `<button class="btn sm green" onclick="approveMeal(${i})">اعتماد</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function approveMeal(i) {
+      S.approvals[i].status = 'approved';
+      S.approvals[i].reply = `تم الاعتماد بواسطة ${S.auth.email}`;
+      saveState();
+      renderApprovals();
+      toast('✅ تم اعتماد الوجبة');
+    }
+
+    /* Admin Codes & Dietitian Profiles */
+    function generateUserCode() {
+      if (!isPublisher()) return toast('هذه الصلاحية لك فقط');
+      const label = document.getElementById('codeLabel').value.trim() || 'متدرب';
+      const days = Number(document.getElementById('codeDays').value || 30);
+      const code = 'WOLF-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      S.codes.unshift({ code, label, days, active: true });
+      document.getElementById('codeLabel').value = '';
+      saveState();
+      renderCodes();
+      toast('تم إنشاء الكود: ' + code);
+    }
+
+    function renderCodes() {
+      const tb = document.getElementById('codesTableBody');
+      tb.innerHTML = S.codes.map((c, i) => `
+        <tr>
+          <td class="mono">${c.code}</td>
+          <td>${esc(c.label)}</td>
+          <td>${c.days} يوم</td>
+          <td>${c.active ? '<span class="badge green">فعّال</span>' : '<span class="badge red">موقوف</span>'}</td>
+          <td><button class="btn sm danger" onclick="S.codes[${i}].active=!S.codes[${i}].active;saveState();renderCodes()">${c.active ? 'إيقاف' : 'تفعيل'}</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function addDietitianProfile() {
+      const name = document.getElementById('dietName').value.trim();
+      const email = document.getElementById('dietEmail').value.trim().toLowerCase();
+      if (!name || !email) return toast('أدخل الاسم والإيميل');
+      S.dietitians.push({ name, email, createdAt: new Date().toISOString().slice(0,10) });
+      document.getElementById('dietName').value = '';
+      document.getElementById('dietEmail').value = '';
+      saveState();
+      renderDietitians();
+      toast('تمت إضافة ملف الأخصائي');
+    }
+
+    function renderDietitians() {
+      document.getElementById('dietitiansList').innerHTML = S.dietitians.map(d => `
+        <div class="item">
+          <div><strong>🩺 ${esc(d.name)}</strong><div class="sub mono">${esc(d.email)}</div></div>
+          <span class="badge purple">أخصائي تغذية</span>
+        </div>
+      `).join('');
+    }
+
+    /* Settings & JSON Backup */
+    function loadSettingsUI() {
+      document.getElementById('cfgDbUrl').value = S.fb.dbUrl;
+      document.getElementById('cfgPath').value = S.fb.path;
+      document.getElementById('cfgRoom').value = S.fb.room;
+      document.getElementById('cfgApiKey').value = S.fb.apiKey;
+      document.getElementById('cfgWorkerUrl').value = S.fb.workerUrl || '';
+      document.getElementById('cfgAutoSync').checked = !!S.fb.autoSync;
+    }
+
+    function saveSettings() {
+      S.fb.dbUrl = document.getElementById('cfgDbUrl').value.trim();
+      S.fb.path = document.getElementById('cfgPath').value;
+      S.fb.room = document.getElementById('cfgRoom').value.trim() || 'wolf-academy-room';
+      S.fb.apiKey = document.getElementById('cfgApiKey').value.trim();
+      S.fb.workerUrl = document.getElementById('cfgWorkerUrl').value.trim();
+      S.fb.autoSync = document.getElementById('cfgAutoSync').checked;
+      saveState();
+      toast('تم حفظ الإعدادات');
+      syncAll();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `muhkam-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importJSON(ev) {
+      const f = ev.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        try {
+          S = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(e.target.result) };
+          saveState();
+          init();
+          toast('✅ تم استيراد النسخة الاحتياطية');
+        } catch { toast('ملف JSON غير صالح'); }
+      };
+      r.readAsText(f);
+    }
+
+    function resetLocalData() {
+      if (!confirm('هل تريد مسح البيانات المحلية وإعادة الضبط؟')) return;
+      localStorage.removeItem(STORE_KEY);
+      S = structuredClone(DEFAULT_STATE);
+      init();
+      toast('تمت إعادة الضبط');
+    }
+
+    function esc(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[s]));
+    }
+
+    function init() {
+      document.getElementById('vidDate').value = new Date().toISOString().slice(0,10);
+      loadSettingsUI();
+      updateAuthUI();
+      renderDashboard();
+      renderCustomPlan();
+      renderSuppReminders();
+      renderVideos();
+      renderTraining();
+      renderApprovals();
+      renderCodes();
+      renderDietitians();
+      updateNotifStatus();
+      setupWaterTimer();
+      checkBroadcastBanner();
+    }
+
+    init();
+  </script>
+</body>
+</html>
