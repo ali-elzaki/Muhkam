@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0e14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="مُحكَم | THE WOLF" />
+  <title>مُحكَم — أكاديمية الذئب (The Wolf Academy)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-2: #101520;
+      --card: #141a26;
+      --card-2: #1c2434;
+      --border: #2a354b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-hover: #be123c;
+      --gold: #f59e0b;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --cyan: #06b6d4;
+      --radius: 16px;
+      --radius-sm: 11px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; line-height: 1.65; padding-bottom: 92px; overflow-x: hidden; }
+    .hidden { display: none !important; }
+
+    .topbar { background: rgba(14, 19, 29, 0.96); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 90; backdrop-filter: blur(12px); }
+    .topbar-inner { max-width: 1360px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), var(--gold)); display: grid; place-items: center; font-weight: 900; font-size: 18px; color: #fff; box-shadow: 0 4px 16px rgba(225, 29, 72, 0.35); flex-shrink: 0; }
+    .brand h1 { font-size: 16px; font-weight: 900; line-height: 1.2; }
+    .brand span { font-size: 11px; color: var(--muted); display: block; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .pill-badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; background: var(--card-2); color: var(--text); border: 1px solid var(--border); display: inline-flex; align-items: center; gap: 5px; }
+    .pill-badge.gold { background: rgba(245, 158, 11, 0.16); color: #fde68a; border-color: rgba(245, 158, 11, 0.45); }
+    .pill-badge.green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: rgba(16, 185, 129, 0.45); }
+    .pill-badge.crimson { background: rgba(225, 29, 72, 0.16); color: #fda4af; border-color: rgba(225, 29, 72, 0.45); }
+    .pill-badge.cyan { background: rgba(6, 182, 212, 0.16); color: #67e8f9; border-color: rgba(6, 182, 212, 0.45); }
+    .pill-badge.purple { background: rgba(139, 92, 246, 0.16); color: #ddd6fe; border-color: rgba(139, 92, 246, 0.45); }
+
+    /* Layout: RTL Sidebar + Main Content */
+    .layout { max-width: 1360px; margin: 0 auto; display: flex; gap: 18px; padding: 16px; align-items: flex-start; }
+    .sidebar { width: 258px; flex-shrink: 0; background: #0d121b; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; }
+    .sidebar-title { font-size: 11px; color: var(--muted); font-weight: 800; padding: 6px 10px; margin-top: 6px; letter-spacing: .3px; }
+    .nav-btn { width: 100%; text-align: right; background: transparent; color: var(--muted); border: 1px solid transparent; border-radius: 10px; padding: 9px 12px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: 0.18s; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .nav-btn:hover { color: var(--text); background: var(--card-2); }
+    .nav-btn.active { background: linear-gradient(135deg, var(--accent), #be123c); color: #fff; border-color: transparent; box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35); }
+    .content-area { flex: 1; min-width: 0; }
+    .mobile-menu-btn { display: none; }
+
+    @media (max-width: 960px) {
+      .layout { flex-direction: column; padding: 12px; }
+      .mobile-menu-btn { display: inline-flex; }
+      .sidebar { width: 100%; position: static; max-height: none; display: none; }
+      .sidebar.open { display: block; }
+    }
+    @media (max-width: 600px) {
+      .topbar-inner { padding: 8px 12px; gap: 8px; }
+      .brand h1 { font-size: 14px; }
+      .brand span { display: none; }
+      .topbar-actions { width: 100%; justify-content: flex-start; gap: 6px; }
+      .topbar-actions button.sm, .topbar-actions .pill-badge { font-size: 10.5px; padding: 4px 8px; }
+    }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    @media (max-width: 900px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+    .card.highlight { border-color: rgba(225, 29, 72, 0.45); background: linear-gradient(150deg, #191522 0%, #131926 100%); }
+    .card.coach-card { border-color: rgba(16, 185, 129, 0.5); background: linear-gradient(145deg, #112420 0%, #131c2a 100%); }
+    .card.dietitian-card { border-color: rgba(139, 92, 246, 0.55); background: linear-gradient(145deg, #1b1530 0%, #131c2a 100%); }
+    .card-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); flex-wrap: wrap; }
+    .card-title { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+
+    .stat-box { background: var(--card-2); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 12px; text-align: center; }
+    .stat-box b { display: block; font-size: 21px; font-weight: 900; color: var(--green); }
+    .stat-box span { font-size: 11.5px; color: var(--muted); }
+
+    .phase-track { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 10px 0; }
+    @media (max-width: 720px) { .phase-track { grid-template-columns: repeat(2, 1fr); } }
+    .phase-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 11px; padding: 10px 8px; text-align: center; font-size: 11.5px; cursor: pointer; transition: 0.18s; }
+    .phase-item:hover { border-color: var(--gold); }
+    .phase-item.active { background: rgba(16, 185, 129, 0.18); border-color: var(--green); color: #fff; font-weight: 800; }
+
+    label { display: block; font-size: 12px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; background: #0d121b; color: var(--text); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 12px; font-size: 13.5px; outline: none; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    button { background: var(--accent); color: #fff; border: none; border-radius: var(--radius-sm); padding: 9px 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.18s; }
+    button:hover:not(:disabled) { filter: brightness(1.08); }
+    button:disabled { opacity: 0.48; cursor: not-allowed; }
+    button.secondary { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
+    button.gold { background: linear-gradient(135deg, var(--gold), #d97706); color: #0b0e14; }
+    button.green { background: linear-gradient(135deg, var(--green), #059669); color: #fff; }
+    button.blue { background: linear-gradient(135deg, var(--blue), #2563eb); color: #fff; }
+    button.purple { background: linear-gradient(135deg, var(--purple), #6d28d9); color: #fff; }
+    button.danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    button.sm { padding: 6px 10px; font-size: 11.5px; border-radius: 8px; }
+
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    .muted { font-size: 12px; color: var(--muted); }
+    .bar-wrap { margin-bottom: 10px; }
+    .bar-lbl { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+    .bar-track { height: 8px; background: var(--card-2); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--gold)); transition: width 0.35s ease; }
+
+    .meal-row { display: flex; gap: 10px; align-items: center; background: var(--card-2); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 10px; margin: 8px 0; }
+    .meal-row img { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; background: #0d121b; flex-shrink: 0; }
+    .meal-row > div:first-of-type { flex: 1; min-width: 0; }
+
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .pill { padding: 5px 11px; border-radius: 999px; font-size: 11.5px; background: var(--card-2); color: var(--muted); border: 1px solid transparent; cursor: pointer; font-weight: 700; }
+    .pill.on { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border-color: var(--green); }
+    .pill.on-purple { background: rgba(139, 92, 246, 0.18); color: #ddd6fe; border-color: var(--purple); }
+
+    .ai-box { background: linear-gradient(135deg, rgba(59, 130, 246, 0.12), rgba(16, 185, 129, 0.1)); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 13px; }
+    .warn-box { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); color: #fde68a; border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-top: 10px; }
+    .expired-banner { background: rgba(225, 29, 72, 0.16); border: 1px solid rgba(225, 29, 72, 0.5); color: #fda4af; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .chat-log { max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px; background: #0d121b; border-radius: 12px; border: 1px solid var(--border); }
+    .chat-msg { padding: 10px 12px; border-radius: 12px; max-width: 85%; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
+    .chat-msg.user { align-self: flex-start; background: linear-gradient(135deg, var(--accent), #be123c); color: #fff; }
+    .chat-msg.ai { align-self: flex-end; background: var(--card-2); border: 1px solid var(--border); color: var(--text); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { padding: 8px 6px; text-align: right; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    .win { color: var(--green); font-weight: 800; }
+
+    .timer-box { background: radial-gradient(circle at center, rgba(225, 29, 72, 0.18), rgba(11, 14, 20, 0.92)); border: 2px solid rgba(225, 29, 72, 0.45); border-radius: 18px; padding: 22px 16px; text-align: center; margin-bottom: 14px; }
+    .timer-box.rest { background: radial-gradient(circle at center, rgba(16, 185, 129, 0.18), rgba(11, 14, 20, 0.92)); border-color: rgba(16, 185, 129, 0.5); }
+    .timer-clock { font-size: 56px; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; margin: 6px 0; }
+    .combo-box { background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 14px; padding: 14px; margin-top: 10px; }
+    .combo-moves { font-size: 18px; font-weight: 900; color: var(--gold); direction: ltr; text-align: center; background: rgba(245, 158, 11, 0.1); padding: 10px; border-radius: 10px; margin-bottom: 10px; }
+    .fighter-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .fighter-card.top { border-color: var(--gold); box-shadow: 0 0 20px rgba(245, 158, 11, 0.15); }
+    .video-frame { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000; margin-top: 10px; }
+    .video-frame iframe, .video-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    #toast { position: fixed; top: 16px; left: 50%; transform: translate(-50%, -120px); background: var(--green); color: #052016; padding: 10px 18px; border-radius: 12px; font-weight: 800; font-size: 13px; z-index: 9999; transition: transform 0.28s ease; box-shadow: 0 10px 25px rgba(0,0,0,0.45); }
+    #toast.show { transform: translate(-50%, 0); }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.78); backdrop-filter: blur(5px); display: none; align-items: center; justify-content: center; z-index: 2000; padding: 16px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: 100%; max-width: 580px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .avatar-canvas { width: 100%; max-width: 340px; height: 270px; display: block; margin: 0 auto; cursor: grab; touch-action: pan-y; background: radial-gradient(circle at 50% 45%, rgba(225,29,72,0.12), transparent 68%); border-radius: 14px; border: 1px solid rgba(255,255,255,0.06); }
+    .habit-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; }
+    .habit-item.done { border-color: var(--green); background: rgba(16, 185, 129, 0.12); }
+    .ann-card { border-right: 4px solid var(--gold); background: var(--card-2); padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; }
+    .ann-card.urgent { border-right-color: var(--accent); background: rgba(225, 29, 72, 0.1); }
+  </style>
+  <!-- MuhkamGuard is embedded inline below; external file commented to prevent 404 -->
+  <!-- <script src="./security-guard.js"></script> -->
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="secondary sm mobile-menu-btn" onclick="$('#mainSidebar').classList.toggle('open')">☰</button>
+        <div class="brand-logo">W</div>
+        <div>
+          <h1>مُحكَم — أكاديمية الذئب</h1>
+          <span>The Wolf Academy · كيكبوكسينج، ملاكمة، تغذية رياضية، InBody ومتابعة الحلبة</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="pill-badge green" id="syncBadge">محلي</span>
+        <span class="pill-badge" id="roleBadge">👤 وضع المتدرب</span>
+        <button class="purple sm" id="dietitianBtn" onclick="openDietitianModal()">🥗 أخصائي التغذية</button>
+        <button class="secondary sm" id="ownerBtn" onclick="openOwnerModal()">🔐 دخول الكابتن / الإدارة</button>
+        <button class="danger sm hidden" id="logoutOwnerBtn" onclick="logoutOwner()">خروج من الإدارة</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="mainSidebar">
+      <div class="sidebar-title">التغذية والمتابعة اليومية</div>
+      <button class="nav-btn active" data-sec="home" onclick="goSec('home')">🏠 اليوم والدايت</button>
+      <button class="nav-btn" data-sec="routine" onclick="goSec('routine')">⚡ الروتين اليومي والتحديات</button>
+      <button class="nav-btn" data-sec="calc" onclick="goSec('calc')">⚖️ حاسبة الأكل</button>
+      <button class="nav-btn" data-sec="plan" onclick="goSec('plan')">🥗 الأنظمة والمكتبة (+380)</button>
+      <button class="nav-btn" data-sec="supps" onclick="goSec('supps')">💊 المكملات</button>
+      <button class="nav-btn" data-sec="coach" onclick="goSec('coach')">🤖 المدرب الذكي</button>
+      <button class="nav-btn" data-sec="inbody" onclick="goSec('inbody')">📏 InBody والمجسم التفاعلي</button>
+
+      <div class="sidebar-title">الحلبة والقتال</div>
+      <button class="nav-btn" data-sec="kb" onclick="goSec('kb')">🥊 الكيكبوكسينج والتكتيك</button>
+      <button class="nav-btn" data-sec="boxing" onclick="goSec('boxing')">🥇 الملاكمة (Boxing)</button>
+      <button class="nav-btn" data-sec="courses" onclick="goSec('courses')">🎓 كورسات الكباتن</button>
+      <button class="nav-btn" data-sec="sparring" onclick="goSec('sparring')">🔥 السبارينج والجوائز</button>
+      <button class="nav-btn" data-sec="live" onclick="goSec('live')">🎥 التحليل اللايف</button>
+      <button class="nav-btn" data-sec="arena" onclick="goSec('arena')">🏆 المنافسة والمتجر</button>
+
+      <div class="sidebar-title">بوابة النادي والإدارة</div>
+      <button class="nav-btn" data-sec="dietitians" onclick="goSec('dietitians')">👩‍⚕️ أخصائيو التغذية</button>
+      <button class="nav-btn" data-sec="manage" onclick="goSec('manage')">🏛️ النادي والمشتركين</button>
+      <button class="nav-btn" data-sec="settings" onclick="goSec('settings')">⚙️ الإعدادات والمزامنة</button>
+    </aside>
+
+    <main class="content-area" id="appContent"></main>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- Firebase Auth Modal (Staff / Coaches / Manager) -->
+  <div class="modal-bg" id="ownerModal">
+    <div class="modal-box">
+      <div class="card-header">
+        <h3 class="card-title">🔐 دخول الكابتن / الإدارة (Firebase Auth)</h3>
+        <button class="secondary sm" onclick="closeOwnerModal()">✕</button>
+      </div>
+      <p class="muted" style="margin-bottom:10px;">
+        لا توجد كلمات مرور أو مفاتيح سرية داخل الكود. يتم التحقق عبر Firebase Authentication للحسابات المعتمدة:
+        <code>manager@wolf-club.app</code>، <code>youssef@wolf-club.app</code>، <code>ahmed@wolf-club.app</code>.
+      </p>
+      <label for="ownerEmailInput">البريد الإلكتروني</label>
+      <input type="email" id="ownerEmailInput" placeholder="manager@wolf-club.app" />
+      <label for="ownerPassInput" style="margin-top:8px;">كلمة المرور</label>
+      <input type="password" id="ownerPassInput" placeholder="أدخل كلمة المرور..." onkeydown="if(event.key==='Enter')verifyOwnerPass()" />
+      <div class="row">
+        <button class="gold" onclick="verifyOwnerPass()">تسجيل الدخول</button>
+        <button class="secondary sm" onclick="sendPasswordReset()">استعادة كلمة المرور</button>
+        <button class="secondary sm" onclick="closeOwnerModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dietitian Code Modal -->
+  <div class="modal-bg" id="dietitianModal">
+    <div class="modal-box">
+      <div class="card-header">
+        <h3 class="card-title">🥗 دخول أخصائي / أخصائية التغذية</h3>
+        <button class="secondary sm" onclick="closeDietitianModal()">✕</button>
+      </div>
+      <label for="dietitianCodeInput">كود الدخول الخاص بك</label>
+      <input type="text" id="dietitianCodeInput" placeholder="مثال: NUT-OSAMA" onkeydown="if(event.key==='Enter')verifyDietitianCode()" />
+      <div class="row">
+        <button class="purple" onclick="verifyDietitianCode()">دخول لوحة التغذية</button>
+        <button class="secondary" onclick="closeDietitianModal()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Modal -->
+  <div class="modal-bg" id="videoModal">
+    <div class="modal-box" style="max-width:740px;">
+      <div class="card-header">
+        <h3 class="card-title" id="videoModalTitle">مشاهدة الفيديو</h3>
+        <button class="secondary sm" onclick="closeVideoModal()">✕</button>
+      </div>
+      <div id="videoModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       0. INTEGRATED SECURITY GUARD (MuhkamGuard)
+       ===================================================================== */
+    (function (global) {
+      'use strict';
+      if (global.MuhkamGuard) return;
+      const STAFF_ROLES = Object.freeze({
+        'manager@wolf-club.app': 'admin',
+        'ahmed@wolf-club.app': 'coach_kb',
+        'youssef@wolf-club.app': 'coach_bx'
+      });
+      const ATTEMPT_KEY = 'mk_guard_attempts_v1';
+      const MAX_ATTEMPTS = 5;
+      const LOCK_DURATION_MS = 15 * 60 * 1000;
+
+      const escapeHtml = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+      const sanitizePathSegment = (seg, fallback = 'default') => (String(seg || '').trim().replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 64) || fallback);
+      const normalizeEmail = (email) => String(email || '').trim().toLowerCase();
+      const maskPhone = (phone) => {
+        const d = String(phone || '').replace(/\D/g, '');
+        return d.length < 4 ? '••••' : `${d.slice(0, 3)}••••${d.slice(-2)}`;
+      };
+      const isJwtExpired = (tok) => {
+        if (!tok || typeof tok !== 'string') return true;
+        const parts = tok.split('.');
+        if (parts.length !== 3) return true;
+        try {
+          const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+          return payload.exp ? Date.now() >= payload.exp * 1000 : false;
+        } catch (_) { return true; }
+      };
+      const readAttempts = () => {
+        try { const d = JSON.parse(sessionStorage.getItem(ATTEMPT_KEY) || '{}'); return { count: Number(d.count)||0, lockedUntil: Number(d.lockedUntil)||0 }; }
+        catch (_) { return { count: 0, lockedUntil: 0 }; }
+      };
+      const writeAttempts = (d) => { try { sessionStorage.setItem(ATTEMPT_KEY, JSON.stringify(d)); } catch (_) {} };
+      const checkBruteForceLock = () => {
+        const st = readAttempts(), now = Date.now();
+        return (st.lockedUntil && now < st.lockedUntil) ? { locked: true, retryAfterSec: Math.ceil((st.lockedUntil - now)/1000) } : { locked: false, retryAfterSec: 0 };
+      };
+      const registerFailedLogin = () => {
+        const st = readAttempts(), count = st.count + 1;
+        const lockedUntil = count >= MAX_ATTEMPTS ? Date.now() + LOCK_DURATION_MS : 0;
+        writeAttempts({ count, lockedUntil });
+        return { count, lockedUntil };
+      };
+      const clearLoginAttempts = () => writeAttempts({ count: 0, lockedUntil: 0 });
+      const getStaffRole = (email) => STAFF_ROLES[normalizeEmail(email)] || 'member';
+      const validateSnapshot = (snap) => {
+        if (!snap || typeof snap !== 'object') return { ok: false };
+        const n = String(snap.n || '').trim();
+        const did = sanitizePathSegment(snap.did, 'WOLF-LOCAL');
+        const tp = Number(snap.tp), wp = Number(snap.wp), td = Number(snap.td), t = Number(snap.t);
+        if (!n || n.length > 80 || !Number.isFinite(tp) || tp < 0 || tp > 5000000) return { ok: false };
+        return { ok: true, payload: { n: escapeHtml(n), did, tp: Math.round(tp), wp: Math.max(0, Math.round(wp||0)), td: Math.max(0, Math.round(td||0)), t: Math.round(t||Date.now()) } };
+      };
+      global.MuhkamGuard = Object.freeze({ escapeHtml, sanitizePathSegment, normalizeEmail, maskPhone, isJwtExpired, checkBruteForceLock, registerFailedLogin, clearLoginAttempts, getStaffRole, validateSnapshot });
+    })(window);
+
+    /* =====================================================================
+       1. CONSTANTS, STATE & STORAGE
+       ===================================================================== */
+    const STORAGE_KEY = 'muhkam_unified_v5';
+    const WORKER_PROXY_URL = 'https://shiny-bar-2f21.alihani8131.workers.dev';
+    const DEFAULT_DB_URL = 'https://diet-86332-default-rtdb.europe-west1.firebasedatabase.app';
+    const RTDB_PATHS = ['muhkam_rooms', 'mk_pub', 'mk_prog', 'mk_test', 'rooms', 'wolf_teams'];
+    const STAFF_EMAILS = ['manager@wolf-club.app', 'youssef@wolf-club.app', 'ahmed@wolf-club.app'];
+
+    const esc = window.MuhkamGuard.escapeHtml;
+    const z2 = (n) => String(n).padStart(2, '0');
+    const dk = (d = new Date()) => `${d.getFullYear()}-${z2(d.getMonth() + 1)}-${z2(d.getDate())}`;
+    const backDate = (daysAgo) => { const d = new Date(); d.setDate(d.getDate() - daysAgo); return dk(d); };
+    const parseLocalDate = (s) => {
+      if (!s) return new Date();
+      const p = String(s).split('-').map(Number);
+      return p.length === 3 ? new Date(p[0], p[1] - 1, p[2]) : new Date(s);
+    };
+    const daysDiff = (a, b) => {
+      const da = parseLocalDate(a), db = parseLocalDate(b);
+      da.setHours(0,0,0,0); db.setHours(0,0,0,0);
+      return Math.round((da - db) / 86400000);
+    };
+    const normAr = (str) => String(str || '').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ً-ْ]/g,'').trim();
+    const genDeviceId = () => { const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let o='WOLF-'; for(let i=0;i<6;i++) o+=c[Math.floor(Math.random()*c.length)]; return o; };
+    const genCode = (p='KB-') => { const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let o=p; for(let i=0;i<6;i++) o+=c[Math.floor(Math.random()*c.length)]; return o; };
+
+    const defaultState = () => ({
+      sec: 'home',
+      routineMode: 'full', // full | mini (two-minute)
+      isOwner: false,
+      staffRole: 'member',
+      ownerEmail: '',
+      ownerAuthToken: '',
+      ownerUid: '',
+      activeDietitianId: null,
+      activeSubCode: 'WOLF-2026',
+      p: {
+        name: 'علي هاني', w: 75, startW: 75, targetW: 70, h: 175, a: 20, s: 'm', act: 1.55,
+        sport: 'kickboxing', g: 'bal', diet: 'bal', startDate: dk(), customProt: 2.1, customFatPct: 26,
+        fixedKcal: 0, noVegPref: true
+      },
+      days: {}, wt: [], ib: [], pts: 60, earn: 60,
+      pl: [{ d: dk(), n: 60, why: 'رصيد بداية أكاديمية مُحكَم' }],
+      rivals: [], customPlan: null, planNote: '', aiIbReport: '',
+      supps: [
+        { id: 'sp1', n: 'كرياتين مونوهيدرات (Quamtrax Pure)', dose: '5 جم يوميًا مع الماء', why: 'قوة انفجارية في اللكمات والركلات والجيم' },
+        { id: 'sp2', n: 'أوميجا 3 (Omega-3)', dose: '1000-2000 مجم مع الغداء', why: 'دعم المفاصل وتقليل الالتهابات' },
+        { id: 'sp3', n: 'مغنيسيوم كيليت + زنك', dose: 'مساءً قبل النوم', why: 'استشفاء عضلي وعصبي ونوم أعمق' }
+      ],
+      suppLog: {}, libFilter: 'all', libTagFilter: 'all', libSearch: '',
+      calc: { foodIdx: 0, grams: 150, swapIdx: 0, cat: 'all', q: '' },
+      coach: { auto: 1, stepIdx: 0, adjKcal: 0, refeedUntil: null, lastReview: null, note: '', history: [] },
+      chat: [],
+      habits: [
+        { id: 'h1', title: 'إحماء وحبل قفز 10 دقائق', miniTitle: 'قفز حبل سريع 45 ثانية', done: false, pts: 10 },
+        { id: 'h2', title: 'مراجعة تكنيك اللكم والركل أمام المرآة (3 جولات)', miniTitle: '20 Jab-Cross أمام المرآة', done: false, pts: 15 },
+        { id: 'h3', title: 'جلسة سبارينج خفيفة / تركيز وتفادي', miniTitle: '10 حركات Slip & Roll', done: false, pts: 20 },
+        { id: 'h4', title: 'إطالات ومرونة وتهدئة 10 دقائق', miniTitle: 'إطالة كتف وورك 30 ثانية', done: false, pts: 10 }
+      ],
+      challenges: [
+        { id: 'ch1', title: 'تحدي الـ 100 لكمة سريعة', desc: 'نفّذ 100 لكمة نظيفة بحراسة مرتفعة بدون توقف.', reward: 25, done: false },
+        { id: 'ch2', title: 'التزام البروتين 3 أيام متتالية', desc: 'حقق 90% من هدف البروتين اليومي.', reward: 40, done: false },
+        { id: 'ch3', title: 'الترطيب الكامل (2.5 لتر ماء)', desc: 'أنهِ هدف الماء والإلكترولايت في يوم التمرين.', reward: 15, done: false }
+      ],
+      fighters: [
+        { id: 'f1', name: 'الذئب الأحمر (علي)', weightClass: '75 كجم - متوسط', wins: 14, losses: 2, points: 340, discipline: 94, reward: 'وجبة مفتوحة + أولوية اختيار شريك السبارينج' },
+        { id: 'f2', name: 'صقر الحلبة (يوسف)', weightClass: '77 كجم - فوق المتوسط', wins: 12, losses: 3, points: 305, discipline: 88, reward: 'خصم 20% على الاشتراك الشهري + جلسة تكتيك خاصة' },
+        { id: 'f3', name: 'عاصفة اللكم (أحمد)', weightClass: '70 كجم - خفيف', wins: 10, losses: 4, points: 260, discipline: 82, reward: 'شهادة انضباط قتالي + كيس سناك رياضي' },
+        { id: 'f4', name: 'ظل الرينج (كريم)', weightClass: '80 كجم - ثقيل خفيف', wins: 8, losses: 5, points: 210, discipline: 74, reward: 'فرصة تحدي المركز الثالث هذا الأسبوع' }
+      ],
+      videos: [
+        { id: 'v1', title: 'أساسيات الوقفة القتالية والـ Jab / Cross', cat: 'ملاكمة', url: 'https://www.youtube.com/watch?v=0647y1b9L48', notes: 'حافظ على الكوعين قريبين من الضلوع والذقن منخفضًا.' },
+        { id: 'v2', title: 'ركلة الراوند هاوس المنخفضة (Low Kick) وتدوير الورك', cat: 'كيك بوكسينج', url: 'https://www.youtube.com/watch?v=3m2b0l0i9fY', notes: 'ارتكز على مشط قدم الارتكاز وادفع بالورك بوضوح.' },
+        { id: 'v3', title: 'تمارين الانفجار البدني والرشاقة للقتال', cat: 'لياقة وبدني', url: 'https://www.youtube.com/watch?v=1v1k1g1m1n1', notes: 'سرعة عالية في أول 15 ثانية من كل جولة.' }
+      ],
+      videoCatFilter: 'الكل',
+      dietitians: [
+        { id: 'dt1', name: 'كابتن أسامة سعيد', role: 'مدرب تغذية رياضية', code: 'NUT-OSAMA', specialty: 'تنشيف وبناء عضل للمقاتلين والرياضيين', phone: '01022222222', active: true },
+        { id: 'dt2', name: 'د. سارة محمود', role: 'أخصائية تغذية علاجية ورياضية', code: 'NUT-SARA', specialty: 'أنظمة مرنة وتنظيم هرموني وحساسية طعام', phone: '01033333333', active: true }
+      ],
+      subscribers: [
+        { id: 's1', name: 'علي هاني العجيري', phone: '01000000000', plan: 'كيك بوكسينج + جيم (شهري)', endDate: '2026-12-31', code: 'WOLF-2026', active: true, dietitianId: 'dt1', targetKcal: 2300, targetProt: 165, note: 'يفضّل الوجبات بدون خضروات، صدور إيرفراير وبطاطس وتورتيلا وتمر.', assignedPlan: [] },
+        { id: 's2', name: 'يوسف محمود', phone: '01011111111', plan: 'ملاكمة وكيك بوكسينج', endDate: '2026-12-28', code: 'KB-YOUSSEF', active: true, dietitianId: 'dt1', targetKcal: 2400, targetProt: 175, note: 'تركيز على الكارب حول تمرين المساء.', assignedPlan: [] },
+        { id: 's3', name: 'مريم أحمد', phone: '01044444444', plan: 'تغذية ولياقة', endDate: '2027-01-15', code: 'KB-MARYAM', active: true, dietitianId: 'dt2', targetKcal: 1750, targetProt: 120, note: 'خطة متوازنة 4 وجبات يوميًا.', assignedPlan: [] }
+      ],
+      selectedSubId: 's1',
+      announcements: [
+        { id: 'a1', title: 'تحديث النسخة الموحّدة v5 — أكاديمية الذئب', body: 'تمت إضافة مجسم InBody التفاعلي الدوّار، الروتين اليومي (كامل / دقيقتين)، التحديات، إدارة الفيديوهات والإعلانات، مع الحفاظ على كل طبقات الحماية.', date: dk(), urgent: false }
+      ],
+      aiMemory: [
+        'الهدف الافتراضي: احترام رقم السعرات المكتوب في الطلب بدقة (مثل 2400 سعرة)',
+        'تفضيل الوجبات: صدور دجاج إيرفراير، أرز/بطاطس، تورتيلا، تمر، وبدون خضروات عند تفعيل الخيار'
+      ],
+      courses: [
+        { id: 'c1', title: 'أساسيات الملاكمة (الوقفة + الجاب والكروس + حركة القدمين)', coach: 'كابتن يوسف', level: 'مبتدئ', category: 'ملاكمة', price: 'مجاني للمشتركين', url: 'https://www.youtube.com/watch?v=0647y1b9L48', desc: 'سلسلة عملية من 6 دروس لإتقان الوقفة القتالية واللكمات المستقيمة.' },
+        { id: 'c2', title: 'احتراف الركلات المنخفضة (Low Kick) في الكيكبوكسينج', coach: 'كابتن أحمد', level: 'متوسط', category: 'كيك بوكسينج', price: '150 ج.م', url: 'https://www.youtube.com/watch?v=3m2b0l0i9fY', desc: 'كيف تضرب الـ Low Kick بأقصى قوة وتدوير ورك مع حماية الدفاع.' }
+      ],
+      boxingLog: [],
+      liveFeedback: [],
+      set: {
+        voiceOut: 0,
+        fb: { url: DEFAULT_DB_URL, webApiKey: '', room: 'wolf-academy-room', path: 'muhkam_rooms', name: 'علي هاني', deviceId: genDeviceId(), on: 0 }
+      }
+    });
+
+    function mergeState(saved) {
+      const def = defaultState();
+      if (!saved || typeof saved !== 'object') return def;
+      return {
+        ...def, ...saved,
+        p: { ...def.p, ...(saved.p || {}) },
+        calc: { ...def.calc, ...(saved.calc || {}) },
+        coach: { ...def.coach, ...(saved.coach || {}) },
+        habits: Array.isArray(saved.habits) && saved.habits.length ? saved.habits : def.habits,
+        challenges: Array.isArray(saved.challenges) && saved.challenges.length ? saved.challenges : def.challenges,
+        videos: Array.isArray(saved.videos) && saved.videos.length ? saved.videos : def.videos,
+        announcements: Array.isArray(saved.announcements) && saved.announcements.length ? saved.announcements : def.announcements,
+        dietitians: Array.isArray(saved.dietitians) && saved.dietitians.length ? saved.dietitians : def.dietitians,
+        subscribers: Array.isArray(saved.subscribers) && saved.subscribers.length ? saved.subscribers : def.subscribers,
+        aiMemory: Array.isArray(saved.aiMemory) ? saved.aiMemory : def.aiMemory,
+        courses: Array.isArray(saved.courses) && saved.courses.length ? saved.courses : def.courses,
+        boxingLog: Array.isArray(saved.boxingLog) ? saved.boxingLog : def.boxingLog,
+        set: { ...def.set, ...(saved.set || {}), fb: { ...def.set.fb, ...((saved.set || {}).fb || {}) } }
+      };
+    }
+
+    let S = (() => {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('muhkam_unified_v4') || localStorage.getItem('muhkam_unified_v3');
+        return mergeState(raw ? JSON.parse(raw) : null);
+      } catch (_) { return defaultState(); }
+    })();
+
+    let BUSY = false, SG = null;
+    let AVATAR_ROT = 0.35, AVATAR_DRAG = false, AVATAR_LAST_X = 0;
+
+    const $ = (sel) => document.querySelector(sel);
+    const valOf = (id) => { const el = document.getElementById(id); return el ? el.value : ''; };
+    function toast(msg) {
+      const t = document.getElementById('toast'); if (!t) return;
+      t.textContent = msg; t.classList.add('show');
+      clearTimeout(toast._tm); toast._tm = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+    function save() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(S)); } catch (_) {}
+      scheduleSyncPush();
+    }
+    const dayObj = (k = dk()) => S.days[k] || (S.days[k] = { m: [], aw: {}, fast: 0, wo: 0, dayType: 'auto', water: 0, electro: 0 });
+    const dayTotals = (k = dk()) => (S.days[k] ? S.days[k].m : []).reduce((a, x) => ({ k: a.k+(+x.k||0), p: a.p+(+x.p||0), c: a.c+(+x.c||0), f: a.f+(+x.f||0) }), { k:0, p:0, c:0, f:0 });
+
+    /* =====================================================================
+       2. FOODS, DIETS & +380 MEAL LIBRARY
+       ===================================================================== */
+    const FOOD_CATS = { all:'الكل', protein:'🥩 لحوم ودواجن وبيض', fish:'🐟 أسماك', dairy:'🧀 ألبان وأجبان', carb:'🍚 نشويات', bread:'🫓 خبز مصري', egy:'🍲 أكلات مصرية', legume:'🫘 بقوليات وخضار', fruit:'🍎 فواكه', fat:'🥑 دهون ومكسرات' };
+    const FOODS = [
+      { id:'ch_ck', cat:'protein', n:'صدور دجاج مشوية / إيرفراير (مطهي)', k:155, p:31, c:0, f:3.2 },
+      { id:'ch_th', cat:'protein', n:'أوراك دجاج مخلية مشوية بدون جلد', k:195, p:25, c:0, f:10 },
+      { id:'shish', cat:'protein', n:'شيش طاووق دجاج مشوي', k:175, p:26, c:2, f:6.5 },
+      { id:'beef_lean', cat:'protein', n:'لحم بقري أحمر صافي مشوي / مسلوق', k:210, p:28, c:0, f:10 },
+      { id:'kofta', cat:'protein', n:'كفتة مشوية على الفحم', k:265, p:21, c:4, f:18 },
+      { id:'kebda', cat:'protein', n:'كبدة إسكندراني / مشوية', k:195, p:24, c:4, f:9 },
+      { id:'turkey', cat:'protein', n:'صدور رومي مدخن / مشوي', k:135, p:27, c:1, f:2.2 },
+      { id:'egg_100', cat:'protein', n:'بيض كامل مسلوق / أومليت', k:143, p:12.6, c:0.7, f:9.5 },
+      { id:'egg_w', cat:'protein', n:'بياض بيض مطهي', k:52, p:11, c:0.7, f:0.2 },
+      { id:'whey', cat:'protein', n:'واي بروتين (Whey Protein)', k:380, p:78, c:6, f:4 },
+      { id:'tilapia_gr', cat:'fish', n:'سمك بلطي مشوي بالردة', k:135, p:26, c:1, f:2.8 },
+      { id:'mackerel', cat:'fish', n:'سمك ماكريل مشوي / سنجاري', k:235, p:23, c:1, f:15 },
+      { id:'tuna_w', cat:'fish', n:'تونة مصفاة بالماء', k:116, p:26, c:0, f:1 },
+      { id:'shrimp', cat:'fish', n:'جمبري مشوي / مسلوق', k:99, p:21, c:0.2, f:1.1 },
+      { id:'qurish', cat:'dairy', n:'جبنة قريش مصرية قليلة الدسم', k:98, p:14, c:3.5, f:3 },
+      { id:'feta_lt', cat:'dairy', n:'جبنة فيتا لايت', k:165, p:12, c:4, f:11 },
+      { id:'yogurt_gr', cat:'dairy', n:'زبادي يوناني سادة', k:95, p:10, c:4, f:4 },
+      { id:'milk_skim', cat:'dairy', n:'حليب خالي الدسم', k:35, p:3.4, c:5, f:0.2 },
+      { id:'oats', cat:'carb', n:'شوفان حبة كاملة (جاف)', k:379, p:13.2, c:67.7, f:6.5 },
+      { id:'rice_ck', cat:'carb', n:'أرز أبيض / بسمتي مطهي', k:135, p:2.7, c:28, f:1.2 },
+      { id:'pasta_red', cat:'carb', n:'مكرونة بالصلصة الحمراء', k:150, p:4.5, c:27, f:2.5 },
+      { id:'freekeh', cat:'carb', n:'فريك مطهي مفلفل', k:142, p:4.8, c:27, f:1.5 },
+      { id:'potato', cat:'carb', n:'بطاطس مسلوقة / مشوية إيرفراير', k:87, p:1.9, c:20.1, f:0.1 },
+      { id:'sweet_pot', cat:'carb', n:'بطاطا حلوة مشوية', k:90, p:2, c:20.7, f:0.2 },
+      { id:'baladi', cat:'bread', n:'خبز بلدي مصري', k:255, p:8.5, c:51, f:1.5 },
+      { id:'tortilla', cat:'bread', n:'خبز تورتيلا', k:295, p:8, c:49, f:7 },
+      { id:'toast_br', cat:'bread', n:'توست بني', k:248, p:9.5, c:44, f:3.5 },
+      { id:'koshary', cat:'egy', n:'كشري مصري كامل', k:165, p:5.2, c:29, f:3.2 },
+      { id:'mahshi_kr', cat:'egy', n:'محشي كرنب / ورق عنب', k:145, p:3.2, c:25, f:3.6 },
+      { id:'foul', cat:'legume', n:'فول مدمس سادة', k:110, p:7.6, c:19.6, f:0.4 },
+      { id:'salad', cat:'legume', n:'سلطة خضراء بلدي', k:25, p:1.1, c:5, f:0.2 },
+      { id:'dates', cat:'fruit', n:'تمر رطب / بلح', k:282, p:2.5, c:75, f:0.4 },
+      { id:'banana', cat:'fruit', n:'موز بلدي / مستورد', k:89, p:1.1, c:22.8, f:0.3 },
+      { id:'guava', cat:'fruit', n:'جوافة طازجة', k:68, p:2.6, c:14.3, f:1 },
+      { id:'olive', cat:'fat', n:'زيت زيتون / سمن بلدي', k:884, p:0, c:0, f:100 },
+      { id:'pb', cat:'fat', n:'زبدة فول سوداني طبيعية', k:588, p:25, c:20, f:50 },
+      { id:'nuts', cat:'fat', n:'مكسرات مشكلة', k:607, p:20, c:21, f:54 }
+    ];
+
+    const DIETS = {
+      bal: { name:'⚖️ متوازن ومرن', prot:1.8, fatPct:0.28 },
+      hp: { name:'🥩 عالي البروتين', prot:2.2, fatPct:0.25 },
+      hybrid: { name:'🥊 رياضي هجين (حديد + قتال)', prot:2.1, fatPct:0.24 },
+      carbcycle: { name:'🔄 تدوير الكارب', prot:2.0, fatPct:0.25 },
+      lowcarb: { name:'🥗 منخفض الكارب', prot:2.0, fatPct:0.42 },
+      keto: { name:'🥑 كيتو', prot:1.7, fatPct:0.70 },
+      fast: { name:'⏳ صيام متقطع', prot:1.9, fatPct:0.27 }
+    };
+    const DAY_TYPES = {
+      auto: { lb:'⚖️ يوم عادي', kBonus:0 },
+      gym: { lb:'🏋️ تمرين جيم', kBonus:120 },
+      kickboxing: { lb:'🥊 كيكبوكسينج / سبارينج', kBonus:220 },
+      cardio: { lb:'🏃 كارديو / جري', kBonus:160 },
+      double: { lb:'🔥 حصة مزدوجة', kBonus:300 },
+      rest: { lb:'🧘 راحة واستشفاء', kBonus:-120 }
+    };
+    const PHASES = [
+      { id:0, name:'المرحلة 1: التمهيد', pct:10, desc:'عجز لطيف 10% لتعويد الجسم وحماية طاقة التمرين.' },
+      { id:1, name:'المرحلة 2: الحرق المتوازن', pct:15, desc:'عجز 15% لحرق الدهون بثبات مع دعم الاستشفاء.' },
+      { id:2, name:'المرحلة 3: التنشيف المركز', pct:20, desc:'عجز 20% لكسر الثبات مع توجيه الكارب حول التمرين.' },
+      { id:3, name:'إنعاش الأيض (Refeed)', pct:0, desc:'رفع السعرات للثبات 48 ساعة لإعادة شحن الجليكوجين.' }
+    ];
+    const SUPP_DB = [
+      { n:'كرياتين مونوهيدرات', dose:'5 جم يوميًا مع الماء', why:'قوة انفجارية لللكمات والركلات والأوزان.' },
+      { n:'واي بروتين (Whey)', dose:'1 سكوب بعد التمرين', why:'استشفاء عضلي وسد عجز البروتين.' },
+      { n:'إلكترولايت / أملاح', dose:'أثناء حصة الكيكبوكسينج', why:'تعويض الأملاح ومنع الشد العضلي.' },
+      { n:'مغنيسيوم كيليت + زنك', dose:'مساءً قبل النوم', why:'استشفاء عصبي ونوم أعمق.' },
+      { n:'أوميجا 3', dose:'1000-2000 مجم مع وجبة', why:'دعم المفاصل وتقليل الالتهابات.' }
+    ];
+
+    const MEAL_LIB = (() => {
+      const list = [
+        { id:'ml1', n:'200 جم صدور دجاج إيرفراير + 180 جم أرز بسمتي', t:'l', k:540, p:54, c:54, f:9, e:'🍗', tags:['highp','airfryer','noveg'] },
+        { id:'ml2', n:'شوفان 60 جم + موزة + سكوب واي بروتين', t:'f', k:425, p:32, c:58, f:7, e:'🥣', tags:['highp','noveg','fast'] },
+        { id:'ml3', n:'200 جم جبنة قريش + بيضتان + نصف رغيف بلدي', t:'f', k:445, p:38, c:31, f:16, e:'🧀', tags:['highp','noveg','budget'] },
+        { id:'ml4', n:'220 جم سمك بلطي مشوي + 200 جم بطاطس مشوية', t:'l', k:470, p:52, c:42, f:7, e:'🐟', tags:['highp','lowcal','noveg','budget'] },
+        { id:'ml5', n:'⚡ قبل التمرين: 3 تمرات + موزة + قهوة سادة', t:'pre', k:185, p:2, c:45, f:0.5, e:'⚡', tags:['fast','noveg','lowcal'] },
+        { id:'ml6', n:'🔋 بعد التمرين: سكوب بروتين + 150 جم بطاطا حلوة', t:'post', k:270, p:26, c:35, f:2, e:'🔋', tags:['highp','noveg','fast','lowcal'] },
+        { id:'ml7', n:'علبة تونة مصفاة + رغيف تورتيلا', t:'d', k:320, p:36, c:22, f:6, e:'🌯', tags:['highp','lowcal','noveg','fast'] },
+        { id:'ml8', n:'زبادي يوناني 180 جم + 15 جم مكسرات', t:'s', k:260, p:21, c:8, f:15, e:'🥛', tags:['lowcal','noveg','fast'] }
+      ];
+      let idx = 10;
+      const bfP = [
+        ['150 جم فول مدمس بالليمون',165,11,29,1,'🫘',['budget','noveg']], ['200 جم جبنة قريش بزيت الزيتون',245,28,7,11,'🧀',['highp','noveg','budget']],
+        ['3 بيضات مسلوقة',234,20,2,16,'🥚',['noveg','fast','budget']], ['4 بياض بيض + بيضة كاملة',185,29,2,6,'🍳',['highp','lowcal','noveg']],
+        ['200 جم زبادي يوناني + سكوب واي',304,43,10,9,'🥛',['highp','noveg','fast']], ['120 جم صدور رومي مدخن + بيضة',240,39,2,8,'🥪',['highp','lowcal','noveg','fast']]
+      ];
+      const bfC = [['نصف رغيف بلدي',115,4,23,1],['رغيف بلدي كامل',230,8,46,1.5],['رغيف تورتيلا',133,4,22,3],['شريحتين توست بني',140,5,25,2],['50 جم شوفان',225,9,37,4],['120 جم بطاطس مسلوقة',104,2,24,0],['3 تمرات',70,0.6,18,0]];
+      bfP.forEach(([an,ak,ap,ac,af,ae,at])=>bfC.forEach(([bn,bk,bp,bc,bf])=>list.push({id:'ml_'+(idx++),n:`${an} + ${bn}`,t:'f',k:Math.round(ak+bk),p:Math.round(ap+bp),c:Math.round(ac+bc),f:Math.round(af+bf),e:ae,tags:[...new Set([...at,(ap+bp>=30?'highp':'')])]})));
+      const lM = [
+        ['180 جم صدور دجاج إيرفراير',279,56,0,6,'🍗',['highp','airfryer','noveg']], ['220 جم صدور دجاج مشوية',341,68,0,7,'🍗',['highp','noveg']],
+        ['180 جم لحم بقري أحمر مشوي',378,50,0,18,'🥩',['highp','noveg']], ['220 جم سمك بلطي مشوي',297,57,2,6,'🐟',['highp','budget','noveg']],
+        ['200 جم كبدة إسكندراني',390,48,8,18,'🥩',['highp','budget','noveg']], ['180 جم شيش طاووق مشوي',315,47,4,12,'🍢',['highp','airfryer','noveg']],
+        ['200 جم جمبري مشوي',198,42,1,2,'🍤',['highp','lowcal','noveg']], ['160 جم تونة مصفاة',186,42,0,1.5,'🐟',['highp','lowcal','fast','noveg']]
+      ];
+      const lC = [['180 جم أرز بسمتي',243,5,50,2],['220 جم بطاطس إيرفراير',191,4,44,0.5],['180 جم مكرونة صلصة',270,8,49,4],['150 جم فريك مفلفل',213,7,40,2],['200 جم بطاطا حلوة',180,4,41,0.4],['رغيف تورتيلا كبير',165,4.5,28,3.5],['رغيف بلدي مصري',230,8,46,1.5]];
+      lM.forEach(([an,ak,ap,ac,af,ae,at])=>lC.forEach(([bn,bk,bp,bc,bf])=>list.push({id:'ml_'+(idx++),n:`${an} + ${bn}`,t:'l',k:Math.round(ak+bk),p:Math.round(ap+bp),c:Math.round(ac+bc),f:Math.round(af+bf),e:ae,tags:[...new Set([...at,(ak+bk<=480?'lowcal':'')])]})));
+      const dB = [
+        ['250 جم جبنة قريش',245,35,9,8,'🧀',['highp','budget','noveg']], ['علبة تونة مصفاة',139,31,0,1,'🐟',['highp','lowcal','fast','noveg']],
+        ['200 جم زبادي يوناني',190,20,8,8,'🥛',['lowcal','fast','noveg']], ['150 جم صدور دجاج إيرفراير',232,46,0,5,'🍗',['highp','airfryer','lowcal','noveg']],
+        ['4 بياض بيض + بيضة',185,29,2,6,'🥚',['highp','lowcal','noveg']], ['150 جم صدور رومي مدخن',202,40,1.5,3.3,'🥪',['highp','lowcal','fast','noveg']]
+      ];
+      const dA = [['رغيف تورتيلا متوسط',133,4,22,3,['noveg']],['15 جم مكسرات',91,3,3,8,['noveg']],['نصف رغيف بلدي',115,4,23,1,['noveg']],['100 جم بطاطس مسلوقة',87,2,20,0,['noveg','lowcal']],['سلطة خضراء بزيت زيتون',75,1,6,5,[]]];
+      dB.forEach(([an,ak,ap,ac,af,ae,at])=>dA.forEach(([bn,bk,bp,bc,bf,bt])=>list.push({id:'ml_'+(idx++),n:`${an} + ${bn}`,t:'d',k:Math.round(ak+bk),p:Math.round(ap+bp),c:Math.round(ac+bc),f:Math.round(af+bf),e:ae,tags:[...new Set([...at.filter(x=>x!=='noveg'),...bt])]})));
+      const snacks = [
+        ['180 جم زبادي يوناني + 15 جم مكسرات',262,21,10,15,'🥛'], ['3 تمرات + 20 جم لوز',192,5,24,11,'🌴'],
+        ['سكوب واي بروتين بالماء',114,23.5,2,1.2,'💪'], ['150 جم بطاطا حلوة مشوية',135,3,31,0.3,'🍠'],
+        ['2 بيضة مسلوقة بالكمون',156,13.8,1,10.5,'🥚'], ['ثمرة جوافة + 10 جم سوداني',135,5,20,5,'🍐']
+      ];
+      snacks.forEach(([n,k,p,c,f,e])=>list.push({id:'ml_'+(idx++),n,t:'s',k,p,c,f,e,tags:['noveg','fast','lowcal']}));
+      return list;
+    })();
+
+    const mealImgSvg = (emoji='🍽️') => 'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120"><rect width="100%" height="100%" fill="#1c2434"/><text x="50%" y="64%" font-size="52" text-anchor="middle">${emoji}</text></svg>`);
+
+    function ibA() {
+      const a = S.ib; if (a.length < 2) return null;
+      const x = a[a.length-1], y = a[a.length-2];
+      const df = +(x.fat - y.fat).toFixed(1), ds = +(x.smm - y.smm).toFixed(1);
+      let m = '', loss = 0;
+      if (df < 0 && ds >= 0) m = 'تنشيف ممتاز ✅ نزلت الدهون مع ثبات/زيادة العضلات';
+      else if (ds < -0.5) { m = `⚠️ فقدان عضلات سريع (${ds} كجم): خففنا العجز ورفعنا البروتين`; loss = 1; }
+      else m = 'تابع البروتين اليومي والكارب حول التمرين';
+      return { m, df, ds, loss };
+    }
+
+    function getCoachState(k = dk()) {
+      const p = S.p, ib = S.ib[S.ib.length-1], an = ibA();
+      const bmr = ib && ib.bmr ? +ib.bmr : 10*(+p.w||75) + 6.25*(+p.h||175) - 5*(+p.a||20) + (p.s==='m'?5:-161);
+      const tdee = Math.round(bmr * (+p.act || 1.55));
+      const weeksElapsed = Math.floor(Math.max(0, daysDiff(k, p.startDate||k))/7);
+      const inRefeed = S.coach.refeedUntil && k <= S.coach.refeedUntil;
+      let phaseIdx = S.coach.auto ? Math.min(2, Math.floor(weeksElapsed/2)) : (S.coach.stepIdx||0);
+      if (inRefeed) phaseIdx = 3;
+      let deficitPct = p.g==='keep'||inRefeed ? 0 : (p.g==='gain' ? -0.10 : ([0.10,0.15,0.20][Math.min(2,phaseIdx)]||0.15));
+      let protBonus = (an && an.loss && deficitPct>0) ? 0.2 : 0;
+      const dObj = S.days[k] || { dayType:'auto' };
+      const dtInfo = DAY_TYPES[dObj.dayType||'auto'] || DAY_TYPES.auto;
+      const kc = p.fixedKcal > 0
+        ? Math.round(p.fixedKcal)
+        : Math.max(1500, Math.round(tdee*(1-deficitPct) + (+S.coach.adjKcal||0) + dtInfo.kBonus));
+      return { bmr:Math.round(bmr), tdee, kc, phaseIdx, phase:PHASES[phaseIdx]||PHASES[1], protBonus, dtInfo };
+    }
+
+    function getTargets(k = dk()) {
+      const p = S.p, cs = getCoachState(k), cfg = DIETS[p.diet] || DIETS.bal;
+      const pr = Math.round((+p.w||75)*(cfg.prot + cs.protBonus));
+      const fa = Math.max(25, Math.round((cs.kc * cfg.fatPct)/9));
+      const c = p.diet==='keto' ? 25 : Math.max(30, Math.round((cs.kc - pr*4 - fa*9)/4));
+      return { kc: cs.kc, p: pr, c, f: fa, bmr: cs.bmr, tdee: cs.tdee, dt: cs.dtInfo };
+    }
+
+    function setFixedCaloriePreset(val) {
+      S.p.fixedKcal = Number(val) || 0;
+      S.customPlan = null;
+      save(); render();
+      toast(val > 0 ? `تم تثبيت الهدف على ${val} سعرة يوميًا ✅` : 'تمت العودة للحساب التلقائي');
+    }
+
+    function awardPoints(key, pts, why) {
+      const d = dayObj(); if (d.aw[key]) return;
+      d.aw[key] = 1; S.pts = (+S.pts||0)+pts; S.earn = (+S.earn||0)+pts;
+      S.pl.unshift({ d: dk(), n: pts, why }); S.pl = S.pl.slice(0,80); toast(`+${pts} نقطة: ${why}`);
+    }
+    function checkAutoMacroPoints() {
+      const t = dayTotals(), g = getTargets();
+      if (t.k >= g.kc*0.8 && t.k <= g.kc*1.08) awardPoints('kc_ok', 20, 'التزام السعرات اليومية');
+      if (t.p >= g.p*0.9) awardPoints('pr_ok', 25, 'تحقيق هدف البروتين');
+    }
+    window.syncSportWithMuhkam = function(payload={}) {
+      const { sportType='kickboxing', rounds=0, minutes=0, pointsEarned=15, note='حصة كيكبوكسينج' } = payload;
+      const d = dayObj();
+      if ((d.dayType==='gym' && sportType==='kickboxing') || (d.dayType==='kickboxing' && sportType==='gym')) d.dayType='double';
+      else if (!d.dayType || d.dayType==='auto' || d.dayType==='rest') d.dayType = sportType;
+      if (!d.wo) { d.wo = 1; awardPoints('wo_'+dk(), pointsEarned, `🥊 ${note}`); }
+      else { const b = Math.max(5, Math.round(pointsEarned/2)); S.pts+=b; S.earn+=b; S.pl.unshift({ d:dk(), n:b, why:`🥊 ${note}` }); }
+      save(); if (S.sec === 'home' || S.sec === 'kb' || S.sec === 'sparring' || S.sec === 'routine') render();
+    };
+
+    /* =====================================================================
+       3. INTERACTIVE 3D-STYLE INBODY AVATAR CANVAS
+       ===================================================================== */
+    function drawInBodyAvatar() {
+      const cv = document.getElementById('inbodyAvatarCanvas');
+      if (!cv) return;
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const last = S.ib[S.ib.length - 1] || { w: S.p.w || 75, smm: 34, pbf: 16 };
+      const pbf = Math.max(6, Math.min(40, Number(last.pbf) || 16));
+      const smm = Math.max(18, Math.min(55, Number(last.smm) || 34));
+      const rot = AVATAR_ROT;
+      const cosR = Math.cos(rot);
+      const scaleX = 0.68 + 0.32 * Math.abs(cosR);
+      const muscleW = 0.85 + (smm - 25) * 0.015;
+      const fatW = 0.88 + (pbf - 12) * 0.018;
+
+      const cx = W / 2, topY = 24;
+      const colorBody = pbf <= 14 ? '#10b981' : (pbf <= 21 ? '#f59e0b' : '#e11d48');
+
+      // Floor ring
+      ctx.save();
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.38)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.ellipse(cx, H - 22, 68, 14, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Head
+      ctx.fillStyle = colorBody;
+      ctx.globalAlpha = 0.88;
+      ctx.beginPath();
+      ctx.ellipse(cx, topY + 20, 17 * scaleX + 4, 21, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Torso (V-taper reflects muscle vs fat)
+      const shW = 46 * muscleW * scaleX;
+      const waW = 28 * fatW * scaleX;
+      ctx.beginPath();
+      ctx.moveTo(cx - shW, topY + 52);
+      ctx.quadraticCurveTo(cx, topY + 42, cx + shW, topY + 52);
+      ctx.lineTo(cx + waW, topY + 122);
+      ctx.quadraticCurveTo(cx, topY + 132, cx - waW, topY + 122);
+      ctx.closePath();
+      ctx.fill();
+
+      // Arms
+      ctx.lineWidth = 13 * muscleW;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = colorBody;
+      ctx.beginPath(); ctx.moveTo(cx - shW, topY + 58); ctx.lineTo(cx - shW - 14, topY + 116); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + shW, topY + 58); ctx.lineTo(cx + shW + 14, topY + 116); ctx.stroke();
+
+      // Legs
+      ctx.lineWidth = 16 * muscleW;
+      ctx.beginPath(); ctx.moveTo(cx - waW * 0.55, topY + 126); ctx.lineTo(cx - waW * 0.72, H - 30); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(cx + waW * 0.55, topY + 126); ctx.lineTo(cx + waW * 0.72, H - 30); ctx.stroke();
+
+      // HUD labels
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 12px Cairo, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(`العضلات SMM: ${smm} كجم`, W - 12, 24);
+      ctx.fillStyle = colorBody;
+      ctx.fillText(`الدهون PBF: ${pbf}%`, W - 12, 44);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText(`الوزن: ${last.w} كجم`, 12, 24);
+      ctx.fillText('اسحب لتدوير المجسم ↻', 12, H - 8);
+      ctx.restore();
+    }
+
+    let _avatarGlobalBound = false;
+    function bindAvatarCanvas() {
+      const cv = document.getElementById('inbodyAvatarCanvas');
+      if (!cv) return;
+      drawInBodyAvatar();
+      cv.onpointerdown = (e) => { AVATAR_DRAG = true; AVATAR_LAST_X = e.clientX; };
+      cv.onpointermove = (e) => {
+        if (!AVATAR_DRAG) return;
+        AVATAR_ROT += (e.clientX - AVATAR_LAST_X) * 0.015;
+        AVATAR_LAST_X = e.clientX;
+        drawInBodyAvatar();
+      };
+      if (!_avatarGlobalBound) {
+        _avatarGlobalBound = true;
+        window.addEventListener('pointerup', () => { AVATAR_DRAG = false; });
+      }
+    }
+
+    /* =====================================================================
+       4. SUBSCRIPTION GATE (Preserves History & InBody After Expiry)
+       ===================================================================== */
+    function getActiveSubscriber() { return S.subscribers.find(x => x.code === S.activeSubCode) || S.subscribers[0] || null; }
+    function isSubExpired(sub) { return !sub ? false : (!sub.active || (sub.endDate && sub.endDate < dk())); }
+    function applySubscriberCode() {
+      const code = (valOf('gateSubCode') || '').trim().toUpperCase();
+      const sub = S.subscribers.find(x => x.code.toUpperCase() === code);
+      if (!sub) return toast('كود الاشتراك غير موجود');
+      S.activeSubCode = sub.code; save(); render();
+      toast(isSubExpired(sub) ? `تم فتح ملف ${sub.name} — الاشتراك منتهي (يلزم التجديد مع حفظ السجل)` : `مرحبًا ${sub.name} ✅`);
+    }
+
+    /* =====================================================================
+       5. FIREBASE AUTH (Coaches / Manager + Password Reset) & RTDB SYNC
+       ===================================================================== */
+    function openOwnerModal() {
+      if (S.isOwner) return toast('وضع الإدارة مفعّل بالفعل');
+      $('#ownerEmailInput').value = S.ownerEmail || '';
+      $('#ownerPassInput').value = '';
+      $('#ownerModal').classList.add('open');
+      setTimeout(() => $('#ownerPassInput').focus(), 80);
+    }
+    function closeOwnerModal() { $('#ownerModal').classList.remove('open'); }
+
+    async function verifyOwnerPass() {
+      const lock = window.MuhkamGuard.checkBruteForceLock();
+      if (lock.locked) return toast(`محاولات كثيرة — حاول بعد ${lock.retryAfterSec} ثانية`);
+      const email = window.MuhkamGuard.normalizeEmail($('#ownerEmailInput').value);
+      const pass = ($('#ownerPassInput').value || '').trim();
+      const webApiKey = (S.set.fb.webApiKey || '').trim();
+      if (!email || !pass) return toast('أدخل البريد الإلكتروني وكلمة المرور');
+      if (!webApiKey) return toast('أضف Firebase Web API Key في صفحة الإعدادات أولًا لتفعيل الدخول الآمن');
+      try {
+        const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${encodeURIComponent(webApiKey)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: pass, returnSecureToken: true })
+        });
+        const data = await r.json();
+        if (!r.ok) { window.MuhkamGuard.registerFailedLogin(); return toast(data?.error?.message || 'بيانات الدخول غير صحيحة'); }
+        if (!STAFF_EMAILS.includes(email)) { window.MuhkamGuard.registerFailedLogin(); return toast('هذا الحساب ليس ضمن حسابات الكباتن والإدارة المعتمدة'); }
+        window.MuhkamGuard.clearLoginAttempts();
+        S.isOwner = true; S.staffRole = window.MuhkamGuard.getStaffRole(email); S.ownerEmail = email; S.ownerAuthToken = data.idToken || ''; S.ownerUid = data.localId || '';
+        save(); closeOwnerModal(); render(); toast('تم تسجيل الدخول الآمن عبر Firebase Auth ✅');
+      } catch (e) { toast('تعذر الاتصال بـ Firebase Auth: ' + e.message); }
+    }
+
+    async function sendPasswordReset() {
+      const email = window.MuhkamGuard.normalizeEmail($('#ownerEmailInput').value);
+      const webApiKey = (S.set.fb.webApiKey || '').trim();
+      if (!email) return toast('أدخل البريد الإلكتروني أولًا لاستعادة كلمة المرور');
+      if (!webApiKey) return toast('أضف Firebase Web API Key في صفحة الإعدادات أولًا');
+      try {
+        const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${encodeURIComponent(webApiKey)}`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ requestType: 'PASSWORD_RESET', email })
+        });
+        if (!r.ok) return toast('تعذر إرسال رابط الاستعادة — تأكد من البريد');
+        toast('تم إرسال رابط استعادة كلمة المرور إلى بريدك الإلكتروني ✅');
+      } catch (e) { toast('خطأ في الاتصال: ' + e.message); }
+    }
+
+    function logoutOwner() { S.isOwner = false; S.staffRole = 'member'; S.ownerAuthToken = ''; S.ownerUid = ''; S.activeDietitianId = null; save(); render(); toast('تم الرجوع إلى وضع المتدرب'); }
+    function requireOwner(msg = 'هذه الميزة مخصصة لوضع الكابتن / الإدارة') { if (S.isOwner) return true; toast(msg); openOwnerModal(); return false; }
+
+    function openDietitianModal() { if (S.activeDietitianId) { goSec('dietitians'); return; } $('#dietitianCodeInput').value = ''; $('#dietitianModal').classList.add('open'); setTimeout(() => $('#dietitianCodeInput').focus(), 80); }
+    function closeDietitianModal() { $('#dietitianModal').classList.remove('open'); }
+    function verifyDietitianCode() {
+      const code = ($('#dietitianCodeInput').value || '').trim().toUpperCase();
+      const dt = S.dietitians.find(x => x.code.toUpperCase() === code && x.active);
+      if (dt) { S.activeDietitianId = dt.id; S.sec = 'dietitians'; save(); closeDietitianModal(); render(); toast(`مرحبًا ${dt.name} ✅`); }
+      else toast('كود أخصائي التغذية غير صحيح أو الحساب موقوف');
+    }
+    function logoutDietitian() { S.activeDietitianId = null; save(); render(); toast('تم الخروج من لوحة التغذية'); }
+
+    const fbCfg = () => S.set.fb;
+    const normDbUrl = (u) => String(u || DEFAULT_DB_URL).trim().replace(/\/+$/,'').replace(/\.json$/i,'');
+    const fbAuthQuery = () => (S.ownerAuthToken && !window.MuhkamGuard.isJwtExpired(S.ownerAuthToken)) ? '?auth=' + encodeURIComponent(S.ownerAuthToken) : '';
+    const fbSafePath = () => RTDB_PATHS.includes(fbCfg().path) ? fbCfg().path : 'muhkam_rooms';
+    const fbRoomUrl = () => `${normDbUrl(fbCfg().url)}/${fbSafePath()}/${encodeURIComponent(window.MuhkamGuard.sanitizePathSegment(fbCfg().room, 'wolf-academy-room'))}`;
+    const fbMemberKey = () => (S.ownerUid && !window.MuhkamGuard.isJwtExpired(S.ownerAuthToken)) ? S.ownerUid : window.MuhkamGuard.sanitizePathSegment(`${fbCfg().deviceId||'dev'}_${S.p.name||'me'}`, 'member');
+
+    function buildLeaderboardSnapshot() {
+      const wk = [...Array(7)].map((_, i) => backDate(i));
+      let wp = 0; S.pl.forEach(x => { if (wk.includes(x.d) && x.n > 0) wp += x.n; });
+      const raw = { n:(S.p.name||'متدرب').trim(), did:fbCfg().deviceId||'WOLF-LOCAL', t:Date.now(), tp:S.earn||0, wp, td:S.pl.filter(x=>x.d===dk()&&x.n>0).reduce((s,x)=>s+x.n,0) };
+      const v = window.MuhkamGuard.validateSnapshot(raw);
+      return v.ok ? v.payload : { n:'متدرب', did:'WOLF-LOCAL', t:Date.now(), tp:0, wp:0, td:0 };
+    }
+    let syncTimer = null;
+    function scheduleSyncPush() { clearTimeout(syncTimer); syncTimer = setTimeout(pushToFirebase, 1200); }
+    function updateSyncBadge() { const b = $('#syncBadge'); if (b) b.textContent = (fbCfg().on && normDbUrl(fbCfg().url)) ? `☁️ ${fbSafePath()} / ${fbCfg().room}` : 'محلي'; }
+    async function pushToFirebase() {
+      updateSyncBadge(); if (!fbCfg().on || !normDbUrl(fbCfg().url)) return;
+      try { await fetch(`${fbRoomUrl()}/${encodeURIComponent(fbMemberKey())}.json${fbAuthQuery()}`, { method:'PUT', headers:{'Content-Type':'application/json'}, body:JSON.stringify(buildLeaderboardSnapshot()) }); } catch (_) {}
+    }
+    async function pullFromFirebase(manual=false) {
+      updateSyncBadge();
+      try {
+        const res = await fetch(`${fbRoomUrl()}.json${fbAuthQuery()}`);
+        if (!res.ok) { if (manual) toast(`تعذر الاتصال بـ Firebase (${res.status})`); return; }
+        const obj = (await res.json()) || {}; const myKey = fbMemberKey();
+        S.rivals = Object.entries(obj).filter(([k,v]) => k!==myKey && v && typeof v==='object').map(([k,v]) => ({...v, did:v.did||k}));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+        if (manual) toast(`تمت المزامنة · المنافسون: ${S.rivals.length}`);
+        if (S.sec === 'arena') render();
+      } catch (e) { if (manual) toast('تعذرت المزامنة: '+e.message); }
+    }
+
+    /* =====================================================================
+       6. AI CLIENT (Cloudflare Worker ONLY + Instant Local Fallback)
+       ===================================================================== */
+    async function callAI(parts, jsonMode=true) {
+      const promptText = (parts||[]).filter(p=>p&&typeof p.text==='string').map(p=>p.text).join('\n\n').trim();
+      const parseResp = (raw) => {
+        const clean = String(raw||'').trim(); if (!clean) return null;
+        if (!jsonMode) return clean;
+        const stripped = clean.replace(/^```(?:json)?\s*|\s*```$/g,'').trim();
+        try { return JSON.parse(stripped); } catch (_) { const m = stripped.match(/\{[\s\S]*\}|\[[\s\S]*\]/); if (m) { try { return JSON.parse(m[0]); } catch (__) {} } return null; }
+      };
+      try {
+        const headers = { 'Content-Type': 'application/json' };
+        if (S.ownerAuthToken && !window.MuhkamGuard.isJwtExpired(S.ownerAuthToken)) headers.Authorization = `Bearer ${S.ownerAuthToken}`;
+        const r = await fetch(WORKER_PROXY_URL, { method: 'POST', headers, body: JSON.stringify({ parts, prompt: promptText, jsonMode }) });
+        if (!r.ok) return null;
+        const data = await r.json();
+        const txt = data?.reply || data?.text || (Array.isArray(data?.candidates?.[0]?.content?.parts) ? data.candidates[0].content.parts.map(x=>x.text||'').join('') : '');
+        return parseResp(txt);
+      } catch (_) { return null; }
+    }
+
+    async function sendChatAI() {
+      const inp = document.getElementById('chatInp'), msg = inp ? inp.value.trim() : ''; if (!msg) return;
+      S.chat.push({ role:'user', text:msg, t:new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'}) });
+      S.chat = S.chat.slice(-24); if (inp) inp.value=''; BUSY=true; render();
+      const g = getTargets();
+      learnFromUserText(msg);
+      const lastIbC = S.ib[S.ib.length-1];
+      const ibInfo = lastIbC ? `وزن ${lastIbC.w}، عضلات ${lastIbC.smm}، دهون ${lastIbC.pbf}%` : 'غير مسجل';
+      const memStr = (S.aiMemory||[]).slice(0,6).join(' | ');
+      const res = await callAI([{ text:`أنت المدرب الذكي لأكاديمية الذئب (مُحكَم). هدف اليوم ${g.kc} سعرة و${g.p}جم بروتين. InBody: ${ibInfo}. الذاكرة: ${memStr}. الرسالة: "${msg}". أعد JSON: {"reply":"رد عملي مختصر"}` }], true);
+      BUSY = false;
+      const reply = (res && res.reply) ? res.reply : `حاليًا يعمل البديل المحلي: حافظ على هدفك (${g.kc} سعرة و${g.p} جم بروتين)، واشرب ماءً كافيًا حول تمرين الكيكبوكسينج.`;
+      S.chat.push({ role:'ai', text:reply, t:new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'}) });
+      save(); render();
+    }
+
+    function smartFilterMeals(flt, tagFlt, rawQuery) {
+      const tokens = normAr(rawQuery).split(/\s+/).filter(Boolean);
+      return MEAL_LIB.filter(m => {
+        if (flt !== 'all' && m.t !== flt) return false;
+        if (tagFlt === 'noveg' && !(m.tags||[]).includes('noveg')) return false;
+        if (tagFlt === 'highp' && m.p < 30 && !(m.tags||[]).includes('highp')) return false;
+        if (tagFlt === 'lowcal' && m.k > 380 && !(m.tags||[]).includes('lowcal')) return false;
+        if (tagFlt === 'fast' && !(m.tags||[]).includes('fast')) return false;
+        if (tagFlt === 'budget' && !(m.tags||[]).includes('budget')) return false;
+        if (tagFlt === 'airfryer' && !(m.tags||[]).includes('airfryer')) return false;
+        if (!tokens.length) return true;
+        return tokens.every(tk => normAr(`${m.n} ${m.k} ${m.p} ${(m.tags||[]).join(' ')}`).includes(tk));
+      });
+    }
+
+    async function askMealAI() {
+      const q = (valOf('mealAskInput')||'').trim() || (S.p.noVegPref ? 'بدون خضار عالي البروتين' : 'متوازن');
+      const kGoal = +valOf('mealAskKcal') || 550, pGoal = +valOf('mealAskProt') || 40;
+      BUSY = true; render();
+      let r = await callAI([{ text:`صمم وجبة مصرية رياضية: "${q}", ${kGoal} سعرة, ${pGoal}جم بروتين. JSON فقط: {"n":"اسم","t":"l","k":550,"p":40,"c":45,"f":12,"e":"🍗","note":"سبب"}` }], true);
+      if (!r || !r.k) { const cand = smartFilterMeals('all', S.p.noVegPref ? 'noveg' : 'all', q)[0] || MEAL_LIB[0]; r = { ...cand, n:`${cand.n} (اقتراح محلي فوري)` }; }
+      SG = r; BUSY = false; render();
+    }
+    function extractTargetKcalFromText(txt) {
+      const s = String(txt || '').replace(/,/g, '');
+      const m = s.match(/(\d{3,4})\s*(?:سعر|سعره|سعرات|kcal|cal)/i) || s.match(/\b(1[2-9]\d\d|2\d\d\d|3[0-5]\d\d)\b/);
+      return m ? parseInt(m[1], 10) : 0;
+    }
+
+    function learnFromUserText(txt) {
+      const t = String(txt || '').trim();
+      if (!t || t.length < 4) return;
+      const kcal = extractTargetKcalFromText(t);
+      if (kcal >= 1200 && kcal <= 4500) {
+        S.p.fixedKcal = kcal;
+        addMemoryNote(`تفضيل السعرات: ${kcal} سعرة يوميًا`);
+      }
+      if (/بدون\s*خضار|من غير خضار|مش بحب الخضار/.test(t)) {
+        S.p.noVegPref = true;
+        addMemoryNote('المستخدم لا يفضل الخضروات في الوجبات');
+      }
+      if (/ارز|رز|بطاطس|تورتيلا|فراخ|صدور|تونه|شوفان|بيض|سمك/.test(t)) {
+        addMemoryNote(`ملاحظة ذكية: ${t.slice(0, 90)}`);
+      }
+    }
+
+    function addMemoryNote(note) {
+      const n = String(note || '').trim();
+      if (!n) return;
+      S.aiMemory = S.aiMemory || [];
+      if (!S.aiMemory.includes(n)) {
+        S.aiMemory.unshift(n);
+        S.aiMemory = S.aiMemory.slice(0, 15);
+      }
+    }
+
+    function addManualMemory() {
+      const txt = (valOf('memInput') || '').trim();
+      if (!txt) return toast('اكتب المعلومة التي تريد حفظها');
+      addMemoryNote(txt); save(); render(); toast('تم الحفظ في ذاكرة المدرب الذكي ✅');
+    }
+
+    function deleteMemory(idx) {
+      S.aiMemory.splice(idx, 1); save(); render();
+    }
+
+    function normalizePlanToExactTarget(arr, targetKcal) {
+      if (!Array.isArray(arr) || !arr.length) return [];
+      const rawSum = Math.max(1, arr.reduce((s, x) => s + (+x.k || 0), 0));
+      const factor = targetKcal / rawSum;
+      const scaled = arr.map(x => ({
+        ...x,
+        k: Math.round((+x.k || 0) * factor),
+        p: Math.round((+x.p || 0) * factor),
+        c: Math.round((+x.c || 0) * factor),
+        f: Math.round((+x.f || 0) * factor)
+      }));
+      // Fix any rounding diff on the largest meal so total == targetKcal exactly
+      const newSum = scaled.reduce((s, x) => s + x.k, 0);
+      const diff = Math.round(targetKcal) - newSum;
+      if (diff !== 0 && scaled.length) {
+        let maxIdx = 0;
+        scaled.forEach((x, i) => { if (x.k > scaled[maxIdx].k) maxIdx = i; });
+        scaled[maxIdx].k = Math.max(0, scaled[maxIdx].k + diff);
+      }
+      return scaled;
+    }
+
+    async function generateFullPlanAI(overrideInstr = '') {
+      const instr = (overrideInstr || valOf('planAiInstr') || '').trim() || (S.p.noVegPref ? 'بدون خضار، عالي البروتين' : 'متوازن');
+      const mealsCount = parseInt(valOf('planAiCount'), 10) || 4;
+      learnFromUserText(instr);
+      const reqKcal = extractTargetKcalFromText(instr);
+      if (reqKcal >= 1200 && reqKcal <= 4500) S.p.fixedKcal = reqKcal;
+      const g = getTargets();
+      const targetKcal = reqKcal >= 1200 ? reqKcal : g.kc;
+      const lastIb = S.ib[S.ib.length - 1];
+      const ibCtx = lastIb ? `InBody: وزن ${lastIb.w} كجم، عضلات ${lastIb.smm} كجم، دهون ${lastIb.pbf}%` : 'لا توجد قراءة InBody بعد';
+      const memCtx = (S.aiMemory || []).slice(0, 6).join(' | ');
+      BUSY = true; render();
+      let arr = await callAI([{ text:`أنت أخصائي تغذية رياضية. أنشئ خطة ${mealsCount} وجبات بمجموع **دقيق** = ${targetKcal} سعرة و${g.p} جم بروتين. بيانات المتدرب: (${ibCtx}). ذاكرة التفضيلات: (${memCtx}). الطلب: "${instr}". أعد JSON Array فقط: [{"n":"اسم الوجبة","t":"f","k":600,"p":45,"c":60,"f":15,"e":"🍗"}]` }], true);
+      if (!Array.isArray(arr) || !arr.length) {
+        const tag = (S.p.noVegPref || /بدون\s*خضار/.test(instr)) ? 'noveg' : 'all';
+        const picks = [smartFilterMeals('f',tag,'')[0]||MEAL_LIB[2], smartFilterMeals('l',tag,'')[0]||MEAL_LIB[0], smartFilterMeals('d',tag,'')[0]||MEAL_LIB[6]];
+        if (mealsCount >= 4) picks.push(smartFilterMeals('s',tag,'')[0]||MEAL_LIB[7]);
+        arr = picks;
+      }
+      arr = normalizePlanToExactTarget(arr, targetKcal);
+      S.customPlan = arr;
+      S.planNote = `✅ خطة مضبوطة بدقة على ${targetKcal} سعرة (${ibCtx}) · ${instr}`;
+      BUSY = false; save(); render();
+      toast(`تم بناء الخطة بدقة ${targetKcal} سعرة ✅`);
+    }
+
+    async function handleInBodyImageUpload(ev) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const b64 = String(reader.result || '').split(',')[1];
+        if (!b64) return toast('تعذر قراءة الصورة');
+        BUSY = true; render();
+        const res = await callAI([
+          { text: 'اقرأ صورة ورقة InBody واستخرج الأرقام فقط كـ JSON: {"w":75,"smm":34.5,"pbf":16.2,"bmr":1680,"note":"تحليل مختصر"}' },
+          { inlineData: { mimeType: f.type || 'image/jpeg', data: b64 } }
+        ], true);
+        BUSY = false;
+        if (res && res.w && res.smm && res.pbf) {
+          S.ib.push({ d: dk(), w: +res.w, smm: +res.smm, pbf: +res.pbf, bmr: +res.bmr || 0, fat: +((+res.w)*(+res.pbf/100)).toFixed(1) });
+          S.p.w = +res.w;
+          S.aiIbReport = res.note || `تم استخراج القراءة تلقائيًا: وزن ${res.w} كجم، عضلات ${res.smm} كجم، دهون ${res.pbf}%.`;
+          addMemoryNote(`آخر InBody: وزن ${res.w} / عضلات ${res.smm} / دهون ${res.pbf}%`);
+          await generateFullPlanAI(`خطة مبنية على صورة InBody (${res.w} كجم، دهون ${res.pbf}%، عضلات ${res.smm} كجم)`);
+        } else {
+          toast('تعذرت قراءة الصورة تلقائيًا — أدخل الوزن والعضلات والدهون يدويًا وسأبني لك الخطة فورًا');
+          render();
+        }
+      };
+      reader.readAsDataURL(f);
+    }
+
+    function getActivePlan() {
+      if (!Array.isArray(S.customPlan)) {
+        const g = getTargets(), base = MEAL_LIB.slice(0,4), factor = g.kc / Math.max(1, base.reduce((s,x)=>s+x.k,0));
+        S.customPlan = base.map(x => ({ ...x, n:`${x.n} (×${factor.toFixed(1)})`, k:Math.round(x.k*factor), p:Math.round(x.p*factor), c:Math.round(x.c*factor), f:Math.round(x.f*factor) }));
+      }
+      return S.customPlan;
+    }
+
+    /* =====================================================================
+       7. ROUTINE, CHALLENGES, VIDEOS & ANNOUNCEMENTS (NEW ADDITIONS)
+       ===================================================================== */
+    function toggleHabit(id) {
+      const h = S.habits.find(x => x.id === id); if (!h) return;
+      h.done = !h.done;
+      if (h.done) awardPoints('hab_' + id + '_' + dk(), h.pts || 10, `إتمام عادة: ${h.title}`);
+      save(); render();
+    }
+    function completeChallenge(id) {
+      const ch = S.challenges.find(x => x.id === id); if (!ch || ch.done) return;
+      ch.done = true; awardPoints('ch_' + id + '_' + dk(), ch.reward || 20, `🏆 إتمام تحدي: ${ch.title}`);
+      save(); render();
+    }
+    function addVideo() {
+      if (!requireOwner('إضافة الفيديوهات متاحة للكابتن والإدارة فقط')) return;
+      const title = (valOf('vidTitle')||'').trim(), cat = valOf('vidCat')||'كيك بوكسينج', url = (valOf('vidUrl')||'').trim(), notes = (valOf('vidNotes')||'').trim();
+      if (!title || !url) return toast('أدخل عنوان الفيديو والرابط');
+      S.videos.unshift({ id:'v_'+Date.now(), title, cat, url, notes }); save(); render(); toast('تمت إضافة الفيديو ✅');
+    }
+    function deleteVideo(id) {
+      if (!requireOwner()) return;
+      S.videos = S.videos.filter(v => v.id !== id); save(); render(); toast('تم حذف الفيديو');
+    }
+    function addAnnouncement() {
+      if (!requireOwner('نشر الإعلانات متاح للإدارة فقط')) return;
+      const title = (valOf('annTitle')||'').trim(), body = (valOf('annBody')||'').trim(), urgent = !!($('#annUrgent')&&$('#annUrgent').checked);
+      if (!title || !body) return toast('أدخل عنوان الإعلان ونصه');
+      S.announcements.unshift({ id:'a_'+Date.now(), title, body, date:dk(), urgent }); save(); render(); toast('تم نشر الإعلان ✅');
+    }
+    function deleteAnnouncement(id) {
+      if (!requireOwner()) return;
+      S.announcements = S.announcements.filter(a => a.id !== id); save(); render(); toast('تم حذف الإعلان');
+    }
+
+    /* =====================================================================
+       8. KICKBOXING TIMER, SPARRING, LIVE ANALYSIS & HELPERS
+       ===================================================================== */
+    const COMBOS = [
+      { title:'هجوم سريع + ركلة منخفضة', moves:'Jab → Cross → Lead Hook → Rear Low Kick', target:'تشتيت بالوجه ثم ضرب الفخذ الأمامي.', timing:'أطلق الركلة فور سحب يد الكروس.' },
+      { title:'خداع الجسم + ركلة متوسطة', moves:'Jab → Body Cross → Left Hook → Rear Mid Kick', target:'إنزال كوع الخصم ثم كشف الخاصرة.', timing:'إيقاع سريع باليدين ثم تدوير الورك للركلة.' },
+      { title:'مرتدة بعد التفادي', moves:'Slip Right → Rear Uppercut → Lead Hook → Low Kick', target:'معاقبة الخصم بعد إخفاق لكمته الأمامية.', timing:'انطلق فور ميلان وزن الخصم للأمام.' }
+    ];
+    const KB_TIMER = { running:false, isRest:false, round:1, totalRounds:5, workSec:180, restSec:60, remain:180, comboIdx:0, intervalId:null };
+    function updateTimerDom() {
+      const c = $('#kbClock'), ph = $('#kbPhase'), ri = $('#kbRoundInfo'); if (!c) return;
+      c.textContent = `${z2(Math.floor(KB_TIMER.remain/60))}:${z2(KB_TIMER.remain%60)}`;
+      if (ph) ph.textContent = KB_TIMER.isRest ? '🟢 فترة راحة' : '🔴 جولة قتالية نشطة';
+      if (ri) ri.textContent = `الجولة ${KB_TIMER.round} من ${KB_TIMER.totalRounds}`;
+    }
+    function startTimer() {
+      if (KB_TIMER.running) return; KB_TIMER.running = true; clearInterval(KB_TIMER.intervalId);
+      KB_TIMER.intervalId = setInterval(() => {
+        if (!KB_TIMER.running) return;
+        if (KB_TIMER.remain > 1) KB_TIMER.remain -= 1;
+        else {
+          if (!KB_TIMER.isRest) {
+            window.syncSportWithMuhkam({ sportType:'kickboxing', rounds:KB_TIMER.round, minutes:Math.round(KB_TIMER.workSec/60), pointsEarned:15, note:`إتمام الجولة ${KB_TIMER.round}` });
+            if (KB_TIMER.round >= KB_TIMER.totalRounds) { KB_TIMER.running=false; clearInterval(KB_TIMER.intervalId); toast('أنهيت جميع الجولات! 🏆'); }
+            else { KB_TIMER.isRest=true; KB_TIMER.remain=KB_TIMER.restSec; }
+          } else { KB_TIMER.isRest=false; KB_TIMER.round+=1; KB_TIMER.remain=KB_TIMER.workSec; KB_TIMER.comboIdx=(KB_TIMER.comboIdx+1)%COMBOS.length; }
+        }
+        updateTimerDom();
+      }, 1000);
+    }
+    function pauseTimer() { KB_TIMER.running=false; clearInterval(KB_TIMER.intervalId); KB_TIMER.intervalId=null; }
+    function resetTimer() { pauseTimer(); KB_TIMER.isRest=false; KB_TIMER.round=1; KB_TIMER.remain=KB_TIMER.workSec; updateTimerDom(); }
+    function applyTimerSettings() {
+      pauseTimer(); KB_TIMER.workSec = Math.round((parseFloat(valOf('kbWorkMin'))||3)*60);
+      KB_TIMER.restSec = parseInt(valOf('kbRestSec'),10)||60; KB_TIMER.totalRounds = parseInt(valOf('kbRounds'),10)||5;
+      KB_TIMER.round=1; KB_TIMER.isRest=false; KB_TIMER.remain=KB_TIMER.workSec; render(); toast('تم تحديث المؤقت');
+    }
+
+    const LIVE_SCORE = { redName:'الذئب الأحمر', blueName:'المنافس الأزرق', redPts:0, bluePts:0, round:1 };
+    let LIVE_STREAM = null;
+    async function startLiveCamera() {
+      try { LIVE_STREAM = await navigator.mediaDevices.getUserMedia({ video:{facingMode:'environment'}, audio:false }); const v=$('#liveCamVideo'); if(v) v.srcObject=LIVE_STREAM; toast('تم تشغيل الكاميرا 🎥'); }
+      catch (e) { toast('تعذر فتح الكاميرا: '+e.message); }
+    }
+    function stopLiveCamera() { if (LIVE_STREAM) { LIVE_STREAM.getTracks().forEach(t=>t.stop()); LIVE_STREAM=null; } }
+    async function captureAndAnalyzeLiveFrame() {
+      const mode = valOf('liveMode') || 'shadow', note = (valOf('liveContextNote')||'').trim(); BUSY = true; render();
+      let analysis = await callAI([{ text: mode==='match' ? `حلل لقطة نزال كيكبوكسينج (${note}) في 3 نقاط.` : `حلل تمرين الظل (${note}) في 3 نقاط.` }], false);
+      if (!analysis) analysis = mode==='match' ? '• حافظ على المسافة القتالية وتجنب الركلات العشوائية.\n• أبقِ اليدين لحماية الفك بعد كل كومبو.\n• تحرك بزاوية جانبية فور نهاية هجوم الخصم.' : '• ثبّت الذقن للأسفل ونظرك عبر الحاجبين.\n• أرجع اليد الضاربة بسرعة للخلف للحراسة.\n• دوّر الورك كاملًا مع كل Low Kick أو Cross.';
+      S.liveFeedback.unshift({ id:'lf_'+Date.now(), time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}), mode:mode==='match'?'تحليل نزال':'تصحيح تمرين الظل', text:analysis });
+      S.liveFeedback = S.liveFeedback.slice(0,12); BUSY=false; save(); render(); toast('تم التحليل الفني ✅');
+    }
+
+    function toEmbedUrl(url) { const m = String(url||'').trim().match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/); return m ? `https://www.youtube.com/embed/${m[1]}` : url; }
+    function openVideoModal(id) {
+      const v = S.videos.find(x=>x.id===id); if (!v) return;
+      $('#videoModalTitle').textContent = v.title;
+      $('#videoModalBody').innerHTML = `<p class="muted" style="margin-bottom:8px;">${esc(v.cat)} · ${esc(v.notes||'')}</p><div class="video-frame"><iframe src="${esc(toEmbedUrl(v.url))}" allowfullscreen></iframe></div>`;
+      $('#videoModal').classList.add('open');
+    }
+    function closeVideoModal() { $('#videoModal').classList.remove('open'); $('#videoModalBody').innerHTML=''; }
+
+    function addMeal(m) { if (!m) return; dayObj().m.push({ n:m.n||'وجبة', k:+m.k||0, p:+m.p||0, c:+m.c||0, f:+m.f||0, e:m.e||'🍽️' }); awardPoints('meal_'+Date.now(), 10, 'تسجيل وجبة'); checkAutoMacroPoints(); save(); render(); }
+    function addCalcMeal(fIdx, grams) {
+      const food = FOODS[fIdx]; if (!food) return;
+      const g = Math.max(1, +grams || 100), mult = g / 100;
+      addMeal({ n: `${g} جم ${food.n}`, k: Math.round(food.k * mult), p: Math.round(food.p * mult), c: Math.round(food.c * mult), f: Math.round(food.f * mult), e: '⚖️' });
+    }
+    function applyAssignedMeal(idx) {
+      const sub = getActiveSubscriber(); if (!sub || !Array.isArray(sub.assignedPlan)) return;
+      const m = sub.assignedPlan[idx]; if (!m) return;
+      addMeal(m);
+    }
+    function addManualMeal() { const k=+valOf('mn_k'); if(!k) return toast('أدخل السعرات'); addMeal({ n:valOf('mn_n')||'وجبة', k, p:+valOf('mn_p')||0, c:+valOf('mn_c')||0, f:+valOf('mn_f')||0 }); }
+    function addWater(ml, el=false) { const d=dayObj(); d.water=(d.water||0)+ml; if(el) d.electro=(d.electro||0)+1; if(d.water>=2500) awardPoints('water_2500',10,'إتمام الترطيب اليومي'); save(); render(); }
+    function addWeight() { const w=parseFloat(valOf('wt_val')); if(!w) return toast('أدخل الوزن'); S.p.w=w; S.wt.push({d:dk(),w}); awardPoints('wt_'+dk(),10,'تسجيل الوزن'); save(); render(); }
+    function addInBody() {
+      const w=parseFloat(valOf('ib_w')), smm=parseFloat(valOf('ib_smm')), pbf=parseFloat(valOf('ib_pbf'));
+      if(!w||!smm||!pbf) return toast('أدخل الوزن والعضلات والدهون');
+      S.ib.push({ d:valOf('ib_d')||dk(), w, smm, pbf, fat:+(w*(pbf/100)).toFixed(1) }); S.p.w=w; awardPoints('ib_'+Date.now(),30,'تسجيل InBody'); save(); render();
+    }
+    async function analyzeInBodyAI() {
+      if(!S.ib.length) return toast('أضف قراءة أولًا');
+      const l = S.ib[S.ib.length-1]; BUSY=true; render();
+      let txt = await callAI([{ text:`حلل قراءة InBody بالعربية: وزن ${l.w}، عضلات ${l.smm}، دهون ${l.pbf}%.` }], false);
+      if(!txt) txt = `• الوزن ${l.w} كجم، العضلات ${l.smm} كجم، الدهون ${l.pbf}%.\n• التزم بنطاق 2,100–2,400 سعرة حسب شدة الكيكبوكسينج.\n• حافظ على بروتين 1.9–2.2 جم/كجم يوميًا.`;
+      S.aiIbReport = txt; BUSY=false; save(); render();
+    }
+
+    function exportBackup() { const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'})); a.download=`muhkam-backup-${dk()}.json`; a.click(); }
+    function importBackup(ev) {
+      const f = ev.target.files && ev.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { try { S = mergeState(JSON.parse(r.result)); save(); render(); toast('تم استيراد النسخة الاحتياطية بنجاح ✅'); } catch (_) { toast('ملف JSON غير صالح'); } };
+      r.readAsText(f);
+    }
+
+    /* =====================================================================
+       9. VIEWS
+       ===================================================================== */
+    const barHtml = (l, cur, max, u='') => `<div class="bar-wrap"><div class="bar-lbl"><span>${esc(l)}</span><span>${Math.round(cur)} / ${max}${esc(u)}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.min(100,max?(cur/max)*100:0)}%"></div></div></div>`;
+    const mealCardHtml = (m, act) => `<div class="meal-row"><img src="${mealImgSvg(m.e||'🍽️')}" alt="" /><div><b>${esc(m.n)}</b><div class="muted">🔥 ${+m.k||0} سعرة · 🥩 ب ${+m.p||0}جم · 🍚 ك ${+m.c||0}جم · 🥑 د ${+m.f||0}جم</div></div><div class="row" style="margin:0;">${act}</div></div>`;
+    const SHOP_ITEMS = [{name:'مشروب رياضي / قهوة ☕',cost:40},{name:'سناك مفتوح محسوب 🍫',cost:120},{name:'وجبة مفتوحة 🍕',cost:250}];
+
+
+    function assignMealToSubscriber() {
+      const sub = S.subscribers.find(s => s.id === S.selectedSubId); if (!sub) return;
+      const n = (valOf('dtMealName')||'').trim(), k = +valOf('dtMealKcal')||0, p = +valOf('dtMealProt')||0, c = +valOf('dtMealCarb')||0;
+      if (!n || !k) return toast('أدخل اسم الوجبة والسعرات');
+      sub.assignedPlan = sub.assignedPlan || [];
+      sub.assignedPlan.push({ n, k, p, c, f: Math.max(0, Math.round((k - p*4 - c*4)/9)), e: '🥗' });
+      save(); render(); toast(`تم إرسال الوجبة إلى ${sub.name} ✅`);
+    }
+    function addCourse() {
+      if (!requireOwner('رفع الكورسات متاح للكباتن والإدارة فقط')) return;
+      const title = (valOf('crsTitle')||'').trim(), coach = (valOf('crsCoach')||'كابتن الأكاديمية').trim(), level = valOf('crsLevel')||'مبتدئ', category = valOf('crsCat')||'ملاكمة', price = (valOf('crsPrice')||'مجاني').trim(), url = (valOf('crsUrl')||'').trim(), desc = (valOf('crsDesc')||'').trim();
+      if (!title || !url) return toast('أدخل عنوان الكورس والرابط');
+      S.courses.unshift({ id: 'c_' + Date.now(), title, coach, level, category, price, url, desc });
+      save(); render(); toast('تم نشر الكورس بنجاح ✅');
+    }
+    function deleteCourse(id) {
+      if (!requireOwner()) return;
+      S.courses = S.courses.filter(x => x.id !== id); save(); render(); toast('تم حذف الكورس');
+    }
+    function logBoxingSession() {
+      const rounds = parseInt(valOf('bxRounds'), 10) || 4, mins = parseInt(valOf('bxMins'), 10) || 3, focus = (valOf('bxFocus')||'').trim() || 'Jab-Cross + حركة قدمين';
+      S.boxingLog = S.boxingLog || [];
+      S.boxingLog.unshift({ d: dk(), rounds, mins, focus });
+      window.syncSportWithMuhkam({ sportType:'kickboxing', rounds, minutes: rounds*mins, pointsEarned: 20, note:`حصة ملاكمة (${rounds} جولات)` });
+      save(); render();
+    }
+
+    const VIEWS = {
+      boxing() {
+        return `
+          <div class="card highlight">
+            <div class="card-header"><h2 class="card-title">🥇 قسم الملاكمة (Boxing)</h2><span class="pill-badge gold">تكنيك + لياقة + سجل جولات</span></div>
+            <div class="grid-3">
+              <div class="stat-box"><b>1–2 (Jab-Cross)</b><span>أساس المسافة والسرعة</span></div>
+              <div class="stat-box"><b>Slip & Roll</b><span>تفادي اللكمات المستقيمة والخطافية</span></div>
+              <div class="stat-box"><b>Footwork</b><span>توزيع الوزن والدوران حول الخصم</span></div>
+            </div>
+            <div class="grid-3" style="margin-top:12px;">
+              <div><label>عدد الجولات</label><input id="bxRounds" type="number" value="4" /></div>
+              <div><label>دقائق الجولة</label><input id="bxMins" type="number" value="3" /></div>
+              <div><label>التركيز الفني</label><input id="bxFocus" placeholder="مثال: Jab + Slip + Body Shot" /></div>
+            </div>
+            <div class="row"><button class="green" onclick="logBoxingSession()">✅ تسجيل حصة ملاكمة +20 نقطة</button></div>
+          </div>
+          <div class="card"><div class="card-header"><h2 class="card-title">📜 سجل حصص الملاكمة (${(S.boxingLog||[]).length})</h2></div>${(S.boxingLog||[]).map(x=>`<div class="meal-row"><div><b>${esc(x.focus)}</b><div class="muted">${esc(x.d)} · ${x.rounds} جولات × ${x.mins} د</div></div></div>`).join('')||'<p class="muted">لا توجد حصص ملاكمة مسجلة بعد.</p>'}</div>`;
+      },
+      courses() {
+        return `
+          <div class="card highlight">
+            <div class="card-header"><h2 class="card-title">🎓 كورسات الكباتن</h2><span class="pill-badge purple">${S.courses.length} كورس</span></div>
+            <div class="grid-2">${S.courses.map(c=>`<div class="fighter-card"><div><b>${esc(c.title)}</b><div class="muted">${esc(c.coach)} · ${esc(c.category)} · ${esc(c.level)} · <span style="color:var(--gold);">${esc(c.price)}</span></div><p class="muted" style="margin-top:4px;color:#e2e8f0;">${esc(c.desc||'')}</p></div><div class="row" style="margin:0;"><a href="${esc(c.url)}" target="_blank" rel="noopener" style="text-decoration:none;"><button class="green sm">▶ فتح الكورس</button></a>${S.isOwner?`<button class="danger sm" onclick="deleteCourse('${esc(c.id)}')">حذف</button>`:''}</div></div>`).join('')}</div>
+          </div>
+          ${S.isOwner ? `<div class="card"><div class="card-header"><h2 class="card-title">➕ رفع كورس جديد (الكباتن / الإدارة)</h2></div><div class="grid-2"><input id="crsTitle" placeholder="عنوان الكورس" /><input id="crsCoach" placeholder="اسم الكابتن" /><select id="crsCat"><option>ملاكمة</option><option>كيك بوكسينج</option><option>تغذية رياضية</option><option>لياقة بدنية</option></select><select id="crsLevel"><option>مبتدئ</option><option>متوسط</option><option>متقدم</option></select><input id="crsPrice" placeholder="السعر (مثال: مجاني للمشتركين)" /><input id="crsUrl" placeholder="رابط الكورس (YouTube / Drive)" /></div><textarea id="crsDesc" rows="2" style="margin-top:8px;" placeholder="وصف مختصر للكورس..."></textarea><div class="row"><button class="gold sm" onclick="addCourse()">نشر الكورس</button></div></div>` : ''}`;
+      },
+      home() {
+        const d = dayObj(), t = dayTotals(), g = getTargets(), sub = getActiveSubscriber(), expired = isSubExpired(sub);
+        return `
+          ${expired ? `<div class="expired-banner"><div><b>⚠️ اشتراك المتدرب (${esc(sub.name)}) منتهٍ أو موقوف</b><div class="muted" style="color:#fecdd3;">تم حفظ سجلك الكامل وقياسات InBody والخطط — يرجى التجديد لتفعيل التحديثات الجديدة.</div></div><button class="gold sm" onclick="goSec('manage')">تفاصيل التجديد</button></div>` : ''}
+          ${S.announcements.slice(0,2).map(a=>`<div class="ann-card ${a.urgent?'urgent':''}"><b>${a.urgent?'🚨':'📢'} ${esc(a.title)}</b> <span class="muted">(${esc(a.date)})</span><div class="muted" style="color:#e2e8f0;margin-top:2px;">${esc(a.body)}</div></div>`).join('')}
+          <div class="grid-4" style="margin-bottom:16px;margin-top:10px;">
+            <div class="stat-box"><b>${S.pts||0}</b><span>رصيد النقاط</span></div>
+            <div class="stat-box"><b>${g.kc}</b><span>سعرات اليوم (${S.p.fixedKcal?'ثابت':'تلقائي'})</span></div>
+            <div class="stat-box"><b>${t.p} / ${g.p}g</b><span>البروتين</span></div>
+            <div class="stat-box"><b>${MEAL_LIB.length}</b><span>وجبة بالمكتبة</span></div>
+          </div>
+          <div class="card highlight">
+            <div class="card-header"><h2 class="card-title">⚡ أهداف المقاتلين السريعة (2,100–2,400 سعرة)</h2><span class="pill-badge ${S.p.noVegPref?'purple':'green'}">${S.p.noVegPref?'بدون خضار مفعّل':'شامل الكل'}</span></div>
+            <div class="pill-row">
+              <span class="pill ${S.p.fixedKcal===0?'on':''}" onclick="setFixedCaloriePreset(0)">تلقائي (${g.tdee} TDEE)</span>
+              <span class="pill ${S.p.fixedKcal===2100?'on':''}" onclick="setFixedCaloriePreset(2100)">2,100 سعرة</span>
+              <span class="pill ${S.p.fixedKcal===2250?'on':''}" onclick="setFixedCaloriePreset(2250)">2,250 سعرة</span>
+              <span class="pill ${S.p.fixedKcal===2400?'on':''}" onclick="setFixedCaloriePreset(2400)">2,400 سعرة</span>
+              <span class="pill ${S.p.noVegPref?'on-purple':''}" onclick="S.p.noVegPref=!S.p.noVegPref;save();render();">🚫 تفضيل بدون خضار</span>
+            </div>
+            <div class="pill-row">${Object.entries(DAY_TYPES).map(([k,v])=>`<span class="pill ${(d.dayType||'auto')===k?'on':''}" onclick="dayObj().dayType='${k}';save();render();">${esc(v.lb)}</span>`).join('')}</div>
+          </div>
+          <div class="grid-2">
+            <div class="card"><div class="card-header"><h2 class="card-title">📊 ميزانية اليوم</h2></div>${barHtml('السعرات الحرارية',t.k,g.kc,' سعرة')}${barHtml('البروتين',t.p,g.p,' جم')}${barHtml('الكارب',t.c,g.c,' جم')}${barHtml('الدهون',t.f,g.f,' جم')}<div class="row"><button class="green sm" onclick="window.syncSportWithMuhkam({sportType:'kickboxing',rounds:3,minutes:20,pointsEarned:15,note:'حصة تمرين'})">${d.wo?'✅ تم تسجيل التمرين':'🥊 تسجيل تمرين +15'}</button><button class="secondary sm" onclick="addWater(500,false)">+500 مل ماء (${d.water||0})</button><button class="secondary sm" onclick="addWater(500,true)">⚡ +إلكترولايت</button></div></div>
+            <div class="card"><div class="card-header"><h2 class="card-title">➕ إضافة وجبة والوزن</h2></div><div class="grid-2"><div><label for="mn_n">اسم الوجبة</label><input id="mn_n" placeholder="صدور إيرفراير وأرز" /></div><div><label for="mn_k">السعرات</label><input id="mn_k" type="number" /></div><div><label for="mn_p">البروتين</label><input id="mn_p" type="number" /></div><div><label for="mn_c">الكارب</label><input id="mn_c" type="number" /></div></div><div class="row"><button onclick="addManualMeal()">إضافة الوجبة</button></div><div class="row" style="margin-top:12px;"><div style="flex:1;"><input id="wt_val" type="number" step="0.1" placeholder="الوزن الجديد (كجم)" /></div><button class="green sm" onclick="addWeight()">تسجيل وزن +10</button></div></div>
+          </div>
+          ${(sub && Array.isArray(sub.assignedPlan) && sub.assignedPlan.length) ? `<div class="card dietitian-card"><div class="card-header"><h2 class="card-title">🥗 وجبات مرسلة من أخصائي التغذية (${sub.assignedPlan.length})</h2><span class="pill-badge purple">${esc(sub.name)}</span></div>${sub.assignedPlan.map((m,i)=>mealCardHtml(m,`<button class="green sm" onclick="applyAssignedMeal(${i})">✅ اعتماد لليوم</button>`)).join('')}</div>` : ''}
+          <div class="card"><div class="card-header"><h2 class="card-title">وجبات اليوم (${d.m.length})</h2></div>${d.m.map((m,i)=>mealCardHtml(m,`<button class="danger sm" onclick="dayObj().m.splice(${i},1);save();render();">حذف</button>`)).join('')||'<p class="muted">لا توجد وجبات مسجلة اليوم بعد.</p>'}</div>`;
+      },
+      routine() {
+        const isMini = S.routineMode === 'mini';
+        const doneCount = S.habits.filter(h=>h.done).length;
+        return `
+          <div class="card highlight">
+            <div class="card-header">
+              <h2 class="card-title">⚡ الروتين اليومي (${isMini?'نسخة الدقيقتين السريعة':'النسخة الكاملة'})</h2>
+              <div class="pill-row" style="margin:0;">
+                <span class="pill ${!isMini?'on':''}" onclick="S.routineMode='full';save();render();">الروتين الكامل</span>
+                <span class="pill ${isMini?'on-purple':''}" onclick="S.routineMode='mini';save();render();">⏱️ نسخة الدقيقتين</span>
+              </div>
+            </div>
+            ${barHtml('إنجاز الروتين اليومي', doneCount, S.habits.length, ' مهام')}
+            ${S.habits.map(h=>`<div class="habit-item ${h.done?'done':''}"><div><b>${esc(isMini ? h.miniTitle : h.title)}</b><div class="muted">+${h.pts||10} نقطة</div></div><button class="${h.done?'secondary':'green'} sm" onclick="toggleHabit('${esc(h.id)}')">${h.done?'✅ تم':'إنجاز'}</button></div>`).join('')}
+          </div>
+          <div class="card">
+            <div class="card-header"><h2 class="card-title">🏆 التحديات الأسبوعية</h2></div>
+            <div class="grid-3">${S.challenges.map(ch=>`<div class="stat-box" style="text-align:right;"><b>${esc(ch.title)}</b><div class="muted" style="margin:4px 0;">${esc(ch.desc)}</div><button class="${ch.done?'secondary':'gold'} sm" ${ch.done?'disabled':''} onclick="completeChallenge('${esc(ch.id)}')">${ch.done?'✅ مكتمل':'إتمام +'+ch.reward+' ن'}</button></div>`).join('')}</div>
+          </div>`;
+      },
+      calc() {
+        const list = FOODS.map((f,idx)=>({...f,idx})).filter(f=>(S.calc.cat==='all'||f.cat===S.calc.cat)&&(!S.calc.q||normAr(f.n).includes(normAr(S.calc.q))));
+        const pool = list.length ? list : FOODS.map((f,idx)=>({...f,idx}));
+        const fIdx = pool.some(x=>x.idx===S.calc.foodIdx) ? S.calc.foodIdx : pool[0].idx;
+        const grams = Math.max(1,+S.calc.grams||100), food = FOODS[fIdx], mult = grams/100;
+        return `<div class="card"><div class="card-header"><h2 class="card-title">⚖️ حاسبة السعرات المصرية بالجرام</h2></div><input placeholder="ابحث عن صنف..." value="${esc(S.calc.q||'')}" oninput="S.calc.q=this.value;render();" /><div class="pill-row">${Object.entries(FOOD_CATS).map(([k,lb])=>`<span class="pill ${S.calc.cat===k?'on':''}" onclick="S.calc.cat='${k}';save();render();">${esc(lb)}</span>`).join('')}</div><div class="grid-2"><select onchange="S.calc.foodIdx=+this.value;save();render();">${pool.map(x=>`<option value="${x.idx}" ${x.idx===fIdx?'selected':''}>${esc(x.n)}</option>`).join('')}</select><input type="number" value="${grams}" oninput="S.calc.grams=+this.value||1;save();render();" /></div><div class="grid-4" style="margin-top:12px;"><div class="stat-box"><b>${Math.round(food.k*mult)}</b><span>سعرة</span></div><div class="stat-box"><b>${Math.round(food.p*mult)} جم</b><span>بروتين</span></div><div class="stat-box"><b>${Math.round(food.c*mult)} جم</b><span>كارب</span></div><div class="stat-box"><b>${Math.round(food.f*mult)} جم</b><span>دهون</span></div></div><div class="row"><button class="green sm" onclick="addCalcMeal(${fIdx}, ${grams})">✅ تسجيل في اليوم</button></div></div>`;
+      },
+      plan() {
+        const plan = getActivePlan(), tag = S.libTagFilter||'all', filtered = smartFilterMeals(S.libFilter||'all', tag, S.libSearch||'');
+        const sumK = plan.reduce((s,m)=>s+(+m.k||0),0), sumP = plan.reduce((s,m)=>s+(+m.p||0),0);
+        return `
+          <div class="grid-2">
+            <div class="card highlight"><div class="card-header"><h2 class="card-title">🤖 توليد وجبة (Worker + بديل محلي)</h2></div><input id="mealAskInput" placeholder="مثال: وجبة غداء بدون خضار بإيرفراير" /><div class="grid-2" style="margin-top:8px;"><input id="mealAskKcal" type="number" value="550" /><input id="mealAskProt" type="number" value="40" /></div><div class="row"><button class="gold sm" onclick="askMealAI()" ${BUSY?'disabled':''}>✨ توليد وجبة</button></div>${SG?mealCardHtml(SG,`<button class="green sm" onclick="addMeal(SG)">أكلت</button><button class="secondary sm" onclick="getActivePlan().push(SG);save();render();">+ للخطة</button>`):''}</div>
+            <div class="card dietitian-card"><div class="card-header"><h2 class="card-title">🧠 توليد خطة يوم كامل</h2></div><input id="planAiInstr" placeholder="مثال: 2,300 سعرة بدون خضار عالي البروتين" /><div class="row"><select id="planAiCount" style="max-width:140px;"><option value="3">3 وجبات</option><option value="4" selected>4 وجبات</option></select><button class="purple sm" onclick="generateFullPlanAI()" ${BUSY?'disabled':''}>🚀 بناء الخطة</button></div>${S.planNote?`<div class="ai-box">${esc(S.planNote)}</div>`:''}</div>
+          </div>
+          <div class="card"><div class="card-header"><h2 class="card-title">🍽️ خطتك الحالية (${plan.length} وجبات)</h2><span class="pill-badge green">${Math.round(sumK)} سعرة · ${Math.round(sumP)}جم بروتين</span></div>${plan.map((m,i)=>mealCardHtml(m,`<button class="green sm" onclick="addMeal(getActivePlan()[${i}])">✅ أكلت</button><button class="danger sm" onclick="getActivePlan().splice(${i},1);save();render();">حذف</button>`)).join('')}</div>
+          <div class="card"><div class="card-header"><h2 class="card-title">📚 المكتبة (${filtered.length}/${MEAL_LIB.length})</h2></div><input placeholder="ابحث في المكتبة..." value="${esc(S.libSearch||'')}" oninput="S.libSearch=this.value;render();" /><div class="pill-row">${[['all','الكل'],['noveg','🚫 بدون خضار'],['highp','💪 عالي البروتين'],['lowcal','🔥 خفيف'],['airfryer','🌬️ إيرفراير'],['fast','⚡ سريع']].map(([k,lb])=>`<span class="pill ${tag===k?'on-purple':''}" onclick="S.libTagFilter='${k}';save();render();">${esc(lb)}</span>`).join('')}</div><div style="max-height:420px;overflow-y:auto;">${filtered.slice(0,60).map(m=>mealCardHtml(m,`<button class="secondary sm" onclick="getActivePlan().push(MEAL_LIB.find(x=>x.id==='${m.id}'));save();render();">+ للخطة</button><button class="green sm" onclick="addMeal(MEAL_LIB.find(x=>x.id==='${m.id}'))">أكلت</button>`)).join('')}</div></div>`;
+      },
+      supps() {
+        const log = S.suppLog[dk()]||{};
+        return `<div class="grid-2"><div class="card"><div class="card-header"><h2 class="card-title">💊 مكملاتي</h2></div>${S.supps.map(sp=>`<div class="meal-row"><input type="checkbox" style="width:auto;" ${log[sp.id]?'checked':''} onchange="const l=S.suppLog[dk()]||(S.suppLog[dk()]={});l['${sp.id}']=!l['${sp.id}'];if(l['${sp.id}'])awardPoints('sp_${sp.id}',5,'مكمل يومي');save();render();" /><div><b>${esc(sp.n)}</b><div class="muted">${esc(sp.dose)}</div></div></div>`).join('')}</div><div class="card"><div class="card-header"><h2 class="card-title">📘 دليل المكملات</h2></div>${SUPP_DB.map((sp,i)=>`<div class="meal-row"><div><b>${esc(sp.n)}</b><div class="muted">${esc(sp.dose)} · ${esc(sp.why)}</div></div><button class="secondary sm" onclick="S.supps.push({id:'sp_'+Date.now(),...SUPP_DB[${i}]});save();render();">+ أضف</button></div>`).join('')}</div></div>`;
+      },
+      coach() {
+        const cs = getCoachState();
+        return `
+          <div class="card coach-card"><div class="card-header"><h2 class="card-title">🤖 المدرب الذكي (مرتبط بالـ InBody والذاكرة)</h2><span class="pill-badge green">${esc(cs.phase.name)}</span></div><div class="phase-track">${PHASES.map((ph,i)=>`<div class="phase-item ${cs.phaseIdx===i?'active':''}" onclick="S.coach.auto=0;S.coach.stepIdx=${i};save();render();">${esc(ph.name)}</div>`).join('')}</div><div class="chat-log">${S.chat.map(c=>`<div class="chat-msg ${c.role==='user'?'user':'ai'}">${esc(c.text)}</div>`).join('')||'<p class="muted">اسأل المدرب الذكي عن خطتك أو التمرين وسيتعلم تفضيلاتك تلقائيًا...</p>'}</div><div class="row"><div style="flex:1;"><input id="chatInp" placeholder="مثال: خلي سعراتي 2400 وبدون خضار..." onkeydown="if(event.key==='Enter')sendChatAI()" /></div><button class="green" onclick="sendChatAI()" ${BUSY?'disabled':''}>إرسال</button></div></div>
+          <div class="card"><div class="card-header"><h2 class="card-title">🧠 ذاكرة المدرب الذكي (${(S.aiMemory||[]).length})</h2></div><div class="row"><div style="flex:1;"><input id="memInput" placeholder="أضف معلومة ليتذكرها المدرب دائمًا..." /></div><button class="purple sm" onclick="addManualMemory()">حفظ بالذاكرة</button></div><div style="margin-top:10px;">${(S.aiMemory||[]).map((m,i)=>`<div class="meal-row"><div>${esc(m)}</div><button class="danger sm" onclick="deleteMemory(${i})">حذف</button></div>`).join('')||'<p class="muted">الذاكرة فارغة.</p>'}</div></div>`;
+      },
+      inbody() {
+        const rows = S.ib.slice(-8).reverse(), an = ibA();
+        return `
+          <div class="grid-2">
+            <div class="card highlight"><div class="card-header"><h2 class="card-title">🧍 المجسم التفاعلي (Canvas دوّار)</h2><span class="pill-badge green">تحديث حي</span></div><canvas id="inbodyAvatarCanvas" class="avatar-canvas" width="340" height="270"></canvas></div>
+            <div class="card"><div class="card-header"><h2 class="card-title">📏 تسجيل قياسات InBody</h2></div>${an?`<div class="ai-box">${esc(an.m)}</div>`:''}<div class="grid-2"><div><label>التاريخ</label><input id="ib_d" type="date" value="${dk()}" /></div><div><label>الوزن (كجم)</label><input id="ib_w" type="number" step="0.1" /></div><div><label>العضلات SMM</label><input id="ib_smm" type="number" step="0.1" /></div><div><label>الدهون %</label><input id="ib_pbf" type="number" step="0.1" /></div></div><div class="row"><button class="green" onclick="addInBody()">حفظ +30</button><button class="gold" onclick="analyzeInBodyAI()" ${BUSY?'disabled':''}>✨ تحليل القراءة</button><input type="file" id="inbodyPhotoInp" accept="image/*" hidden onchange="handleInBodyImageUpload(event)" /><button class="purple" onclick="$('#inbodyPhotoInp').click()" ${BUSY?'disabled':''}>📸 تصوير/رفع InBody وتوليد خطة</button></div>${S.aiIbReport?`<div class="ai-box" style="white-space:pre-line;">${esc(S.aiIbReport)}</div>`:''}</div>
+          </div>
+          <div class="card"><table><thead><tr><th>التاريخ</th><th>الوزن</th><th>العضلات</th><th>الدهون%</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.d)}</td><td>${r.w}</td><td>${r.smm}</td><td>${r.pbf}%</td></tr>`).join('')||'<tr><td colspan="4" class="muted">لا توجد قراءات بعد.</td></tr>'}</tbody></table></div>`;
+      },
+      kb() {
+        const combo = COMBOS[KB_TIMER.comboIdx%COMBOS.length];
+        return `<div class="grid-2"><div class="card highlight"><div class="card-header"><h2 class="card-title">⏱️ مؤقت الجولات</h2></div><div class="timer-box ${KB_TIMER.isRest?'rest':''}"><div id="kbPhase" style="color:var(--gold);font-weight:800;">${KB_TIMER.isRest?'🟢 فترة راحة':'🔴 جولة نشطة'}</div><div class="timer-clock" id="kbClock">${z2(Math.floor(KB_TIMER.remain/60))}:${z2(KB_TIMER.remain%60)}</div><div id="kbRoundInfo" class="muted">الجولة ${KB_TIMER.round} من ${KB_TIMER.totalRounds}</div></div><div class="row"><button class="green" onclick="startTimer()">▶ بدء</button><button class="secondary" onclick="pauseTimer()">⏸ إيقاف</button><button class="danger" onclick="resetTimer()">↺ إعادة</button></div><div class="grid-3" style="margin-top:10px;"><input id="kbWorkMin" type="number" step="0.5" value="${(KB_TIMER.workSec/60).toFixed(1)}" /><input id="kbRestSec" type="number" value="${KB_TIMER.restSec}" /><input id="kbRounds" type="number" value="${KB_TIMER.totalRounds}" /></div><div class="row"><button class="secondary sm" onclick="applyTimerSettings()">ضبط المؤقت</button></div></div><div class="card"><div class="card-header"><h2 class="card-title">🎯 التكتيك والكومبو</h2><button class="gold sm" onclick="KB_TIMER.comboIdx++;render();">التالي ↻</button></div><div class="combo-box"><b>${esc(combo.title)}</b><div class="combo-moves">${esc(combo.moves)}</div><p class="muted" style="color:#fff;">${esc(combo.target)}</p><p class="muted" style="color:#fde68a;">${esc(combo.timing)}</p></div></div></div>`;
+      },
+      sparring() {
+        const sorted = [...S.fighters].sort((a,b)=>(b.points||0)-(a.points||0));
+        return `<div class="card highlight"><div class="card-header"><h2 class="card-title">🔥 السبارينج المباشر</h2><span class="pill-badge gold">الجولة ${LIVE_SCORE.round}</span></div><div class="grid-2"><div class="stat-box"><b>${LIVE_SCORE.redPts}</b><span>${esc(LIVE_SCORE.redName)}</span><div class="row" style="justify-content:center;"><button class="sm" onclick="LIVE_SCORE.redPts++;render();">+1</button><button class="gold sm" onclick="LIVE_SCORE.redPts+=2;render();">+2</button></div></div><div class="stat-box"><b>${LIVE_SCORE.bluePts}</b><span>${esc(LIVE_SCORE.blueName)}</span><div class="row" style="justify-content:center;"><button class="sm" onclick="LIVE_SCORE.bluePts++;render();">+1</button><button class="gold sm" onclick="LIVE_SCORE.bluePts+=2;render();">+2</button></div></div></div><div class="row"><button class="green" onclick="window.syncSportWithMuhkam({sportType:'kickboxing',rounds:LIVE_SCORE.round,minutes:3,pointsEarned:20,note:'إنهاء جولة سبارينج'});LIVE_SCORE.round++;LIVE_SCORE.redPts=0;LIVE_SCORE.bluePts=0;render();">إنهاء الجولة وترحيل النقاط</button></div></div><div class="grid-2">${sorted.map((f,i)=>`<div class="fighter-card ${i===0?'top':''}"><b>#${i+1} ${esc(f.name)} — ${f.points} ن</b><div class="muted">${esc(f.weightClass)} · انضباط ${f.discipline}%</div>${barHtml('الانضباط',f.discipline,100,'%')}<div class="ai-box" style="margin:0;">🎁 ${esc(f.reward)}</div></div>`).join('')}</div>`;
+      },
+      live() {
+        return `<div class="grid-2"><div class="card highlight"><div class="card-header"><h2 class="card-title">🎥 التحليل اللايف (Worker + محلي)</h2></div><select id="liveMode"><option value="shadow">تصحيح تمرين الظل</option><option value="match">تحليل لقطة نزال</option></select><input id="liveContextNote" style="margin-top:8px;" placeholder="ملاحظة فنية..." /><div class="row"><button class="green sm" onclick="startLiveCamera()">📷 تشغيل الكاميرا</button><button class="secondary sm" onclick="stopLiveCamera()">⏹ إيقاف</button></div><video id="liveCamVideo" autoplay playsinline muted style="width:100%;max-height:220px;background:#000;border-radius:12px;margin-top:10px;"></video><div class="row"><button class="gold" onclick="captureAndAnalyzeLiveFrame()" ${BUSY?'disabled':''}>🔍 تحليل اللقطة الآن</button></div></div><div class="card"><div class="card-header"><h2 class="card-title">📝 سجل الملاحظات</h2></div>${S.liveFeedback.map(x=>`<div class="meal-row"><div><b>${esc(x.mode)}</b> <span class="muted">${esc(x.time)}</span><div style="white-space:pre-line;font-size:12.5px;">${esc(x.text)}</div></div></div>`).join('')||'<p class="muted">لا توجد تحليلات بعد.</p>'}</div></div>`;
+      },
+      arena() {
+        const me = buildLeaderboardSnapshot(), board = [me, ...(S.rivals||[])].sort((a,b)=>(b.tp||0)-(a.tp||0));
+        return `<div class="grid-2"><div class="card"><div class="card-header"><h2 class="card-title">🏆 لوحة المتصدرين</h2><button class="secondary sm" onclick="pullFromFirebase(true)">🔄 مزامنة</button></div><table><thead><tr><th>#</th><th>اللاعب</th><th>ID</th><th>النقاط</th></tr></thead><tbody>${board.map((r,i)=>`<tr class="${r.did===me.did?'win':''}"><td>${i+1}</td><td>${esc(r.n)}</td><td><code>${esc(r.did)}</code></td><td>${r.tp}</td></tr>`).join('')}</tbody></table></div><div class="card"><div class="card-header"><h2 class="card-title">🛍️ المتجر · ${S.pts} ن</h2></div>${SHOP_ITEMS.map((sh,i)=>`<div class="meal-row"><div><b>${esc(sh.name)}</b><div class="muted">${sh.cost} نقطة</div></div><button class="gold sm" onclick="if(S.pts>=${sh.cost}){S.pts-=${sh.cost};S.pl.unshift({d:dk(),n:-${sh.cost},why:SHOP_ITEMS[${i}].name});save();render();toast('تم الاستبدال ✅');}else toast('الرصيد غير كافٍ');">استبدال</button></div>`).join('')}</div></div>`;
+      },
+      dietitians() {
+        const activeDt = S.dietitians.find(x=>x.id===S.activeDietitianId);
+        const selSub = S.subscribers.find(s=>s.id===S.selectedSubId) || S.subscribers[0];
+        return `
+          <div class="card dietitian-card"><div class="card-header"><h2 class="card-title">👩‍⚕️ بوابة أخصائيي التغذية</h2>${activeDt?`<button class="danger sm" onclick="logoutDietitian()">خروج</button>`:`<button class="purple sm" onclick="openDietitianModal()">دخول بكود</button>`}</div><div class="grid-2">${S.dietitians.map(dt=>`<div class="stat-box" style="text-align:right;"><b>${esc(dt.name)}</b><div class="muted">${esc(dt.role)} · ${esc(dt.specialty)}</div><div class="muted">الكود: <code>${S.isOwner?esc(dt.code):'••••••'}</code></div></div>`).join('')}</div></div>
+          ${(activeDt || S.isOwner) && selSub ? `
+            <div class="card">
+              <div class="card-header"><h2 class="card-title">🍽️ إرسال وجبات مخصصة للمشتركين</h2></div>
+              <label>اختر المشترك</label>
+              <select onchange="S.selectedSubId=this.value;render();">${S.subscribers.map(s=>`<option value="${esc(s.id)}" ${s.id===selSub.id?'selected':''}>${esc(s.name)} (${s.targetKcal||2200} سعرة)</option>`).join('')}</select>
+              <div class="grid-2" style="margin-top:10px;">
+                <input id="dtMealName" placeholder="اسم الوجبة (مثال: 200 جم صدور + أرز)" />
+                <input id="dtMealKcal" type="number" placeholder="السعرات" />
+                <input id="dtMealProt" type="number" placeholder="البروتين (جم)" />
+                <input id="dtMealCarb" type="number" placeholder="الكارب (جم)" />
+              </div>
+              <div class="row"><button class="purple sm" onclick="assignMealToSubscriber()">➕ إضافة الوجبة لملف ${esc(selSub.name)}</button></div>
+              <div style="margin-top:10px;">${(selSub.assignedPlan||[]).map((m,i)=>`<div class="meal-row"><div><b>${esc(m.n)}</b><div class="muted">🔥 ${m.k} سعرة · ب ${m.p}جم · ك ${m.c}جم</div></div><button class="danger sm" onclick="S.subscribers.find(x=>x.id==='${esc(selSub.id)}').assignedPlan.splice(${i},1);save();render();">حذف</button></div>`).join('')||'<p class="muted">لا توجد وجبات مرسلة لهذا المشترك بعد.</p>'}</div>
+            </div>` : ''}`;
+      },
+      manage() {
+        const sub = getActiveSubscriber(), expired = isSubExpired(sub);
+        const cats = ['الكل','ملاكمة','كيك بوكسينج','لياقة وبدني'];
+        const vids = S.videos.filter(v => S.videoCatFilter === 'الكل' || v.cat === S.videoCatFilter);
+        return `
+          <div class="card highlight"><div class="card-header"><h2 class="card-title">🎟️ بوابة كود الاشتراك</h2><span class="pill-badge ${expired?'crimson':'green'}">${expired?'منتهي — يلزم التجديد':'نشط'}</span></div><div class="row"><div style="flex:1;max-width:260px;"><input id="gateSubCode" value="${esc(S.activeSubCode||'')}" placeholder="أدخل كود الاشتراك" /></div><button class="gold sm" onclick="applySubscriberCode()">فتح ملف المتدرب</button></div><p class="muted" style="margin-top:8px;">ميزة الأمان: حتى بعد انتهاء الاشتراك، تبقى قياسات InBody وسجل المتدرب والخطط محفوظة بالكامل ولا تُمسح.</p></div>
+          <div class="card"><div class="card-header"><h2 class="card-title">🎬 مكتبة فيديوهات التدريب المصنفة</h2></div><div class="pill-row">${cats.map(c=>`<span class="pill ${S.videoCatFilter===c?'on':''}" onclick="S.videoCatFilter='${c}';render();">${esc(c)}</span>`).join('')}</div>${vids.map(v=>`<div class="meal-row"><div><b>${esc(v.title)}</b><div class="muted">${esc(v.cat)} · ${esc(v.notes||'')}</div></div><div class="row" style="margin:0;"><button class="green sm" onclick="openVideoModal('${esc(v.id)}')">▶ مشاهدة</button>${S.isOwner?`<button class="danger sm" onclick="deleteVideo('${esc(v.id)}')">حذف</button>`:''}</div></div>`).join('')||'<p class="muted">لا توجد فيديوهات في هذا التصنيف.</p>'}${S.isOwner?`<div style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px;"><div class="grid-2"><input id="vidTitle" placeholder="عنوان الفيديو" /><select id="vidCat"><option>كيك بوكسينج</option><option>ملاكمة</option><option>لياقة وبدني</option></select><input id="vidUrl" placeholder="رابط YouTube" /><input id="vidNotes" placeholder="ملاحظة فنية" /></div><div class="row"><button class="gold sm" onclick="addVideo()">+ إضافة فيديو</button></div></div>`:''}</div>
+          <div class="card"><div class="card-header"><h2 class="card-title">📢 إعلانات الأكاديمية</h2></div>${S.announcements.map(a=>`<div class="ann-card ${a.urgent?'urgent':''}"><div style="display:flex;justify-content:space-between;align-items:center;"><b>${esc(a.title)}</b>${S.isOwner?`<button class="danger sm" onclick="deleteAnnouncement('${esc(a.id)}')">حذف</button>`:''}</div><div class="muted" style="color:#e2e8f0;">${esc(a.body)}</div></div>`).join('')}${S.isOwner?`<div style="margin-top:12px;border-top:1px solid var(--border);padding-top:12px;"><input id="annTitle" placeholder="عنوان الإعلان" /><textarea id="annBody" rows="2" style="margin-top:8px;" placeholder="نص الإعلان..."></textarea><label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;"><input type="checkbox" id="annUrgent" style="width:auto;" /> إعلان عاجل</label><div class="row"><button class="green sm" onclick="addAnnouncement()">نشر الإعلان</button></div></div>`:''}</div>
+          <div class="card"><div class="card-header"><h2 class="card-title">🛡️ المشتركون (أرقام الهواتف مقنّعة افتراضيًا للحماية)</h2></div><table><thead><tr><th>المتدرب</th><th>الهاتف</th><th>الكود</th><th>الانتهاء</th><th>الحالة</th></tr></thead><tbody>${S.subscribers.map(s=>`<tr><td><b>${esc(s.name)}</b></td><td><code>${S.isOwner?esc(s.phone):window.MuhkamGuard.maskPhone(s.phone)}</code></td><td><code>${S.isOwner?esc(s.code):'••••'}</code></td><td>${esc(s.endDate)}</td><td><span class="pill-badge ${isSubExpired(s)?'crimson':'green'}">${isSubExpired(s)?'منتهي':'نشط'}</span></td></tr>`).join('')}</tbody></table></div>`;
+      },
+      settings() {
+        const f = fbCfg();
+        return `
+          <div class="grid-2">
+            <div class="card"><div class="card-header"><h2 class="card-title">☁️ Firebase Auth & RTDB</h2></div><label>رابط قاعدة البيانات</label><input id="cfg_fb_url" value="${esc(f.url)}" /><label style="margin-top:8px;">المسار الموحد</label><select id="cfg_fb_path">${RTDB_PATHS.map(p=>`<option value="${p}" ${f.path===p?'selected':''}>${p}</option>`).join('')}</select><label style="margin-top:8px;">كود الغرفة</label><input id="cfg_fb_room" value="${esc(f.room)}" /><label style="margin-top:8px;">Firebase Web API Key (لـ Auth فقط)</label><input id="cfg_fb_web_key" type="password" value="${esc(f.webApiKey||'')}" placeholder="AIza..." /><label style="display:inline-flex;align-items:center;gap:6px;margin-top:8px;"><input type="checkbox" id="cfg_fb_on" ${f.on?'checked':''} style="width:auto;" /> تفعيل المزامنة التلقائية</label><div class="row"><button class="green sm" onclick="saveSettings();pushToFirebase();pullFromFirebase(true);">حفظ ومزامنة</button></div></div>
+            <div class="card"><div class="card-header"><h2 class="card-title">💾 النسخ الاحتياطي (JSON)</h2></div><p class="muted">يتم الحفظ تلقائيًا في <code>localStorage</code>، ويمكنك تصدير أو استيراد نسخة احتياطية JSON في أي وقت.</p><input type="file" id="importJsonInp" accept="application/json" hidden onchange="importBackup(event)" /><div class="row"><button class="secondary sm" onclick="exportBackup()">تصدير JSON</button><button class="blue sm" onclick="$('#importJsonInp').click()">استيراد JSON</button><button class="danger sm" onclick="if(confirm('إعادة ضبط البيانات؟')){localStorage.removeItem(STORAGE_KEY);S=defaultState();render();}">إعادة ضبط</button></div></div>
+          </div>`;
+      }
+    };
+
+    function saveSettings() {
+      S.set.fb.url = (valOf('cfg_fb_url')||DEFAULT_DB_URL).trim();
+      S.set.fb.path = valOf('cfg_fb_path') || 'muhkam_rooms';
+      S.set.fb.room = (valOf('cfg_fb_room')||'wolf-academy-room').trim();
+      S.set.fb.webApiKey = (valOf('cfg_fb_web_key')||'').trim();
+      S.set.fb.on = !!($('#cfg_fb_on')&&$('#cfg_fb_on').checked);
+      save(); render(); toast('تم حفظ الإعدادات ✅');
+    }
+    function goSec(sec) { if (sec !== 'live') stopLiveCamera(); S.sec = sec; $('#mainSidebar')?.classList.remove('open'); save(); render(); window.scrollTo({ top:0, behavior:'smooth' }); }
+    function render() {
+      updateSyncBadge();
+      const rb = $('#roleBadge'), lb = $('#logoutOwnerBtn'), ob = $('#ownerBtn'), db = $('#dietitianBtn');
+      const activeDt = S.dietitians.find(x=>x.id===S.activeDietitianId);
+      if (rb) {
+        if (S.isOwner) { rb.textContent = `👑 ${S.staffRole==='admin'?'المالك / الإدارة':'كابتن'} (${S.ownerEmail})`; rb.className='pill-badge gold'; }
+        else if (activeDt) { rb.textContent = `🥗 ${activeDt.name}`; rb.className='pill-badge purple'; }
+        else { rb.textContent = '👤 وضع المتدرب'; rb.className='pill-badge'; }
+      }
+      lb?.classList.toggle('hidden', !(S.isOwner || activeDt));
+      ob?.classList.toggle('hidden', !!S.isOwner);
+      db?.classList.toggle('hidden', !!activeDt);
+      document.querySelectorAll('#mainSidebar .nav-btn').forEach(b=>b.classList.toggle('active', b.dataset.sec===S.sec));
+      $('#appContent').innerHTML = (VIEWS[S.sec] || VIEWS.home)();
+      if (S.sec === 'inbody') bindAvatarCanvas();
+    }
+    render();
+  </script>
+</body>
+</html>
